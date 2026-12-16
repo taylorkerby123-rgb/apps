@@ -18,6 +18,7 @@
 html.in-app .ad,html.in-app [data-ad-slot]{display:none!important}
 html.in-app body{padding-top:calc(env(safe-area-inset-top) + var(--ad-top,0px));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
 html.in-app .topbar{top:calc(env(safe-area-inset-top) + var(--ad-top,0px))}
+html.in-app body::before{content:"";position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top) + var(--ad-top,0px));background:var(--bg);z-index:40;pointer-events:none}
 html.in-app input,html.in-app textarea{-webkit-user-select:text;user-select:text}
 </style>
 <style>
@@ -131,7 +132,7 @@ p.lead{color:var(--ink2);font-size:16px;max-width:60ch}
 .spark{height:56px;width:100%;margin-top:18px}
 
 /* ---------- Lessons list ---------- */
-.chapter{margin-top:42px}
+.chapter{margin-top:34px}
 .chapter-head{display:flex;align-items:baseline;gap:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .chapter-head .rn{font-family:var(--serif);color:var(--brass);font-size:22px;width:28px}
 .lrow{display:grid;grid-template-columns:56px 1fr 120px 24px;align-items:center;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);transition:background .2s}
@@ -167,9 +168,32 @@ p.lead{color:var(--ink2);font-size:16px;max-width:60ch}
 .drill-actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
 .practice{margin-top:34px;border-color:var(--line2);background:linear-gradient(160deg,var(--brassbg),transparent 60%),var(--panel)}
 
+
+/* ---------- Photo banners ---------- */
+.banner{position:relative;display:flex;align-items:flex-end;min-height:180px;padding:22px 22px 20px;margin-bottom:24px;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;background:#111 center/cover no-repeat}
+.banner::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.05) 0%,rgba(11,11,12,.45) 50%,rgba(11,11,12,.94) 100%)}
+.banner>*{position:relative;text-shadow:0 1px 12px rgba(0,0,0,.85),0 1px 2px rgba(0,0,0,.6)}
+.banner.chap::before,.banner.busy::before{background:linear-gradient(180deg,rgba(11,11,12,.25) 0%,rgba(11,11,12,.7) 55%,rgba(11,11,12,.96) 100%)}
+.banner.tall{min-height:250px}
+.banner.chap{min-height:132px;padding:16px 18px;margin-bottom:4px}
+.banner .eyebrow{color:var(--brass)}
+.banner .display{margin-top:6px}
+.banner p{color:var(--ink2);font-size:13.5px;line-height:1.5;margin-top:10px;max-width:440px}
+.banner.chap .row{display:flex;align-items:baseline;gap:14px}
+.banner.chap .rn{font-family:var(--serif);color:var(--brass);font-size:22px}
+.banner.chap .title{font-size:28px}
+.banner.chap .cnt{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);margin-top:4px}
+.result-img{height:120px;margin:-4px 0 20px;border:1px solid var(--line2);border-radius:var(--r);background:center/cover no-repeat;position:relative;overflow:hidden}
+.result-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(18,18,20,.85))}
+.sec-label{display:flex;align-items:center;gap:12px;margin:30px 0 14px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--line)}
+h1,h2,h3,.display,.title,.prompt{text-wrap:balance}
+p,.sm,li{text-wrap:pretty}
+.banner p,.lead,.lrow .sm,.card p{text-wrap:balance}
+
 /* ---------- Board ---------- */
 .board-frame{position:relative;padding:10px;border:1px solid var(--line2);border-radius:2px;background:#0f0f11}
-.board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);aspect-ratio:1/1;width:100%;user-select:none;touch-action:manipulation;position:relative}
+.board{isolation:isolate;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);aspect-ratio:1/1;width:100%;user-select:none;touch-action:manipulation;position:relative}
 .sq{position:relative;min-width:0;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .sq.l{background:var(--sqL)} .sq.d{background:var(--sqD)}
 .sq .pc{width:88%;height:88%;position:relative;z-index:2;transition:transform .12s;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
@@ -307,9 +331,9 @@ table.tt .vis{width:110px}
   .topbar{display:flex;align-items:center;justify-content:space-between;height:60px;margin:0 -16px 16px;padding:0 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,11,12,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:10}
   .topbar .mark .word{font-size:18px}
   .topbar .mark .appicon{width:28px;height:28px}
-  .topbar .rc{text-align:right;line-height:1.1}
+  .topbar .rc{text-align:right;line-height:1}
   .topbar .rc .v{font-family:var(--serif);font-size:24px;font-weight:500}
-  .topbar .rc .t{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
+  .topbar .rc .t{margin-top:4px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
   .tabbar{display:flex;position:fixed;bottom:0;left:0;right:0;height:calc(var(--tab) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:rgba(11,11,12,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:20}
   .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
   .tabbar a svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.4}
@@ -1254,6 +1278,37 @@ if (typeof module !== 'undefined') module.exports.WHY = WHY;
     this.el.innerHTML = html;
   };
 
+  // Slide a piece from one square to another like a hand moving it: lift, travel, set down.
+  Board.prototype.glide = function (from, to, victim) {
+    var el = this.el, a = el.querySelector('[data-sq="' + from + '"]'), b = el.querySelector('[data-sq="' + to + '"]');
+    if (!a || !b || !b.animate) return;
+    try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
+    var pc = b.querySelector('.pc'); if (!pc) return;
+    var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+    var dx = ra.left - rb.left, dy = ra.top - rb.top, dur = 620 + Math.random() * 180;
+    b.style.overflow = 'visible'; b.style.zIndex = 30;
+    var ghost = null;
+    if (victim) {
+      b.insertAdjacentHTML('afterbegin', pieceSvg(victim, 'ghost'));
+      ghost = b.querySelector('.pc.ghost'); ghost.style.position = 'absolute'; ghost.style.zIndex = 1;
+      ghost.animate([{ opacity: 1 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], { duration: dur, fill: 'forwards' });
+    }
+    var sh = 'drop-shadow(0 1px 1px rgba(0,0,0,.25))', lift = 'drop-shadow(0 8px 6px rgba(0,0,0,.45))';
+    var anim = pc.animate([
+      { transform: 'translate(' + dx + 'px,' + dy + 'px)', filter: sh },
+      { transform: 'translate(' + dx + 'px,' + (dy - 5) + 'px) scale(1.1)', filter: lift, offset: 0.16 },
+      { transform: 'translate(0,-5px) scale(1.1)', filter: lift, offset: 0.84, easing: 'ease-out' },
+      { transform: 'none', filter: sh }
+    ], { duration: dur, easing: 'cubic-bezier(.45,.05,.25,1)' });
+    anim.onfinish = function () { b.style.overflow = ''; b.style.zIndex = ''; if (ghost && ghost.parentNode) ghost.remove(); };
+    // Castling moves the rook too.
+    var k = pc.querySelector('use'); k = k && k.getAttribute('href');
+    if (k === '#p-k' && Math.abs(to - from) === 2) {
+      var rf = to > from ? to + 1 : to - 2, rt = to > from ? to - 1 : to + 1;
+      this.glide(rf, rt, null);
+    }
+  };
+
   /* ================= Engine worker ================= */
   var worker = null, wcb = {}, wid = 0;
   try {
@@ -1263,7 +1318,7 @@ if (typeof module !== 'undefined') module.exports.WHY = WHY;
     worker.onerror = function () { worker = null; };
   } catch (e) { worker = null; }
   function think(fen, level, cb) {
-    var t0 = Date.now(), done = function (m) { setTimeout(function () { cb(m); }, Math.max(0, 450 - (Date.now() - t0))); };
+    var done = function (m) { cb(m); };
     if (worker) { var id = ++wid; wcb[id] = done; worker.postMessage({ id: id, fen: fen, level: level }); }
     else setTimeout(function () { done(ENG.bestMove(fen, level)); }, 30);
   }
@@ -1299,7 +1354,7 @@ if (typeof module !== 'undefined') module.exports.WHY = WHY;
     var hr = new Date().getHours(), greet = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
     var spark = sparkPath(S.hist.slice(-30).map(function (x) { return x.r; }), 300, 50);
     el.innerHTML =
-      '<div class="section-h"><div><div class="eyebrow">' + greet + '</div><h1 class="display" style="margin-top:6px">Your next move.</h1></div></div>' +
+      '<div class="banner tall" style="background-image:url(img/home.jpg)"><div>' + '<div class="eyebrow">' + greet + '</div><h1 class="display">Your next move.</h1><p>Learn a technique, drill it, then use it in a real game.</p>' + '</div></div>' +
       '<div class="hero">' +
         '<div class="card score"><div class="ghost">' + pieceSvg(t.p.toUpperCase()) + '</div>' +
           '<div class="eyebrow brass">Overall rating</div>' +
@@ -1319,13 +1374,15 @@ if (typeof module !== 'undefined') module.exports.WHY = WHY;
             '<a class="btn primary" href="#lesson-' + next.id + '">' + (nm.pct ? 'Continue' : 'Begin') + '</a></div>') +
         '</div>' +
       '</div>' +
+      '<div class="sec-label">At a glance</div>' +
       '<div class="grid g4">' +
         statCard('Games', rec.n, rec.n ? rec.w + 'W ' + rec.d + 'D ' + rec.l + 'L' : '') +
         statCard('Tactical vision', vis === null ? NONE : vis + '%', vis === null ? '' : 'spotted') +
         statCard('Drills', dt.solved + '<small>/ ' + dt.all + '</small>', '') +
         statCard('Streak', streak(), streak() === 1 ? 'day' : 'days') +
       '</div>' +
-      '<div class="card" style="margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">' +
+      '<div class="sec-label">Play</div>' +
+      '<div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">' +
         '<div><div class="eyebrow">Quick play</div><h3 style="margin-top:6px">Full game against ' + LV[S.settings.level].name + '</h3><p class="muted" style="font-size:13.5px;margin-top:4px">Your coach watches for every technique you have learned.</p></div>' +
         '<a class="btn brass" href="#play" id="qp">Play now</a>' +
       '</div>';
@@ -1336,9 +1393,10 @@ if (typeof module !== 'undefined') module.exports.WHY = WHY;
 
   /* ================= Lessons ================= */
   function renderLessons(el) {
-    var html = '<div class="section-h"><div><div class="eyebrow">Curriculum</div><h1 class="display" style="margin-top:6px">Lessons</h1></div><p class="muted" style="max-width:340px;font-size:13.5px">Study the idea, solve the drills, then prove it in full games against the computer. Mastery needs both.</p></div>';
+    var html = '<div class="section-h"><div><div class="eyebrow">Curriculum</div><h1 class="display" style="margin-top:6px">Lessons</h1></div><p class="muted" style="max-width:360px;font-size:13.5px">Study the idea, solve the drills, then prove it in full games against the computer. Mastery needs both.</p></div>';
+    var CHIMG = ['opening', 'tactics', 'mates'];
     CURRICULUM.forEach(function (c, ci) {
-      html += '<div class="chapter"><div class="chapter-head"><span class="rn">' + c.chapter + '</span><h2 class="title">' + h(c.title) + '</h2></div>';
+      html += '<div class="chapter"><div class="banner chap" style="background-image:url(img/' + CHIMG[ci % 3] + '.jpg)"><div><div class="row"><span class="rn">' + c.chapter + '</span><h2 class="title">' + h(c.title) + '</h2></div><div class="cnt">' + c.lessons.length + ' lessons</div></div></div>';
       c.lessons.forEach(function (l) {
         var m = mastery(l);
         html += '<a class="lrow" href="#lesson-' + l.id + '"><span class="ico">' + pieceSvg(l.icon.toUpperCase()) + '</span>' +
@@ -1360,8 +1418,7 @@ if (typeof module !== 'undefined') module.exports.WHY = WHY;
     el.innerHTML =
       '<a class="back" href="#lessons">‹ &nbsp;All lessons</a>' +
       '<div class="lesson-grid"><div class="lesson-text">' +
-        '<div class="eyebrow brass">Chapter ' + l.chapter + ' · ' + h(l.chapterTitle) + '</div>' +
-        '<h1 class="display" style="margin:10px 0 16px">' + h(l.name) + '</h1>' +
+        '<div class="banner busy" style="background-image:url(img/' + ['opening', 'tactics', 'mates'][Math.max(0, CURRICULUM.findIndex(function (c) { return c.lessons.indexOf(l) >= 0; })) % 3] + '.jpg)"><div><div class="eyebrow">Chapter ' + l.chapter + ' · ' + h(l.chapterTitle) + '</div><h1 class="display">' + h(l.name) + '</h1></div></div>' +
         '<p class="lead" style="margin-bottom:22px">' + h(l.summary) + '</p>' +
         l.body.map(function (p) { return '<p>' + h(p) + '</p>'; }).join('') +
         '<ul class="keys">' + l.keys.map(function (k) { return '<li>' + h(k) + '</li>'; }).join('') + '</ul>' +
@@ -1566,16 +1623,32 @@ if (typeof module !== 'undefined') module.exports.WHY = WHY;
     if (G.over || G.s.t === userColor()) { userTurn(); return; }
     if (G.thinking) { drawGame(); return; }
     G.thinking = true; drawGame();
-    var gameRef = G;
+    var gameRef = G, t0 = Date.now();
     think(ENG.fen(G.s), G.c.level, function (u) {
       if (G !== gameRef || G.over) return;
-      G.thinking = false;
-      var m = ENG.findMove(G.s, u); if (!m) { drawGame(); return; }
-      var tech = ENG.techniques(G.s, m), san = ENG.san(G.s, m);
-      Object.keys(tech).forEach(function (k) { if (k !== 'backrank') logMsg('warn', 'Threat', 'The computer played a ' + TECH[k].toLowerCase() + ': <b>' + h(san) + '</b>.'); });
-      applyMove(m, san);
-      if (!G.over) userTurn();
+      var m = ENG.findMove(G.s, u); if (!m) { G.thinking = false; drawGame(); return; }
+      // Pause like a person would before reaching for a piece.
+      var wait = Math.max(0, humanDelay(m) - (Date.now() - t0));
+      setTimeout(function () {
+        if (G !== gameRef || G.over) return;
+        G.thinking = false;
+        var tech = ENG.techniques(G.s, m), san = ENG.san(G.s, m), victim = G.s.b[m.to];
+        Object.keys(tech).forEach(function (k) { if (k !== 'backrank') logMsg('warn', 'Threat', 'The computer played a ' + TECH[k].toLowerCase() + ': <b>' + h(san) + '</b>.'); });
+        applyMove(m, san);
+        if (!G.over) userTurn();
+        playBoard.glide(m.from, m.to, victim);
+      }, wait);
     });
+  }
+  // How long the computer "thinks" before moving: quick for forced moves and
+  // recaptures, steady in the opening, longer and more varied in the middlegame.
+  function humanDelay(m) {
+    var n = ENG.legal(G.s).length, ply = G.hist.length - 1, last = lastMove(), r = Math.random(), d;
+    if (n === 1) d = 550 + r * 450;
+    else if (last && last.to === m.to) d = 750 + r * 800;
+    else if (ply < 8) d = 900 + r * 1000;
+    else d = 1500 + r * 1900 + (Math.random() < 0.2 ? 1000 + Math.random() * 1800 : 0);
+    return d + G.c.level * 200;
   }
   function userTurn() {
     G.opps = ENG.opportunities(G.s);
@@ -1604,6 +1677,7 @@ if (typeof module !== 'undefined') module.exports.WHY = WHY;
     });
     var lesson = g.focus ? LBY[g.focus] : null, lm = lesson ? mastery(lesson) : null;
     openModal(
+      '<div class="result-img" style="background-image:url(img/' + (g.res === 'W' ? 'mates' : 'progress') + '.jpg)"></div>' +
       '<div class="eyebrow">' + (g.why === 'resignation' ? 'By resignation' : 'By ' + h(g.why)) + ' · vs ' + LV[g.lvl].name + '</div>' +
       '<div class="result" style="margin-top:10px">' + title + '</div>' +
       (g.rated ? '<div class="rchange"><span class="big num">' + S.rating + '</span><span class="d num ' + (g.delta >= 0 ? 'pos' : 'neg') + '">' + (g.delta >= 0 ? '+' : '') + g.delta + '</span></div><div class="muted" style="font-size:12px">' + tierOf(S.rating).n + ' tier' + (nextTier(S.rating) ? ' · ' + (nextTier(S.rating).r - S.rating) + ' to ' + nextTier(S.rating).n : '') + '</div>'
@@ -1747,7 +1821,7 @@ if (typeof module !== 'undefined') module.exports.WHY = WHY;
   function renderSetup(el) {
     var st = S.settings, sel = { level: st.level, color: st.color, focus: st.focus, hints: st.hints };
     el.innerHTML =
-      '<div class="setup"><div class="eyebrow">New game</div><h1 class="display" style="margin:6px 0 30px">Choose your opponent</h1>' +
+      '<div class="setup">' + '<div class="banner busy" style="background-image:url(img/play.jpg)"><div>' + '<div class="eyebrow">New game</div><h1 class="display">Choose your opponent</h1>' + '</div></div>' +
       '<div class="eyebrow">Opponent</div><div class="levels">' + LV.map(function (l, i) {
         var e = expected(S.rating, l.rating), gain = Math.round((S.games.length < 10 ? 40 : 24) * (1 - e));
         return '<button class="lvl" data-l="' + i + '"><div class="rn">' + ROMAN[i] + '</div><div class="nm">' + l.name + '</div><div class="rt num">' + l.rating + ' · win +' + gain + '</div></button>'; }).join('') + '</div>' +
@@ -1810,7 +1884,7 @@ if (typeof module !== 'undefined') module.exports.WHY = WHY;
     }).join('');
     var lessonRows = LESSONS.map(function (l) { var m = mastery(l); return '<div class="mrow"><span>' + h(l.name) + '</span><span class="num ' + (m.pct === 100 ? '' : 'muted') + '" style="' + (m.pct === 100 ? 'color:var(--brass)' : '') + '">' + (m.pct === 100 ? 'Mastered' : m.pct + '%') + '</span></div><div class="bar"><i style="width:' + m.pct + '%"></i></div>'; }).join('');
     el.innerHTML =
-      '<div class="section-h"><div><div class="eyebrow">Progress</div><h1 class="display" style="margin-top:6px">The long game.</h1></div></div>' +
+      '<div class="banner tall" style="background-image:url(img/progress.jpg)"><div>' + '<div class="eyebrow">Progress</div><h1 class="display">The long game.</h1><p>Every drill and every game moves you up the ladder, one piece at a time.</p>' + '</div></div>' +
       '<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:16px"><div><div class="eyebrow brass">Rating</div><div style="font-family:var(--serif);font-size:60px;line-height:1;margin-top:8px" class="num">' + S.rating + '</div></div>' +
         '<div style="text-align:right"><div class="muted" style="font-size:12px;letter-spacing:.1em">PEAK <span class="num" style="color:var(--ink)">' + S.peak + '</span></div><div class="muted" style="font-size:12px;letter-spacing:.1em;margin-top:4px">' + (nt ? (nt.r - S.rating) + ' TO ' + nt.n.toUpperCase() : 'TOP TIER') + '</div></div></div>' +
         chartSvg() +
