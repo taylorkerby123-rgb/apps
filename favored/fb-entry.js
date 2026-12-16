@@ -1,0 +1,3 @@
+export { initializeApp } from 'firebase/app';
+export { initializeFirestore, getFirestore, persistentLocalCache, doc, getDoc, setDoc, deleteDoc, collection, query, orderBy, limit, where, getDocs, onSnapshot, updateDoc, arrayUnion, arrayRemove, writeBatch } from 'firebase/firestore';
+export { getAuth, initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserPopupRedirectResolver, onAuthStateChanged, signInWithPopup, GoogleAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, deleteUser, reauthenticateWithCredential, reauthenticateWithPopup, EmailAuthProvider } from 'firebase/auth';
