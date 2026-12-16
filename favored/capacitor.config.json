@@ -1,0 +1,10 @@
+{
+  "appId": "com.ateyourhomework.favored",
+  "appName": "Favored",
+  "webDir": "www",
+  "ios": { "contentInset": "never", "backgroundColor": "#26221e", "scheme": "Favored" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 800, "backgroundColor": "#c47f3c", "showSpinner": false },
+    "FirebaseMessaging": { "presentationOptions": ["badge", "sound", "alert"] }
+  }
+}

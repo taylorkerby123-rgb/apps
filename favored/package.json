@@ -1,0 +1,31 @@
+{
+  "name": "favored",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:fb": "esbuild fb-entry.js --bundle --format=esm --minify --outfile=www/fb.js",
+    "build": "npm run build:fb && node scripts/prepare-www.mjs",
+    "sync": "npm run build && npx cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor-community/keep-awake": "^7.1.0",
+    "@capacitor-firebase/messaging": "^7.5.0",
+    "@capacitor/core": "^7.6.11",
+    "@capacitor/haptics": "^7.0.5",
+    "@capacitor/ios": "^7.6.11",
+    "@capacitor/share": "^7.0.4",
+    "@capacitor/splash-screen": "^7.0.5",
+    "@capacitor/status-bar": "^7.0.6",
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/inter-tight": "^5.3.1",
+    "@fontsource/permanent-marker": "^5.3.1",
+    "firebase": "^11.10.0",
+    "sortablejs": "^1.15.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.6.11",
+    "esbuild": "^0.28.2"
+  }
+}

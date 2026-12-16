@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Favored</title>
+<meta name="claude:search" content="Favored is a satirical family app where a parent ranks their children from favorite to least favorite. Each child is a Polaroid pinned to a realistic corkboard with the parent's comments in permanent marker, under a Rankings title on torn notebook paper. Parents and kids sign up with their own accounts, kids see their standing and notifications, and a framed display mode runs on a tablet at home.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Caveat:wght@500;700&family=Inter:wght@400;500;600&family=Inter+Tight:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--wall:#26221e;--ink:#ece6dc;--red:#c3172b;--cork:#c47f3c;
+--corkTex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .25 0 0 0 0 .04 0 0 0 7 -3.3'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .62 0 0 0 0 .34 0 7 0 0 -4.35'/%3E%3C/filter%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.18' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .6 0 0 0 0 .33 0 0 0 0 .1 0 0 0 .9 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)' opacity='.6'/%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
+--woodTex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='200'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.003 .22' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .12 0 0 0 0 .06 0 0 0 1.6 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--wall);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+h1,h2{margin:0;font-weight:400}
+button,input,textarea{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:6px;border:0;padding:0 18px;background:#1d1c22;color:#f6f3ea;font-weight:600}
+button.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+button:disabled{opacity:.45;cursor:default}
+input,textarea{min-height:44px;border-radius:4px;border:1.5px solid #cfc6b4;background:#fffdf7;color:#1d1c22;padding:10px 12px;width:100%}
+textarea{resize:vertical;min-height:70px}
+:focus-visible{outline:3px solid #f0c04a;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* one-screen views */
+.view{position:fixed;inset:0;display:flex;padding:max(8px,1.3vmin);padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}
+.frameW{flex:1;display:flex;min-height:0;padding:clamp(8px,1.8vmin,24px);background:var(--woodTex),linear-gradient(135deg,#7d5634,#5e3f25 55%,#4f341e);border-radius:4px;box-shadow:inset 0 1px 0 #ffffff30,inset 1px 0 0 #ffffff18,inset 0 -2px 4px #0007,0 14px 30px -10px #000c}
+.cork{flex:1;min-height:0;position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(10px,2.4vmin,28px);padding:clamp(12px,2.6vmin,34px);background:linear-gradient(135deg,#ffd29a2e 0%,transparent 45%,#5a2a0626 100%),var(--corkTex),var(--cork);box-shadow:inset 0 2px 5px #2a1404b0,inset 0 0 0 1px #3a1c0866;overflow:hidden}
+.ttl{display:flex;justify-content:flex-start;align-items:flex-start;padding-right:56px}
+/* torn notebook paper (em-based so it scales) */
+.nb{display:inline-block;position:relative;font-size:clamp(26px,5.6vh,58px);filter:drop-shadow(1px 3px 2px #3a180499) drop-shadow(3px 8px 10px #3a180455);transform:rotate(-2deg);margin:.15em 0 0 .1em}
+.nb .pg{padding:.55em .9em .5em 1.35em;background:repeating-linear-gradient(180deg,transparent 0 .38em,#a9c3df .38em calc(.38em + 1px)) 0 .5em/100% calc(100% - .5em) no-repeat,linear-gradient(90deg,transparent .98em,#e7a3ab .98em calc(.98em + 1.5px),transparent calc(.98em + 1.5px)),linear-gradient(170deg,#f4f5f6,#e8eaeb);clip-path:polygon(0 5%,6% 1.5%,12% 4%,19% .5%,27% 3%,34% 1%,42% 4%,50% 1.5%,58% 4.5%,66% 1%,74% 3.5%,82% .5%,90% 3.5%,96% 1%,100% 4%,100% 90%,95% 97%,89% 92%,83% 99%,76% 93%,69% 98%,62% 91%,55% 97%,47% 92%,40% 100%,33% 94%,25% 98%,18% 92%,11% 98%,5% 93%,0 97%);-webkit-mask:radial-gradient(circle .1em at .45em 50%,#0000 95%,#000 100%) 0 0/100% .45em repeat-y;mask:radial-gradient(circle .1em at .45em 50%,#0000 95%,#000 100%) 0 0/100% .45em repeat-y}
+.nb h1{font-family:"Permanent Marker",cursive;font-size:1em;line-height:1;color:#1c1c22;text-shadow:0 0 .8px #1c1c22b0;transform:rotate(-1deg);white-space:nowrap}
+.nb .tp{position:absolute;top:-.2em;left:50%;width:1.7em;height:.48em;margin-left:-.85em;background:linear-gradient(180deg,#f1edc4cc,#e6e0aed0);box-shadow:inset 0 0 0 1px #ffffff40;transform:rotate(3deg);z-index:2;clip-path:polygon(3% 0,97% 8%,100% 50%,96% 100%,2% 92%,0 45%)}
+/* pins */
+.pin{position:absolute;top:calc(var(--ps,18px) * -.4);left:50%;width:var(--ps,18px);height:var(--ps,18px);margin-left:calc(var(--ps,18px) * -.5);border-radius:50%;z-index:4;background:radial-gradient(circle at 33% 28%,#fffffff0 0 8%,#ffffff55 14%,transparent 24%),radial-gradient(circle at 42% 40%,color-mix(in srgb,var(--pc),#fff 12%) 0 35%,var(--pc) 55%,color-mix(in srgb,var(--pc),#000 55%) 100%);box-shadow:3px 6px 4px -1px #3a1804a0,1px 2px 1px #2a120399,inset -1px -2px 3px #00000040}
+/* polaroid, sized by --pw */
+.grid{list-style:none;margin:0;padding:0;display:grid;justify-content:center;align-content:center;min-height:0;height:100%}
+.grid>li{display:flex;justify-content:center}
+.pol{--ps:max(12px,calc(var(--pw,240px) * .075));width:var(--pw,240px);position:relative;background:linear-gradient(160deg,#f2f3ef,#e6e7e2);padding:calc(var(--pw,240px) * .06) calc(var(--pw,240px) * .06) 0;border-radius:1px;transform:rotate(var(--r,0deg));box-shadow:0 1px 1px #4a2206a0,2px 5px 6px -2px #3a1804a0,6px 12px 18px -8px #3a180470;transition:transform .2s;user-select:none;-webkit-user-select:none}
+.tap .pol{cursor:pointer}
+.tap .pol:hover{transform:rotate(var(--r,0deg)) translateY(-3px)}
+.ph{position:relative;aspect-ratio:1;background:#0c0c0c;overflow:hidden;box-shadow:0 0 0 1px #00000026}
+.ph img,.ph .ini{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph img{filter:contrast(1.06) saturate(.86) sepia(.08)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,#ffffff14,transparent 30%,transparent 75%,#00000014);box-shadow:inset 0 1px 2px #00000059,inset 0 0 14px #00000033}
+.ini{display:grid;place-items:center;font-family:"Permanent Marker",cursive;font-size:calc(var(--pw,240px) * .26);color:#ffffffb0}
+.cap{height:calc(var(--pw,240px) * .36);overflow:hidden;padding:calc(var(--pw,240px) * .04) calc(var(--pw,240px) * .01) calc(var(--pw,240px) * .03);color:#1c1c22;font-family:"Permanent Marker",cursive;text-shadow:0 0 .6px #1c1c22b0}
+.nm{display:flex;align-items:baseline;gap:.35em;font-size:calc(var(--pw,240px) * .095);line-height:1.05;white-space:nowrap}
+.nm>span{flex:none}
+.mv svg{width:.6em;height:.75em;vertical-align:-.05em;margin-right:.08em}
+.rk{color:var(--red);position:relative;flex:none;text-shadow:0 0 .6px #c3172bb0}
+.first .rk::after{content:"";position:absolute;inset:-.26em -.36em -.16em -.32em;border:.1em solid var(--red);border-radius:52% 46% 50% 44%;transform:rotate(-8deg);opacity:.82;filter:blur(.25px)}
+.mv{margin-left:auto;font-size:.72em}
+.up{color:#1f7a3a}.dn{color:var(--red)}
+.why{font-size:calc(var(--pw,240px) * .058);line-height:1.22;margin:.3em 0 0;color:#26262d;opacity:.94;overflow-wrap:anywhere}
+.sortable-ghost .pol{opacity:.3}
+.sortable-chosen .pol{box-shadow:0 30px 40px -10px #000b;transform:rotate(0) scale(1.04)}
+.empty{grid-column:1/-1;font-family:"Permanent Marker",cursive;font-size:22px;color:#2a1708;text-align:center}
+/* papers + sticky */
+.paper{position:relative;background:linear-gradient(175deg,#fbf9f3,#efeadf);color:#1d1c22;box-shadow:0 2px 3px #0005,0 18px 28px -14px #000b}
+.sticky{--ps:16px;position:relative;background:linear-gradient(175deg,#fae880,#f0d65a);color:#2a2416;box-shadow:0 2px 2px #0003,0 22px 24px -14px #000b;transform:rotate(2deg);font-family:"Permanent Marker",cursive}
+.small{font-size:13px;color:#6b6457;margin:10px 0 0}
+.err{color:var(--red);font-size:14px;margin:8px 0 0;min-height:0}
+</style>
+
+<style>
+.burger{position:fixed;top:max(14px,calc(env(safe-area-inset-top) + 8px));right:14px;z-index:40;width:46px;height:46px;padding:0;border-radius:10px;background:#1d1c22e6;display:grid;place-content:center;gap:5px;box-shadow:0 6px 16px #0007}
+.burger i{display:block;width:22px;height:2px;border-radius:2px;background:#f2f3ef}
+.burger .dot{position:absolute;top:7px;right:7px;width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px #1d1c22}
+.scrim{position:fixed;inset:0;z-index:80;background:#0009;opacity:0;pointer-events:none;transition:opacity .25s}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:81;width:min(92vw,400px);overflow:auto;overscroll-behavior:contain;background:linear-gradient(170deg,#f2f3ef,#e6e7e2);color:#1d1c22;box-shadow:-12px 0 40px #000a;transform:translateX(105%);transition:transform .28s ease;padding:max(18px,env(safe-area-inset-top)) 22px 40px}
+body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
+.dtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:26px;height:21px;flex:none}
+.brand b{font-family:"Inter Tight",sans-serif;font-size:22px;letter-spacing:-.03em}
+.brand span{color:#6b6457;font-size:13px;border-left:1px solid #cfc6b4;padding-left:10px;margin-left:2px}
+.xbtn{width:44px;padding:0;background:transparent;color:#1d1c22;font-size:26px;font-weight:400}
+.dnav{display:grid;gap:4px;margin:16px 0 4px}
+.dnav a{color:#1d1c22;text-decoration:none;font-family:"Permanent Marker",cursive;font-size:24px;padding:6px 10px;border-radius:6px;min-height:44px;display:flex;align-items:center}
+.dnav a.on{background:#1d1c2214}
+.badge{background:var(--red);color:#fff;font-family:Inter,sans-serif;font-size:12px;font-weight:600;border-radius:99px;padding:0 7px;margin-left:10px}
+.dsec{border-top:1px dashed #c3baa8;padding-top:16px;margin-top:16px}
+.dsec h2{font-family:"Permanent Marker",cursive;font-size:22px;margin-bottom:2px}
+.dsec label{display:block;font-size:13px;color:#6b6457;margin:12px 0 6px}
+.dsec .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.links2{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:15px}.links2 li{display:flex;justify-content:space-between;border-bottom:1px dotted #cfc6b4;padding-bottom:4px}.links2 b{font-weight:600;color:#8a8275}.links2 b.ok{color:#1f7a3a}
+.taken{opacity:.45;pointer-events:none}
+.code{font-family:"Inter Tight",sans-serif;font-size:30px;letter-spacing:.18em;margin:4px 0 0}
+.feed{list-style:none;padding:0 0 0 14px;margin:6px 0 0;font-family:Caveat,cursive;font-size:20px;line-height:28px;font-weight:500;background:repeating-linear-gradient(180deg,transparent 0 27px,#9fb7d466 27px 28px)}
+.feed li.big{color:var(--red)}
+.feed time{font-size:16px;color:#7a7266;margin-left:6px}
+</style>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" hidden><i></i><i></i><i></i><span class="dot" id="burgerDot" hidden></span></button>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu">
+  <div class="dtop"><div class="brand"><svg class="mark" viewBox="0 0 30 24" aria-hidden="true"><rect x="0" y="10" width="9" height="14" rx="1.5" fill="#8a8278"/><rect x="10.5" y="0" width="9" height="24" rx="1.5" fill="#d8b46a"/><rect x="21" y="15" width="9" height="9" rx="1.5" fill="#8a8278"/></svg><b>Favored</b><span id="brandFor">Mom</span></div><button class="xbtn" id="xbtn" aria-label="Close menu">×</button></div>
+  <nav class="dnav">
+    <a href="#mom" id="nMom">Board</a>
+    <a href="#kid" id="nKid">Me<span class="badge" id="kidBadge" hidden></span></a>
+    <a href="#frame" id="nFrame">Display</a>
+  </nav>
+  <section class="dsec" id="addPanel">
+    <h2>Add a kid</h2>
+    <form id="addForm">
+      <label for="addName">Name</label>
+      <input id="addName" required maxlength="40">
+      <label for="addPhoto">Photo</label>
+      <input id="addPhoto" type="file" accept="image/*">
+      <label for="addNote">Comment</label>
+      <textarea id="addNote" maxlength="120"></textarea>
+      <div class="row"><button type="submit" id="addBtn">Pin it up</button></div>
+    </form>
+  </section>
+  <section class="dsec" id="sharePanel" hidden><h2>Invite</h2><div id="shareBody"></div></section>
+  <section class="dsec"><h2>Activity</h2><ul class="feed" id="feed"></ul></section>
+  <section class="dsec" id="setPanel">
+    <h2>Settings</h2>
+    <label for="setParent">Parent</label>
+    <input id="setParent" list="parents" maxlength="24">
+    <datalist id="parents"><option value="Mom"><option value="Dad"><option value="Grandma"><option value="Grandpa"><option value="Nana"><option value="Abuela"></datalist>
+    <label for="setFamily">Family name</label>
+    <input id="setFamily" maxlength="40">
+    <div class="row"><button id="saveSet">Save</button></div>
+  </section>
+  <section class="dsec" id="acctPanel" hidden><h2>Account</h2><p class="small" id="acctWho" style="margin-top:2px"></p>
+    <div class="dbtns"><button class="ghost" id="signOut">Sign out</button><button class="ghost" id="reportBtn">Report a problem</button><button class="ghost" id="leaveBtn" hidden>Leave this family</button><button class="ghost danger" id="delBtn">Delete my account</button></div>
+    <p class="small"><a href="https://favored-rankings-kerby.netlify.app/terms.html" target="_blank" rel="noopener">Terms</a> · <a href="https://favored-rankings-kerby.netlify.app/privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="https://favored-rankings-kerby.netlify.app/support.html" target="_blank" rel="noopener">Support</a></p></section>
+</aside>
+
+<style>
+.welcome{display:grid;place-items:center;min-height:0;overflow:auto}
+.wcard{width:min(100%,400px);padding:clamp(18px,3vh,28px) 22px;transform:rotate(-.6deg)}
+.wcard .pin{--ps:18px;--pc:#0866a8}
+.wcard h2{font-family:"Permanent Marker",cursive;font-size:clamp(22px,3.4vh,28px);line-height:1.1}
+.wcard p.lead{margin:6px 0 14px;color:#4a453c;font-size:15px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.roles button{background:#fbfbf8;color:#1c1c22;border:1.5px solid #d6d1c4;border-radius:2px;min-height:0;padding:14px 8px 12px;display:grid;gap:4px;justify-items:center;box-shadow:0 3px 6px -2px #0004;font-weight:400}
+.roles b{font-family:"Permanent Marker",cursive;font-size:22px;font-weight:400}
+.roles span{font-size:13px;color:#6b6457}
+.roles svg{width:44px;height:44px}
+.gbtn{width:100%;background:#fff;color:#1d1c22;border:1.5px solid #cfc6b4;display:flex;align-items:center;justify-content:center;gap:10px}
+.gbtn svg{width:18px;height:18px}
+.or{display:flex;align-items:center;gap:10px;color:#8a8275;font-size:13px;margin:12px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:#d6d1c4}
+.stack{display:grid;gap:10px}
+.links{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
+.lnk{background:none;border:0;padding:0;min-height:36px;color:#1d1c22;text-decoration:underline;font-weight:500;font-size:14px}
+.full{width:100%}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.35;color:#4a453c;text-align:left}
+.consent input{width:20px;height:20px;min-height:0;flex:none;margin:1px 0 0;accent-color:#1d1c22}
+.consent a{color:#1d1c22}
+.dbtns{display:grid;gap:8px;margin-top:12px}.dbtns button{width:100%}
+.danger{color:#c3172b!important;border-color:#c3172b!important}
+</style>
+<main class="view" id="vAuth" hidden>
+  <div class="frameW"><div class="cork">
+    <div class="ttl"><div class="nb"><span class="tp"></span><div class="pg"><h1>Rankings</h1></div></div></div>
+    <div class="welcome"><div class="wcard paper"><span class="pin"></span>
+      <div id="stRole">
+        <h2>Welcome to Favored</h2>
+        <p class="lead">First, who are you in this family?</p>
+        <div class="roles">
+          <button data-role="parent"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="22" width="12" height="20" rx="2" fill="#8a8278"/><rect x="18" y="8" width="12" height="34" rx="2" fill="#d8b46a"/><rect x="32" y="28" width="12" height="14" rx="2" fill="#8a8278"/></svg><b>Parent</b><span>I do the ranking</span></button>
+          <button data-role="kid"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="6" width="30" height="36" rx="1" fill="#fbfbf8" stroke="#1c1c22" stroke-width="2"/><rect x="13" y="10" width="22" height="22" fill="#56607a"/><circle cx="24" cy="6" r="3.5" fill="#ea2208"/></svg><b>Kid</b><span>I get ranked</span></button>
+        </div>
+      </div>
+      <div id="stAcct" hidden>
+        <h2 id="acctTitle">Create your account</h2>
+        <p class="lead" id="acctLead"></p>
+        <button class="gbtn" id="gBtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.2 5.6c4.2-3.9 7.1-9.6 7.1-17.1z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.9l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.2-5.6c-2.2 1.5-5 2.4-8.7 2.4-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>
+        <div class="or">or with email</div>
+        <form class="stack" id="emailForm">
+          <input id="aEmail" type="email" autocomplete="email" placeholder="Email" required>
+          <input id="aPass" type="password" autocomplete="new-password" placeholder="Password (6+ characters)" required minlength="6">
+          <label class="consent" id="aConsent"><input type="checkbox" id="aAge"> <span>I'm 13 or older and I agree to the <a href="https://favored-rankings-kerby.netlify.app/terms.html" target="_blank" rel="noopener">Terms</a> and <a href="https://favored-rankings-kerby.netlify.app/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+          <button type="submit" class="full" id="aSubmit">Create account</button>
+        </form>
+        <p class="err" id="aErr" hidden></p>
+        <div class="links"><button class="lnk" id="aBack">Back</button><button class="lnk" id="aSwitch">I already have an account</button><button class="lnk" id="aForgot" hidden>Forgot password?</button></div>
+      </div>
+      <div id="stJoin" hidden>
+        <h2>Join your family</h2>
+        <p class="lead">Ask your parent for the family code. It's in their menu under Invite.</p>
+        <form class="stack" id="joinForm">
+          <input id="jCode" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="Family code" style="text-transform:uppercase;letter-spacing:.2em;font-size:20px;text-align:center" required>
+          <button type="submit" class="full" id="jBtn">Join</button>
+        </form>
+        <p class="err" id="jErr" hidden></p>
+        <div class="links"><button class="lnk" id="jOut">Sign out</button></div>
+      </div>
+    </div></div>
+  </div></div>
+</main>
+
+<main class="view" id="vMom" hidden>
+  <div class="frameW"><div class="cork">
+    <div class="ttl"><div class="nb"><span class="tp"></span><div class="pg"><h1>Rankings</h1></div></div></div>
+    <ol class="grid tap" id="board"><li class="empty">Loading the family…</li></ol>
+  </div></div>
+</main>
+
+<style>
+.kidwrap{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vmin,56px);min-height:0}
+.kidwrap .pol{--pw:min(40vw,52vh)}
+.kidwrap .sticky{width:min(38vw,46vh);padding:clamp(14px,3vmin,30px);font-size:clamp(14px,2.4vmin,22px)}
+.sticky .big{font-size:3.6em;line-height:.9;color:var(--red)}
+.sticky .big small{font-size:.32em;color:#2a2416}
+.sticky .t{font-size:1.05em;margin-top:.4em}
+.sticky .m{font-family:Caveat,cursive;font-size:1.3em;font-weight:700;margin-top:.3em;line-height:1.15}
+.sticky .last{font-family:Caveat,cursive;font-size:1.1em;font-weight:500;margin-top:.5em;padding-top:.4em;border-top:1px dashed #2a241650;line-height:1.15;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.kidAct{display:flex;gap:8px;flex-wrap:wrap;margin-top:.8em}
+.kidAct button{min-height:40px;padding:0 14px;font-family:Inter,sans-serif;font-size:14px}
+@media (orientation:portrait){.kidwrap{flex-direction:column;gap:clamp(12px,2.4vh,26px)}.kidwrap .pol{--pw:min(58vw,30vh)}.kidwrap .sticky{width:min(82vw,48vh);font-size:clamp(12px,1.75vh,19px);padding:clamp(12px,2vh,24px)}.sticky .big{font-size:2.4em}.sticky .last{-webkit-line-clamp:2}}
+</style>
+<main class="view" id="vKid" hidden>
+  <div class="frameW"><div class="cork">
+    <div class="ttl"><div class="nb"><span class="tp"></span><div class="pg"><h1 id="kidTitle">Rankings</h1></div></div></div>
+    <ol class="grid tap" id="pickGrid" hidden></ol>
+    <div class="kidwrap" id="kidMain" hidden>
+      <div id="kPol"></div>
+      <div class="sticky"><span class="pin" style="--pc:#0866a8"></span>
+        <div class="big" id="kRank"></div>
+        <div class="t" id="kTier"></div>
+        <div class="m" id="kMsg"></div>
+        <div class="last" id="kLast"></div>
+        <div class="kidAct"><button id="appeal">File an appeal</button><button id="switchKid" class="ghost">Not you?</button></div>
+      </div>
+    </div>
+  </div></div>
+</main>
+
+<style>
+#vFrame{background:radial-gradient(ellipse at 50% 25%,#3a332c,#14110f 75%)}
+.fctl{position:fixed;top:12px;right:12px;display:flex;gap:8px;transition:opacity .4s;z-index:5}
+.fctl a{color:var(--ink);background:#000a;border-radius:6px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+#vFrame.idle .fctl{opacity:0}#vFrame.idle{cursor:none}
+.flash .nb{animation:wig .5s ease 4}
+@keyframes wig{50%{transform:rotate(1deg) scale(1.04)}}
+</style>
+<main class="view" id="vFrame" hidden>
+  <div class="frameW"><div class="cork">
+    <div class="ttl" style="justify-content:center;padding:0"><div class="nb"><span class="tp"></span><div class="pg"><h1>Rankings</h1></div></div></div>
+    <ol class="grid" id="fBody"></ol>
+  </div></div>
+  <div class="fctl"><button id="fsBtn">Full screen</button><a href="#mom" id="fExit">Exit</a></div>
+</main>
+
+<style>
+.pend{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:0 12px max(12px,env(safe-area-inset-bottom))}
+.pend .in{max-width:860px;margin:0 auto;background:linear-gradient(180deg,#f8e47c,#f0d55c);color:#2a2416;padding:12px 16px 14px;box-shadow:0 14px 30px #000a;transform:rotate(-.4deg)}
+.pend b{font-family:"Permanent Marker",cursive;font-size:19px;font-weight:400}
+.chips{display:flex;gap:6px;margin:8px 0;overflow-x:auto;scrollbar-width:none}
+.chip{flex:none;min-height:36px;padding:0 12px;background:transparent;border:1.5px solid #2a241680;color:#2a2416;font-size:14px;font-weight:500}
+.chip.on{background:#2a2416;color:#f8e47c}
+.prow{display:flex;gap:8px;flex-wrap:wrap}
+.prow input{flex:1 1 200px;border-color:#2a241640}
+.sheet{position:fixed;inset:0;z-index:60;background:#000b;display:grid;place-items:center;padding:16px}
+.sheet .paper{width:min(100%,460px);max-height:92vh;overflow:auto;padding:24px 22px 22px;transform:rotate(-.5deg)}
+.sheet h2{font-family:"Permanent Marker",cursive;font-size:24px}
+.sheet label{display:block;font-size:13px;color:#6b6457;margin:12px 0 6px}
+.sheet .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:90;display:grid;gap:10px;width:min(92vw,420px)}
+.toast{background:linear-gradient(175deg,#fae880,#f0d65a);color:#2a2416;font-family:Caveat,cursive;font-size:23px;font-weight:700;line-height:1.15;padding:14px 18px;box-shadow:0 16px 30px #000b;transform:rotate(-1deg);animation:pop .3s ease}
+@keyframes pop{from{transform:translateY(14px) rotate(-4deg);opacity:0}}
+.txl{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:12px}
+.txl li{border-top:1px dashed #cfc6b4;padding-top:12px}
+.txl p{font-family:Caveat,cursive;font-size:20px;line-height:1.2;margin:4px 0 8px}
+.txl .row{margin-top:0}
+.txl a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;background:#1d1c22;color:#f6f3ea;text-decoration:none;font-weight:600}
+.txl small{color:#6b6457}
+</style>
+<div class="pend" id="pend" hidden><div class="in">
+  <b>Unpublished changes</b>
+  <div class="chips" id="chips"></div>
+  <div class="prow">
+    <input id="reason" placeholder="Or write your own reason" maxlength="120">
+    <button class="ghost" id="undo">Discard</button>
+    <button id="publish">Publish</button>
+  </div>
+</div></div>
+<div class="sheet" id="sheet" hidden>
+  <div class="paper"><span class="pin" style="--pc:#efcc08"></span>
+    <h2>Edit</h2>
+    <label for="eName">Name</label>
+    <input id="eName" maxlength="40">
+    <label for="ePhoto">New photo</label>
+    <input id="ePhoto" type="file" accept="image/*">
+    <label for="eTel">Mobile number (for texts, only you can see it)</label>
+    <input id="eTel" type="tel" inputmode="tel" maxlength="20" autocomplete="off">
+    <label for="eNote">Comment on the Polaroid</label>
+    <textarea id="eNote" maxlength="120" placeholder="Leave blank to show the latest reason"></textarea>
+    <div class="row"><button class="ghost" id="eUp">Move up</button><button class="ghost" id="eDn">Move down</button></div>
+    <div class="row"><button id="eSave">Save</button><button class="ghost" id="eCancel">Cancel</button><button class="ghost" id="eDel" style="color:#c3172b">Disown</button></div>
+  </div>
+</div>
+<div class="sheet" id="txt" hidden>
+  <div class="paper"><span class="pin" style="--pc:#047a58"></span>
+    <h2>Send the texts</h2>
+    <p class="small" style="margin-top:4px">Each one opens your Messages app ready to send.</p>
+    <ul class="txl" id="txList"></ul>
+    <div class="row"><button class="ghost" id="txDone">Done</button></div>
+  </div>
+</div>
+<div class="sheet" id="delSheet" hidden>
+  <div class="paper"><span class="pin" style="--pc:#ea2208"></span>
+    <h2>Delete your account?</h2>
+    <p class="small" id="delWhat" style="font-size:15px;color:#4a453c"></p>
+    <div id="delPwWrap"><label for="delPw">Type your password to confirm</label><input id="delPw" type="password" autocomplete="current-password"></div>
+    <p class="err" id="delErr" hidden></p>
+    <div class="row"><button class="danger ghost" id="delGo">Delete forever</button><button id="delCancel">Keep my account</button></div>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>if(!window.claude)window.claude={use:async()=>null};
+window.FAVORED_FIREBASE=null; /* FIREBASE_CONFIG */</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLORS=['#6a5a4a','#4f6a6a','#7a6040','#566b52','#7a5058','#56607a'];
+const PINS=['#ea2208','#0866a8','#efcc08','#047a58','#ebe9e3','#ea2208'];
+const MID=['Meets expectations','Meets some expectations','Under review','Needs improvement','Exists. Noted.'];
+const REASONS=['Called me this week','Forgot my birthday','Gave me grandchildren','Fixed my printer','Left dishes in the sink','Brought snacks','Took my side','No reason. I\'m the parent.'];
+const APPEALS=['Your appeal has been logged. Expected response time: never.','{P} has reviewed your appeal and stands by the decision.','Appeal received. Your siblings have been cc\'d.','Appeals are processed on the 31st of February.','Thank you for your feedback. It has been noted and disregarded.','Your appeal is in the queue behind 4,000 others. All from you.'];
+const FB=window.FAVORED_FIREBASE;
+const SUPPORT='taylor@ateyourhomework.com';
+const CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
+const plug=n=>NATIVE&&CAP.Plugins?CAP.Plugins[n]:null;
+const buzz=(s='Light')=>{try{plug('Haptics')?.impact({style:s})}catch(e){}};
+const BAD=/\b(fuck\w*|shit\w*|bitch\w*|cunt\w*|asshole\w*|dick(head)?s?|bastard\w*|whore\w*|slut\w*|retard\w*|fag\w*|nigg\w*|kill yourself|kys)\b/i;
+const clean=(...t)=>{if(t.some(x=>BAD.test(String(x||'')))){toast('Keep it friendly. That word isn\'t allowed on the board.');return false}return true};
+
+let db=null,U=null,me=null,canEdit=false,sortable=null,dragging=false,editing=null,chip=null,wake=null,moved=false,gate=null,role=null,FX=null;
+const S={kids:{},order:[],settings:{},notices:[],claims:{},contacts:{},pending:null,loaded:false};
+const seenIds=new Set();let firstNotices=true;
+
+const P=()=>S.settings.parent||'Mom';
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function hash(s){let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)}
+const rot=id=>((hash(id)%7)-3)*.6;
+const pinC=id=>PINS[hash(id+'p')%PINS.length];
+
+function effOrder(){const o=S.order.filter(i=>S.kids[i]);Object.keys(S.kids).filter(i=>!o.includes(i)).sort((a,b)=>(S.kids[a].created||0)-(S.kids[b].created||0)).forEach(i=>o.push(i));return o}
+const viewOrder=()=>S.pending||effOrder();
+function tier(i,n){if(i===0)return 'Top performer';if(n>2&&i===n-1)return 'Improvement plan';if(i===1)return 'Exceeds some expectations';return MID[(i-2)%MID.length]}
+function initials(n){return String(n||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase()}
+function pic(k){if(!k)return '';const c=COLORS[(k.color|0)%COLORS.length];return k.photo?`<img src="${/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(k.photo)?k.photo:'/_blob/'+esc(k.photo)}" alt="">`:`<span class="ini" style="background:${c}">${esc(initials(k.name))}</span>`}
+function lastNotice(id){return S.notices.find(x=>x.kid===id&&x.kind==='move')}
+function lastMove(id){const n=lastNotice(id);return n?n.from-n.to:0}
+function why(id,i){const k=S.kids[id];if(k.note)return k.note;const l=lastNotice(id);if(l)return l.reason+(l.to<l.from?'. Moved up.':'. Moved down.');return i===0?'Calls on Sundays. Never forgets.':'No comment at this time.'}
+const ARW=u=>`<svg viewBox="0 0 10 12" aria-hidden="true"><path d="${u?'M5 11V2M1.6 5.2L5 1.6l3.4 3.6':'M5 1v9M1.6 6.8L5 10.4l3.4-3.6'}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function mvTag(id){const d=lastMove(id);return d>0?`<span class="mv up" aria-label="up ${d}">${ARW(1)}${d}</span>`:d<0?`<span class="mv dn" aria-label="down ${-d}">${ARW(0)}${-d}</span>`:''}
+function polaroid(id,i,n,o={}){const k=S.kids[id];return `<div class="pol${i===0?' first':''}" style="--r:${rot(id)}deg"><span class="pin" style="--pc:${pinC(id)}"></span>
+  <div class="ph">${pic(k)}</div>
+  <div class="cap"><div class="nm"><span class="rk">#${i+1}</span><span>${esc(k.name)}</span>${o.mv!==false?mvTag(id):''}</div>${o.why!==false?`<p class="why">${esc(why(id,i))}</p>`:''}</div></div>`}
+function ago(t){if(!t)return 'never';const s=(Date.now()-t)/1000;if(s<60)return 'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' hr ago';const d=Math.floor(s/86400);return d+(d===1?' day ago':' days ago')}
+function toast(t){const el=document.createElement('div');el.className='toast';el.textContent=t;$('#toasts').appendChild(el);setTimeout(()=>el.remove(),5200)}
+
+/* fit N polaroids into a box with no scrolling */
+function fit(el,n){const W=el.clientWidth,H=el.clientHeight;if(!W||!H||!n)return;
+  const g=Math.max(10,Math.min(W,H)*.045),R=1.37;let best={pw:0,c:1};
+  for(let c=1;c<=n;c++){const r=Math.ceil(n/c);const pw=Math.min((W-g*(c-1))/c,(H-g*1.2*(r-1))/r/R);if(pw>best.pw)best={pw,c}}
+  const pw=Math.floor(Math.min(best.pw,440));el.style.setProperty('--pw',pw+'px');el.style.gridTemplateColumns=`repeat(${best.c},${pw}px)`;el.style.gap=`${Math.round(g*1.2)}px ${Math.round(g)}px`;shrink(el)}
+function shrink(root){root.querySelectorAll('.cap').forEach(cap=>{
+  const nm=cap.querySelector('.nm'),w=cap.querySelector('.why');
+  nm.style.fontSize='';if(w)w.style.fontSize='';
+  let f=parseFloat(getComputedStyle(nm).fontSize),i=0;while(nm.scrollWidth>nm.clientWidth+1&&i++<20){f*=.93;nm.style.fontSize=f+'px'}
+  if(w){let g=parseFloat(getComputedStyle(w).fontSize);i=0;while(cap.scrollHeight>cap.clientHeight+1&&i++<25){g*=.93;w.style.fontSize=g+'px'}}})}
+const fitAll=()=>{fit($('#board'),$('#board').querySelectorAll('li.card').length);fit($('#fBody'),$('#fBody').querySelectorAll('li').length);if(!$('#pickGrid').hidden)fit($('#pickGrid'),$('#pickGrid').querySelectorAll('li.card').length)};
+const ro=new ResizeObserver(fitAll);if(document.fonts)document.fonts.ready.then(()=>{fitAll();shrink($('#kPol'))});['#board','#fBody','#pickGrid'].forEach(s=>ro.observe($(s)));
+
+/* storage */
+async function put(path,obj){if(db){await db.doc(path).set(obj);return}applyLocal(path,obj);renderAll()}
+async function del(path){if(db){await db.doc(path).delete();return}applyLocal(path,null);renderAll()}
+function sample(){const t=Date.now()-180000,kids={};[['s1','Alex'],['s2','Jordan'],['s3','Sam'],['s4','Riley']].forEach(([id,name],i)=>kids[id]={name,photo:'',color:i,created:i+1,sample:true});
+  return{kids,order:['s2','s1','s4','s3'],stateAt:t,settings:{parent:'Mom'},notices:[{id:'n3',kid:null,at:t+1,kind:'crown',reason:'Brought snacks',text:'New #1: Jordan replaces Alex.'},{id:'n1',kid:'s2',from:2,to:1,reason:'Brought snacks',at:t,kind:'move',text:'Jordan, you\'ve been promoted to #1. Reason: Brought snacks. Enjoy it while it lasts.'},{id:'n2',kid:'s1',from:1,to:2,reason:'Brought snacks',at:t,kind:'move',text:'Alex, you moved from #1 to #2. Reason: Brought snacks. Mom is not mad, just disappointed.'}]}}
+function saveLocal(){LS.set('fav-local',JSON.stringify({kids:S.kids,order:S.order,stateAt:S.stateAt,settings:S.settings,notices:S.notices.slice(0,40),contacts:S.contacts}))}
+function loadLocal(){let d=null;try{d=JSON.parse(LS.get('fav-local')||'null')}catch(e){}if(!d){d=sample();Object.assign(S,d);saveLocal()}else Object.assign(S,{kids:d.kids||{},order:d.order||[],stateAt:d.stateAt,settings:d.settings||{},notices:d.notices||[],contacts:d.contacts||{}});S.notices.forEach(n=>seenIds.add(n.id))}
+function applyLocal(path,obj){const [c,id]=path.split('/');
+  if(c==='family'&&id==='state'){S.order=obj?obj.order:[];S.stateAt=obj&&obj.at}
+  else if(c==='family'&&id==='settings')S.settings=obj||{};
+  else if(c==='kids'){if(obj)S.kids[id]=obj;else delete S.kids[id]}
+  else if(c==='notices'&&obj){S.notices.unshift({...obj,id});onNewNotices([{...obj,id}])}
+  saveLocal()}
+function myKid(){const c=me&&S.claims[me];const k=c||(FB?null:LS.get('fav-kid'));return k&&S.kids[k]?k:null}
+
+/* ---------- board ---------- */
+function renderMom(){
+  if(dragging)return;
+  const o=viewOrder(),n=o.length,b=$('#board');
+  if(!S.loaded)return;
+  if(!n){b.innerHTML=`<li class="empty">Nobody's on the board yet.</li>`;return}
+  b.innerHTML=o.map((id,i)=>`<li class="card" data-id="${esc(id)}">${polaroid(id,i,n,{mv:!S.pending})}</li>`).join('');
+  b.classList.toggle('tap',canEdit);
+  fit(b,n);
+  $('#pend').hidden=!S.pending;
+  if(canEdit&&window.Sortable&&!sortable){sortable=new Sortable(b,{animation:200,delay:140,delayOnTouchOnly:true,
+    onStart(){dragging=true;moved=true},onEnd(){dragging=false;buzz();setTimeout(()=>moved=false,50);setPending([...b.querySelectorAll('.card')].map(e=>e.dataset.id))}})}
+}
+function setPending(ids){S.pending=ids.join()===effOrder().join()?null:ids;renderMom();renderChips()}
+function renderChips(){$('#chips').innerHTML=REASONS.map(r=>`<button class="chip${chip===r?' on':''}" data-r="${esc(r)}">${esc(r)}</button>`).join('')}
+$('#chips').addEventListener('click',e=>{const t=e.target.closest('.chip');if(!t)return;chip=chip===t.dataset.r?null:t.dataset.r;renderChips()});
+$('#board').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c||!canEdit||moved)return;openEdit(c.dataset.id)});
+$('#undo').addEventListener('click',()=>{S.pending=null;chip=null;$('#reason').value='';renderMom()});
+function nudge(d){const o=[...viewOrder()],i=o.indexOf(editing),j=i+d;if(i<0||j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];$('#sheet').hidden=true;setPending(o)}
+$('#eUp').addEventListener('click',()=>nudge(-1));$('#eDn').addEventListener('click',()=>nudge(1));
+
+function moveText(name,f,t,reason){const p=P();
+  if(t===1)return `${name}, you've been promoted to #1. Reason: ${reason}. Enjoy it while it lasts.`;
+  if(t<f)return `${name}, you moved from #${f} to #${t}. Reason: ${reason}. Don't let it go to your head.`;
+  return `${name}, you moved from #${f} to #${t}. Reason: ${reason}. ${p} is not mad, just disappointed.`}
+$('#publish').addEventListener('click',async()=>{
+  if(!S.pending||!clean($('#reason').value))return;const btn=$('#publish');btn.disabled=true;buzz('Medium');
+  const old=effOrder(),nw=[...S.pending],reason=($('#reason').value.trim()||chip||`No reason. ${P()} doesn't owe anyone an explanation`).replace(/\.$/,'');
+  const at=Date.now();
+  try{
+    await put('family/state',{order:nw,at,reason});
+    let count=0;const sent=[];
+    for(const id of nw){const f=old.indexOf(id)+1,t=nw.indexOf(id)+1;if(f&&f!==t){count++;const text=moveText(S.kids[id].name,f,t,reason);sent.push({id,text});await put('notices/'+nid(),{kid:id,from:f,to:t,reason,at,kind:'move',text})}}
+    if(old[0]&&old[0]!==nw[0])await put('notices/'+nid(),{kid:null,at:at+1,kind:'crown',reason,text:`New #1: ${S.kids[nw[0]].name} replaces ${S.kids[old[0]].name}.`});
+    S.pending=null;chip=null;$('#reason').value='';
+    toast(`Published. ${count} ${count===1?'kid':'kids'} notified.`);
+    const linked=new Set(Object.values(S.claims));const unl=sent.filter(x=>!linked.has(x.id)&&telOf(x.id));if(unl.length)openTexts(unl);
+  }catch(err){toast('That didn\'t save: '+(err&&err.message||'unknown error'))}
+  btn.disabled=false;renderAll()});
+
+async function squareJpeg(file,size=800){const url=URL.createObjectURL(file);try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+  const s=Math.min(img.naturalWidth,img.naturalHeight),c=document.createElement('canvas');c.width=c.height=size;
+  c.getContext('2d').drawImage(img,(img.naturalWidth-s)/2,(img.naturalHeight-s)/2,s,s,0,0,size,size);
+  return await new Promise(r=>c.toBlob(r,'image/jpeg',.82))}finally{URL.revokeObjectURL(url)}}
+async function uploadPhoto(file){if(!file)return '';const A=await claude.use('assets');
+  if(A){let blob;try{blob=await squareJpeg(file)}catch(e){blob=file}return (await A.upload(blob)).id}
+  if(db&&!db.fb){toast('Photo uploads need edit access to this page.');return ''}
+  const b=await squareJpeg(file,480);return await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)})}
+$('#addForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('#addName').value.trim();if(!name||!clean(name,$('#addNote').value))return;const btn=$('#addBtn');btn.disabled=true;btn.textContent='Pinning…';
+  try{const photo=await uploadPhoto($('#addPhoto').files[0]);const id=nid();
+    await put('kids/'+id,{name,photo,note:$('#addNote').value.trim(),color:Object.keys(S.kids).length%COLORS.length,created:Date.now()});
+    const o=effOrder();if(!o.includes(id))o.push(id);await put('family/state',{order:o,at:Date.now(),reason:'New arrival'});
+    $('#addForm').reset();setMenu(false);toast(`${name} is on the board. At the bottom, naturally.`)}catch(err){toast('Couldn\'t add: '+(err&&err.message||'error'))}
+  btn.disabled=false;btn.textContent='Pin it up'});
+function openEdit(id){editing=id;const k=S.kids[id],o=viewOrder(),i=o.indexOf(id);$('#eName').value=k.name;$('#eNote').value=k.note||'';$('#eTel').value=(S.contacts[id]||{}).tel||'';$('#ePhoto').value='';$('#eUp').disabled=i<=0;$('#eDn').disabled=i>=o.length-1;$('#eDel').textContent='Disown';$('#eDel').dataset.armed='';$('#sheet').hidden=false}
+$('#eCancel').addEventListener('click',()=>{$('#sheet').hidden=true});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('#sheet').hidden=true});
+$('#eSave').addEventListener('click',async()=>{const k=S.kids[editing];if(!k||!clean($('#eName').value,$('#eNote').value))return;const b=$('#eSave');b.disabled=true;
+  try{const f=$('#ePhoto').files[0];const photo=f?await uploadPhoto(f):k.photo;
+    const nk={...k,name:$('#eName').value.trim()||k.name,photo,note:$('#eNote').value.trim()};delete nk.sample;await put('kids/'+editing,nk);
+    const tel=$('#eTel').value.trim();if(tel!==((S.contacts[editing]||{}).tel||'')){if(db)await db.doc('contacts/'+editing).set({tel});S.contacts[editing]={tel};if(!db)saveLocal()}
+    $('#sheet').hidden=true}catch(err){toast('Couldn\'t save: '+(err&&err.message||'error'))}
+  b.disabled=false});
+$('#eDel').addEventListener('click',async()=>{const b=$('#eDel');if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Tap again to disown';return}
+  const id=editing;$('#sheet').hidden=true;await del('kids/'+id);if(db){try{await db.doc('contacts/'+id).delete()}catch(e){}}await put('family/state',{order:effOrder().filter(x=>x!==id),at:Date.now(),reason:'Removed'})});
+$('#saveSet').addEventListener('click',async()=>{if(!clean($('#setParent').value,$('#setFamily').value))return;await put('family/settings',{parent:$('#setParent').value.trim()||'Mom',family:$('#setFamily').value.trim()});toast('Saved.')});
+
+/* texts */
+function telOf(id){return String((S.contacts[id]||{}).tel||'').replace(/[^\d+]/g,'')}
+let txItems=[];
+function openTexts(list){txItems=list;$('#txList').innerHTML=list.map((x,i)=>{const k=S.kids[x.id];if(!k)return '';const tel=telOf(x.id);const body=x.text+' (Favored)';
+  return `<li><b>${esc(k.name)}</b> <small>${tel?esc(tel):'no number saved'}</small><p>${esc(body)}</p><div class="row">${tel?`<a href="sms:${esc(tel)}?&body=${esc(encodeURIComponent(body))}" target="_blank" rel="noopener">Text ${esc(k.name)}</a>`:''}<button class="ghost" data-c="${i}">Copy</button></div></li>`}).join('');$('#txt').hidden=false}
+$('#txList').addEventListener('click',async e=>{const b=e.target.closest('[data-c]');if(!b)return;try{await navigator.clipboard.writeText(txItems[+b.dataset.c].text+' (Favored)');b.textContent='Copied'}catch(err){b.textContent='Copy failed'}});
+$('#txDone').addEventListener('click',()=>{$('#txt').hidden=true});
+
+function feedItem(n){return `<li class="${n.kind==='crown'?'big':''}">${esc(n.text)}<time>${esc(ago(n.at))}</time></li>`}
+function renderFeed(){const k=myKid();const list=(canEdit||!k?S.notices:S.notices.filter(x=>x.kid===k||x.kind==='crown')).slice(0,12);$('#feed').innerHTML=list.length?list.map(feedItem).join(''):'<li>All quiet. Suspicious.</li>'}
+
+/* ---------- me ---------- */
+function renderKid(){
+  const k=myKid(),o=effOrder(),n=o.length;
+  $('#pickGrid').hidden=!!k;$('#kidMain').hidden=!k;$('#kidTitle').textContent=k?'Rankings':'Who are you?';
+  if(!k){$('#pickGrid').innerHTML=n?o.map((id,i)=>{const t=Object.entries(S.claims).some(([u,k])=>k===id&&u!==me);return `<li class="card${t?' taken':''}" data-k="${esc(id)}" role="button" tabindex="${t?-1:0}" aria-disabled="${t}">${polaroid(id,i,n,{why:false,mv:false})}</li>`}).join(''):'<li class="empty">No kids on the board yet.</li>';fit($('#pickGrid'),n);updateBadge();return}
+  const i=o.indexOf(k);
+  $('#kPol').innerHTML=polaroid(k,i,n);requestAnimationFrame(()=>shrink($('#kPol')));
+  $('#kRank').innerHTML=`#${i+1}<small> of ${n}</small>`;
+  $('#kTier').textContent=tier(i,n);
+  const d=lastMove(k);
+  $('#kMsg').textContent=i===0?`You're ${P()}'s favorite. Act natural.`:d>0?'Trending up. Keep doing whatever that was.':d<0?`Trending down. Maybe call ${P()}?`:`Holding steady. ${P()} is watching.`;
+  const l=S.notices.find(x=>x.kid===k);$('#kLast').textContent=l?l.text:'No news. Probably fine.';
+  updateBadge();
+}
+function updateBadge(){const k=myKid(),seen=+(LS.get('fav-seen')||0);const c=k?S.notices.filter(x=>x.kid===k&&x.at>seen).length:0;const b=$('#kidBadge');b.hidden=!c;b.textContent=c;$('#burgerDot').hidden=!c}
+async function claim(k){LS.set('fav-kid',k);LS.set('fav-seen',String(Date.now()));
+  if(db&&me){try{await db.doc('claims/'+me).set({kid:k});S.claims[me]=k}catch(err){toast('Couldn\'t save that: '+(err&&err.message||'error'))}}
+  toast(`Welcome, ${S.kids[k].name}. Brace yourself.`);renderKid();renderFeed()}
+$('#pickGrid').addEventListener('click',e=>{const c=e.target.closest('[data-k]');if(c)claim(c.dataset.k)});
+$('#pickGrid').addEventListener('keydown',e=>{const c=e.target.closest('[data-k]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();claim(c.dataset.k)}});
+$('#switchKid').addEventListener('click',async()=>{LS.set('fav-kid','');if(db&&me){try{await db.doc('claims/'+me).delete()}catch(e){}}delete S.claims[me];renderKid()});
+$('#appeal').addEventListener('click',()=>toast(APPEALS[Math.floor(Math.random()*APPEALS.length)].replace('{P}',P())));
+
+/* ---------- display ---------- */
+function renderFrame(){const o=effOrder(),n=o.length,g=$('#fBody');
+  g.innerHTML=n?o.map((id,i)=>`<li>${polaroid(id,i,n,{mv:false})}</li>`).join(''):'<li class="empty">Nobody on the board yet.</li>';fit(g,n)}
+$('#fsBtn').addEventListener('click',async()=>{try{await document.documentElement.requestFullscreen()}catch(e){toast('Full screen isn\'t allowed here.')}});
+let idleT;function poke(){const f=$('#vFrame');f.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>f.classList.add('idle'),3500)}
+['pointermove','pointerdown','keydown'].forEach(ev=>$('#vFrame').addEventListener(ev,poke));
+async function keepAwake(){if($('#vFrame').hidden)return;try{plug('KeepAwake')?.keepAwake()}catch(e){}if(document.visibilityState!=='visible'||wake)return;try{if(navigator.wakeLock){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null})}}catch(e){}}
+document.addEventListener('visibilitychange',keepAwake);
+$('#vFrame').addEventListener('pointerdown',keepAwake);
+setInterval(()=>{keepAwake();const d=new Date(),k=d.toDateString();if(!$('#vFrame').hidden&&d.getHours()===3&&LS.get('fav-reload')!==k){LS.set('fav-reload',k);location.reload()}if(!$('#drawer').matches('body.open *'))renderFeed()},60000);
+
+/* ---------- menu + routing ---------- */
+function setMenu(o){document.body.classList.toggle('open',o);$('#burger').setAttribute('aria-expanded',o);if(o)setTimeout(()=>$('#xbtn').focus(),50)}
+$('#burger').addEventListener('click',()=>setMenu(true));
+$('#xbtn').addEventListener('click',()=>{setMenu(false);$('#burger').focus()});
+$('#scrim').addEventListener('click',()=>setMenu(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+$('.dnav').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+function route(){
+  const h=location.hash.slice(1);let v=['mom','kid','frame'].includes(h)?h:null;
+  if(gate&&v!=='frame')v='auth';
+  if(!v)v=canEdit?'mom':(role==='kid'||myKid()?'kid':'mom');
+  ['Auth','Mom','Kid','Frame'].forEach(x=>$('#v'+x).hidden=v!==x.toLowerCase());
+  $('#burger').hidden=v==='frame'||v==='auth';setMenu(false);
+  $('#pend').hidden=v!=='mom'||!S.pending;
+  $('#nKid').hidden=canEdit&&!!FB;
+  [['nMom','mom'],['nKid','kid'],['nFrame','frame']].forEach(([a,b])=>$('#'+a).classList.toggle('on',v===b));
+  $('#fExit').href=canEdit?'#mom':'#kid';
+  if(v==='auth')renderGate();
+  if(v==='kid'){renderKid();LS.set('fav-seen',String(Date.now()));setTimeout(updateBadge,50)}
+  if(v==='frame'){poke();keepAwake()}else{try{plug('KeepAwake')?.allowSleep()}catch(e){}if(wake){wake.release().catch(()=>{});wake=null}}
+  requestAnimationFrame(fitAll);
+}
+addEventListener('hashchange',route);
+function renderAll(){
+  $('#brandFor').textContent=canEdit||!FB?P():(role==='kid'?'Kid':'Viewer');
+  document.querySelectorAll('#addPanel,#setPanel').forEach(e=>e.hidden=!canEdit);
+  if(document.activeElement!==$('#setParent'))$('#setParent').value=S.settings.parent||'Mom';
+  if(document.activeElement!==$('#setFamily'))$('#setFamily').value=S.settings.family||'';
+  renderMom();renderFeed();renderKid();renderFrame();renderShare();
+}
+function onNewNotices(list){const k=myKid();
+  for(const n of list){if(k&&n.kid===k)toast(n.text);
+    if(!$('#vFrame').hidden){const f=$('#vFrame');f.classList.remove('flash');void f.offsetWidth;f.classList.add('flash')}}}
+
+/* ---------- firebase accounts ---------- */
+const qs=new URLSearchParams(location.search);
+const ALPH='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789',CODEA='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const rnd=(n,a)=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>a[x%a.length]).join('');
+function fbAdapter(F,fdb,fid){
+  const Pth=p=>'families/'+fid+'/'+p;
+  const wd=x=>({exists:x.exists(),id:x.id,data:()=>x.data()});
+  const wq=q=>({docs:q.docs.map(d=>({id:d.id,data:()=>d.data()})),metadata:q.metadata});
+  const coll=(p,c=[])=>({orderBy:(f,d)=>coll(p,[...c,F.orderBy(f,d)]),limit:n=>coll(p,[...c,F.limit(n)]),
+    onSnapshot(cb,err){if(p==='claims'&&!FX.user){setTimeout(()=>cb({docs:[],metadata:{fromCache:false}}));return()=>{}}return F.onSnapshot(F.query(F.collection(fdb,Pth(p)),...c),q=>cb(wq(q)),err)}});
+  return{fb:true,collection:p=>coll(p),doc:p=>({set:o=>F.setDoc(F.doc(fdb,Pth(p)),o),delete:()=>F.deleteDoc(F.doc(fdb,Pth(p))),onSnapshot:(cb,err)=>F.onSnapshot(F.doc(fdb,Pth(p)),x=>cb(wd(x)),err)})}}
+async function initFirebase(){
+  const M=await import('./fb.js'),A=M,F=M,Au=M;
+  const app=A.initializeApp(FB);
+  let fdb;try{fdb=F.initializeFirestore(app,{localCache:F.persistentLocalCache()})}catch(e){fdb=F.getFirestore(app)}
+  const auth=NATIVE?Au.initializeAuth(app,{persistence:Au.indexedDBLocalPersistence}):Au.getAuth(app);
+  const user=await new Promise(res=>{const u=Au.onAuthStateChanged(auth,x=>{u();res(x)})});
+  FX={F,Au,auth,fdb,user,profile:null,fid:null,code:null};
+  me=user?user.uid:null;canEdit=false;
+  const urlFid=qs.get('family');
+  if(user){const p=await F.getDoc(F.doc(fdb,'users',user.uid));FX.profile=p.exists()?p.data():null}
+  role=FX.profile&&FX.profile.role||null;
+  if(!user){if(urlFid&&location.hash==='#frame')return attach(urlFid);gate='role';return}
+  if(!FX.profile){gate='role';return}
+  if(role==='kid'&&urlFid&&FX.profile.family!==urlFid){await F.setDoc(F.doc(fdb,'users',user.uid),{...FX.profile,family:urlFid});FX.profile.family=urlFid}
+  let fid=FX.profile.family||null;
+  if(role==='parent'&&!fid)fid=await createFamily();
+  if(!fid){gate='join';return}
+  try{await attach(fid)}catch(e){if(role==='kid'&&/no longer exists/.test(e.message)){await F.setDoc(F.doc(fdb,'users',user.uid),{...FX.profile,family:null});FX.profile.family=null;gate='join';return}throw e}
+  if(role==='kid')registerPush();
+}
+async function registerPush(){const M=plug('FirebaseMessaging');if(!M||!FX||!FX.user)return;
+  try{const p=await M.requestPermissions();if(p.receive!=='granted')return;const {token}=await M.getToken();if(!token)return;
+    await FX.F.updateDoc(FX.F.doc(FX.fdb,'users',FX.user.uid),{tokens:FX.F.arrayUnion(token)});
+    M.addListener('notificationActionPerformed',()=>{location.hash='#kid'})}catch(e){console.warn('push',e)}}
+async function attach(fid){const {F,fdb}=FX;
+  if(!/^[A-Za-z0-9]{12,40}$/.test(fid))throw new Error('That family link looks broken.');
+  const fam=await F.getDoc(F.doc(fdb,'families',fid));
+  if(!fam.exists())throw new Error('That family board no longer exists.');
+  const d=fam.data();FX.fid=fid;FX.code=d.code||null;
+  canEdit=!!(FX.user&&role==='parent'&&d.owner===FX.user.uid);
+  db=fbAdapter(F,fdb,fid);
+  if(qs.get('family')!==fid)history.replaceState(null,'','?family='+fid+location.hash);
+}
+async function createFamily(){const {F,fdb,user}=FX;
+  const fid=rnd(20,ALPH),code=rnd(6,CODEA);
+  await F.setDoc(F.doc(fdb,'families',fid),{owner:user.uid,created:Date.now(),code});
+  await F.setDoc(F.doc(fdb,'codes',code),{family:fid});
+  const ad=fbAdapter(F,fdb,fid),d=sample();
+  await ad.doc('family/settings').set(d.settings);
+  for(const [id,k] of Object.entries(d.kids))await ad.doc('kids/'+id).set(k);
+  await ad.doc('family/state').set({order:d.order,at:Date.now(),reason:'Board created'});
+  await F.setDoc(F.doc(fdb,'users',user.uid),{...FX.profile,family:fid});FX.profile.family=fid;
+  return fid}
+const WEB='https://favored-rankings-kerby.netlify.app/';
+function link(view){return (NATIVE?WEB:location.origin+location.pathname)+'?family='+encodeURIComponent(FX.fid)+'#'+view}
+function renderShare(){const p=$('#sharePanel'),b=$('#shareBody');p.hidden=!(FB&&FX&&FX.fid&&canEdit);if(p.hidden)return;
+  b.innerHTML=`<p class="small" style="margin-top:2px">Kids sign up, choose Kid, then enter this code:</p><p class="code">${esc(FX.code||'')}</p>
+  <div class="row"><button class="ghost" id="shareInv">Share invite</button><button class="ghost" data-cp="frame">Copy frame link</button></div>
+  <p class="small">The frame link needs no account. Open it on the tablet you're framing.</p>
+  <label>Linked kid accounts</label><ul class="links2">${effOrder().map(id=>{const u=Object.keys(S.claims).find(k=>S.claims[k]===id);return `<li><span>${esc(S.kids[id].name)}</span>${u?`<span><b class="ok">Linked</b> <button class="lnk" data-unlink="${esc(u)}">Unlink</button></span>`:'<b>Not yet</b>'}</li>`}).join('')}</ul>`}
+$('#shareBody').addEventListener('click',async e=>{
+  const ul=e.target.closest('[data-unlink]');if(ul){if(!ul.dataset.armed){ul.dataset.armed=1;ul.textContent='Tap to confirm';return}try{await db.doc('claims/'+ul.dataset.unlink).delete();toast('Unlinked. They can pick again or be blocked by removing their photo.')}catch(err){toast('Couldn\'t unlink: '+err.message)}return}
+  if(e.target.closest('#shareInv')){const text=`Join ${P()}'s rankings on Favored. Sign up as a Kid and enter code ${FX.code}. ${link('kid')}`;
+    try{const Sh=plug('Share');if(Sh)await Sh.share({title:'Favored invite',text});else if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);toast('Invite copied.')}}catch(err){}return}
+  const t=e.target.closest('[data-cp]');if(!t)return;try{await navigator.clipboard.writeText(link(t.dataset.cp));t.textContent='Copied'}catch(err){toast(link(t.dataset.cp))}});
+function renderAcct(){const p=$('#acctPanel');p.hidden=!(FB&&FX&&FX.user);if(p.hidden)return;$('#leaveBtn').hidden=!(role==='kid'&&FX.fid);$('#acctWho').textContent=`${FX.user.email||'Signed in'} · ${role==='parent'?'Parent':'Kid'}`}
+$('#reportBtn').addEventListener('click',()=>{const u=FX&&FX.user;const body=`Describe the problem here.\n\n(Account: ${u?u.email:'unknown'}, family: ${FX&&FX.fid||'none'})`;location.href=`mailto:${SUPPORT}?subject=${encodeURIComponent('Favored: report a problem')}&body=${encodeURIComponent(body)}`;toast('Opening email to '+SUPPORT)});
+$('#leaveBtn').addEventListener('click',async e=>{const b=e.currentTarget;if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Tap again to leave';return}
+  try{if(db&&me)await db.doc('claims/'+me).delete().catch(()=>{});await FX.F.setDoc(FX.F.doc(FX.fdb,'users',FX.user.uid),{...FX.profile,family:null});location.href=location.pathname}catch(err){toast('Couldn\'t leave: '+err.message)}});
+$('#delBtn').addEventListener('click',()=>{if(!FX||!FX.user)return;const pw=(FX.user.providerData||[]).some(p=>p.providerId==='password');
+  $('#delWhat').textContent=role==='parent'?'This permanently deletes your account and your whole family board: every kid, photo, comment and notification. Kids\' accounts will be unlinked. This can\'t be undone.':'This permanently deletes your account and unlinks you from your family\'s board. This can\'t be undone.';
+  $('#delPwWrap').hidden=!pw;$('#delPw').value='';showErr('#delErr','');setMenu(false);$('#delSheet').hidden=false});
+$('#delCancel').addEventListener('click',()=>{$('#delSheet').hidden=true});
+$('#delGo').addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;showErr('#delErr','');const {F,Au,auth,fdb}=FX;const u=auth.currentUser;
+  try{
+    if((u.providerData||[]).some(p=>p.providerId==='password')){const pw=$('#delPw').value;if(!pw)throw{message:'Type your password to confirm.'};await Au.reauthenticateWithCredential(u,Au.EmailAuthProvider.credential(u.email,pw))}
+    else await Au.reauthenticateWithPopup(u,new Au.GoogleAuthProvider());
+    const fid=FX.fid;
+    if(role==='parent'&&fid&&canEdit){
+      for(const c of ['kids','notices','contacts','claims','family']){const q=await F.getDocs(F.collection(fdb,'families/'+fid+'/'+c));let bt=F.writeBatch(fdb),n=0;for(const d of q.docs){bt.delete(d.ref);if(++n%400===0){await bt.commit();bt=F.writeBatch(fdb)}}await bt.commit()}
+      if(FX.code)await F.deleteDoc(F.doc(fdb,'codes',FX.code)).catch(()=>{});
+      await F.deleteDoc(F.doc(fdb,'families',fid));
+    }else if(fid){await F.deleteDoc(F.doc(fdb,'families/'+fid+'/claims/'+u.uid)).catch(()=>{})}
+    await F.deleteDoc(F.doc(fdb,'users',u.uid));
+    await Au.deleteUser(u);
+    LS.set('fav-family','');LS.set('fav-kid','');
+    $('#delSheet').hidden=true;toast('Your account was deleted.');setTimeout(()=>location.href=location.pathname,1500);
+  }catch(err){showErr('#delErr',authMsg(err));b.disabled=false}});
+async function doSignOut(){try{await FX.Au.signOut(FX.auth)}catch(e){}LS.set('fav-kid','');location.href=location.pathname}
+$('#signOut').addEventListener('click',doSignOut);$('#jOut').addEventListener('click',doSignOut);
+
+/* onboarding gate */
+let pickRole=null,mode='up';
+function renderGate(){
+  $('#stRole').hidden=gate!=='role'||!!pickRole;$('#stAcct').hidden=gate!=='role'||!pickRole;$('#stJoin').hidden=gate!=='join';
+  if(gate==='role'&&pickRole){
+    const signedIn=!!(FX&&FX.user);
+    $('#acctTitle').textContent=signedIn?'Almost done':(mode==='up'?'Create your account':'Welcome back');
+    $('#acctLead').textContent=signedIn?`Signed in as ${FX.user.email}. Finish setting up as a ${pickRole}.`:(pickRole==='parent'?'Parents run the board. You\'ll get a family code to share with the kids.':'You\'ll join your family with the code from your parent.');
+    $('#gBtn').hidden=signedIn||NATIVE;$('#emailForm').hidden=signedIn;document.querySelector('.or').hidden=signedIn||NATIVE;$('#aConsent').hidden=mode!=='up'&&!signedIn;
+    if(signedIn&&!$('#aConsent').dataset.moved){$('#aConsent').dataset.moved=1;$('#emailForm').before($('#aConsent'))}
+    $('#aSubmit').textContent=signedIn?'Continue':(mode==='up'?'Create account':'Sign in');
+    $('#aPass').autocomplete=mode==='up'?'new-password':'current-password';
+    $('#aSwitch').textContent=mode==='up'?'I already have an account':'I need a new account';$('#aSwitch').hidden=signedIn;$('#aForgot').hidden=mode==='up'||signedIn;
+    if(signedIn&&!$('#finishBtn')){const b=document.createElement('button');b.id='finishBtn';b.className='full';b.textContent='Continue';b.addEventListener('click',()=>finish(b));$('#emailForm').after(b)}
+  }
+}
+function showErr(id,m){const e=$(id);e.textContent=m;e.hidden=!m}
+function authMsg(err){const c=err&&err.code||'';return({
+  'auth/email-already-in-use':'That email already has an account. Tap "I already have an account."',
+  'auth/invalid-credential':'Email or password didn\'t match.','auth/wrong-password':'Email or password didn\'t match.','auth/user-not-found':'No account with that email yet.',
+  'auth/weak-password':'Use at least 6 characters.','auth/invalid-email':'That email doesn\'t look right.',
+  'auth/popup-closed-by-user':'','auth/cancelled-popup-request':'',
+  'auth/operation-not-allowed':'That sign-in method is turned off in Firebase.','auth/unauthorized-domain':'This website isn\'t on Firebase\'s Authorized domains list.',
+  'auth/too-many-requests':'Too many tries. Wait a minute and try again.','auth/missing-password':'Type your password.'})[c]??(err&&err.message||'Something went wrong.')}
+document.querySelector('.roles').addEventListener('click',e=>{const b=e.target.closest('[data-role]');if(!b)return;pickRole=b.dataset.role;mode='up';showErr('#aErr','');renderGate()});
+$('#aBack').addEventListener('click',()=>{pickRole=null;renderGate()});
+$('#aSwitch').addEventListener('click',()=>{mode=mode==='up'?'in':'up';showErr('#aErr','');renderGate()});
+$('#aForgot').addEventListener('click',async()=>{const em=$('#aEmail').value.trim();if(!em)return showErr('#aErr','Type your email first, then tap Forgot password.');try{await FX.Au.sendPasswordResetEmail(FX.auth,em);showErr('#aErr','');toast('Check your email for a reset link.')}catch(err){showErr('#aErr',authMsg(err))}});
+async function afterAuth(){const {F,fdb,auth}=FX;const u=auth.currentUser;
+  const p=await F.getDoc(F.doc(fdb,'users',u.uid));
+  if(!p.exists()){if(!$('#aAge').checked)throw{code:'consent',message:'Please confirm you\'re 13 or older and agree to the Terms.'};await F.setDoc(F.doc(fdb,'users',u.uid),{role:pickRole,family:(pickRole==='kid'&&qs.get('family'))||null,created:Date.now(),ageOk:true,termsAt:Date.now()})}
+  history.replaceState(null,'',location.pathname+location.search);location.reload()}
+async function finish(b){b.disabled=true;try{FX.user=FX.auth.currentUser;await afterAuth()}catch(err){showErr('#aErr',authMsg(err));b.disabled=false}}
+$('#gBtn').addEventListener('click',async()=>{if(!FX)return;showErr('#aErr','');if(mode==='up'&&!$('#aAge').checked)return showErr('#aErr','Please confirm you\'re 13 or older and agree to the Terms.');try{await FX.Au.signInWithPopup(FX.auth,new FX.Au.GoogleAuthProvider());await afterAuth()}catch(err){showErr('#aErr',authMsg(err))}});
+$('#emailForm').addEventListener('submit',async e=>{e.preventDefault();if(!FX)return;if(mode==='up'&&!$('#aAge').checked)return showErr('#aErr','Please confirm you\'re 13 or older and agree to the Terms.');const b=$('#aSubmit');b.disabled=true;showErr('#aErr','');
+  try{const em=$('#aEmail').value.trim(),pw=$('#aPass').value;
+    if(mode==='up')await FX.Au.createUserWithEmailAndPassword(FX.auth,em,pw);else await FX.Au.signInWithEmailAndPassword(FX.auth,em,pw);
+    await afterAuth()}catch(err){showErr('#aErr',authMsg(err));b.disabled=false}});
+$('#joinForm').addEventListener('submit',async e=>{e.preventDefault();const b=$('#jBtn');b.disabled=true;showErr('#jErr','');
+  try{const code=$('#jCode').value.trim().toUpperCase();const c=await FX.F.getDoc(FX.F.doc(FX.fdb,'codes',code));
+    if(!c.exists())throw{message:'No family with that code. Check it with your parent.'};
+    await FX.F.setDoc(FX.F.doc(FX.fdb,'users',FX.user.uid),{...FX.profile,family:c.data().family});
+    history.replaceState(null,'',location.pathname+'?family='+c.data().family+'#kid');location.reload()}
+  catch(err){showErr('#jErr',err.message||'Couldn\'t join.');b.disabled=false}});
+
+/* ---------- boot ---------- */
+route();
+(async()=>{
+  try{U=await claude.use('user')}catch(e){U=null}
+  if(U){try{canEdit=!!(await U.canEdit())}catch(e){}try{me=await U.id()}catch(e){me=null}}
+  else canEdit=true;
+  try{db=await claude.use('db')}catch(e){db=null}
+  if(!db&&FB){try{await initFirebase()}catch(e){console.warn(e);gate=null;toast(e&&e.message?e.message:'Couldn\'t reach the shared board.')}}
+  renderShare();renderAcct();
+  if(gate){S.loaded=true;route();return}
+  if(!db){loadLocal();S.loaded=true;renderAll();route();return}
+  const timer=setTimeout(()=>{if(!S.loaded)$('#board').innerHTML='<li class="empty">Couldn\'t reach the board. Check your connection.</li>'},10000);
+  const done=()=>{if(!S.loaded){S.loaded=true;clearTimeout(timer)}};
+  const err=e=>{clearTimeout(timer);toast('Sync problem: '+(e&&e.message||'unknown'))};
+  db.doc('family/state').onSnapshot(s=>{const d=s.exists?s.data():null;S.order=d&&Array.isArray(d.order)?[...d.order]:[];S.stateAt=d&&d.at;
+    if(S.pending&&!dragging&&S.pending.join()===effOrder().join())S.pending=null;done();renderAll()},err);
+  db.doc('family/settings').onSnapshot(s=>{S.settings=s.exists?{...s.data()}:{};renderAll()},err);
+  db.collection('kids').onSnapshot(q=>{const m={};q.docs.forEach(d=>m[d.id]={...d.data()});S.kids=m;if(!q.metadata||!q.metadata.fromCache)done();renderAll()},err);
+  if(canEdit)db.collection('contacts').onSnapshot(q=>{const m={};q.docs.forEach(d=>m[d.id]={...d.data()});S.contacts=m},()=>{});
+  db.collection('claims').onSnapshot(q=>{const m={};q.docs.forEach(d=>{const v=d.data();if(v&&v.kid)m[d.id]=v.kid});S.claims=m;renderAll();route()},()=>{});
+  db.collection('notices').orderBy('at','desc').limit(40).onSnapshot(q=>{
+    const list=q.docs.map(d=>({...d.data(),id:d.id}));const fresh=list.filter(n=>!seenIds.has(n.id));list.forEach(n=>seenIds.add(n.id));
+    S.notices=list;if(!firstNotices&&fresh.length)onNewNotices(fresh);firstNotices=false;renderAll()},err);
+  route();
+})();
+renderChips();
+}
+</script>
+</body>
+</html>

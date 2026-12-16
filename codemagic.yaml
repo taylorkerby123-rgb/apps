@@ -172,3 +172,42 @@ workflows:
     scripts: *ios_scripts
     artifacts: *ios_artifacts
     publishing: *ios_publish
+
+  favored-ios:
+    name: Favored iOS to TestFlight
+    <<: *ios_base
+    working_directory: favored
+    environment:
+      <<: *ios_env
+      vars:
+        BUNDLE_ID: com.ateyourhomework.favored
+        FIREBASE_IOS_APP_ID: "REPLACE_WITH_IOS_APP_ID"  # FILL ME: Firebase > Project settings > Favored iOS app > App ID (1:710536597237:ios:...)
+    scripts:
+      - name: Install packages
+        script: npm ci
+      - name: Add Firebase iOS app ID
+        script: |
+          if [ "$FIREBASE_IOS_APP_ID" = "REPLACE_WITH_IOS_APP_ID" ]; then echo "Fill in FIREBASE_IOS_APP_ID in codemagic.yaml"; exit 1; fi
+          sed -i '' "s/REPLACE_WITH_IOS_APP_ID/$FIREBASE_IOS_APP_ID/" ios/App/App/GoogleService-Info.plist
+      - name: Build web files and copy into iOS project
+        script: npm run build && npx cap sync ios
+      - name: Set up keychain
+        script: keychain initialize
+      - name: Fetch signing files from Apple
+        script: |
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_STORE \
+            --certificate-key=@env:CERTIFICATE_PRIVATE_KEY \
+            --create
+      - name: Add certificates to keychain
+        script: keychain add-certificates
+      - name: Apply signing profiles
+        script: xcode-project use-profiles
+      - name: Set build number
+        script: |
+          cd ios/App
+          agvtool new-version -all $BUILD_NUMBER
+      - name: Build IPA
+        script: xcode-project build-ipa --project "ios/App/App.xcodeproj" --scheme "App"
+    artifacts: *ios_artifacts
+    publishing: *ios_publish
