@@ -13,13 +13,13 @@
 --woodTex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='200'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.003 .22' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .12 0 0 0 0 .06 0 0 0 1.6 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--wall);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+body{margin:0;background:var(--wall);color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
 h1,h2{margin:0;font-weight:400}
-button,input,textarea{font:inherit;font-size:16px}
-button{cursor:pointer;min-height:44px;border-radius:6px;border:0;padding:0 18px;background:#1d1c22;color:#f6f3ea;font-weight:600}
+button,input,textarea{font:inherit;font-size:17px}
+button{cursor:pointer;min-height:48px;border-radius:6px;border:0;padding:0 18px;background:#1d1c22;color:#f6f3ea;font-weight:600}
 button.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
 button:disabled{opacity:.45;cursor:default}
-input,textarea{min-height:44px;border-radius:4px;border:1.5px solid #cfc6b4;background:#fffdf7;color:#1d1c22;padding:10px 12px;width:100%}
+input,textarea{min-height:48px;border-radius:4px;border:1.5px solid #cfc6b4;background:#fffdf7;color:#1d1c22;padding:10px 12px;width:100%}
 textarea{resize:vertical;min-height:70px}
 :focus-visible{outline:3px solid #f0c04a;outline-offset:2px}
 [hidden]{display:none!important}
@@ -52,7 +52,7 @@ textarea{resize:vertical;min-height:70px}
 .ph img{filter:contrast(1.06) saturate(.86) sepia(.08)}
 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,#ffffff14,transparent 30%,transparent 75%,#00000014);box-shadow:inset 0 1px 2px #00000059,inset 0 0 14px #00000033}
 .ini{display:grid;place-items:center;font-family:"Permanent Marker",cursive;font-size:calc(var(--pw,240px) * .26);color:#ffffffb0}
-.cap{height:calc(var(--pw,240px) * .36);overflow:hidden;padding:calc(var(--pw,240px) * .04) calc(var(--pw,240px) * .01) calc(var(--pw,240px) * .03);color:#1c1c22;font-family:"Permanent Marker",cursive;text-shadow:0 0 .6px #1c1c22b0}
+.cap{height:calc(var(--pw,240px) * .37);overflow:hidden;padding:calc(var(--pw,240px) * .045) calc(var(--pw,240px) * .02) calc(var(--pw,240px) * .035);color:#1c1c22;font-family:"Permanent Marker",cursive;text-shadow:0 0 .6px #1c1c22b0}
 .nm{display:flex;align-items:baseline;gap:.35em;font-size:calc(var(--pw,240px) * .095);line-height:1.05;white-space:nowrap}
 .nm>span{flex:none}
 .mv svg{width:.6em;height:.75em;vertical-align:-.05em;margin-right:.08em}
@@ -60,14 +60,15 @@ textarea{resize:vertical;min-height:70px}
 .first .rk::after{content:"";position:absolute;inset:-.26em -.36em -.16em -.32em;border:.1em solid var(--red);border-radius:52% 46% 50% 44%;transform:rotate(-8deg);opacity:.82;filter:blur(.25px)}
 .mv{margin-left:auto;font-size:.72em}
 .up{color:#1f7a3a}.dn{color:var(--red)}
-.why{font-size:calc(var(--pw,240px) * .058);line-height:1.22;margin:.3em 0 0;color:#26262d;opacity:.94;overflow-wrap:anywhere}
+.why{font-size:calc(var(--pw,240px) * .07);line-height:1.22;margin:.3em 0 0;color:#26262d;opacity:.94;overflow-wrap:anywhere}
+.why.clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sortable-ghost .pol{opacity:.3}
 .sortable-chosen .pol{box-shadow:0 30px 40px -10px #000b;transform:rotate(0) scale(1.04)}
 .empty{grid-column:1/-1;font-family:"Permanent Marker",cursive;font-size:22px;color:#2a1708;text-align:center}
 /* papers + sticky */
 .paper{position:relative;background:linear-gradient(175deg,#fbf9f3,#efeadf);color:#1d1c22;box-shadow:0 2px 3px #0005,0 18px 28px -14px #000b}
 .sticky{--ps:16px;position:relative;background:linear-gradient(175deg,#fae880,#f0d65a);color:#2a2416;box-shadow:0 2px 2px #0003,0 22px 24px -14px #000b;transform:rotate(2deg);font-family:"Permanent Marker",cursive}
-.small{font-size:13px;color:#6b6457;margin:10px 0 0}
+.small{font-size:15px;color:#5a5448;margin:10px 0 0}
 .err{color:var(--red);font-size:14px;margin:8px 0 0;min-height:0}
 </style>
 
@@ -90,12 +91,12 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
 .badge{background:var(--red);color:#fff;font-family:Inter,sans-serif;font-size:12px;font-weight:600;border-radius:99px;padding:0 7px;margin-left:10px}
 .dsec{border-top:1px dashed #c3baa8;padding-top:16px;margin-top:16px}
 .dsec h2{font-family:"Permanent Marker",cursive;font-size:22px;margin-bottom:2px}
-.dsec label{display:block;font-size:13px;color:#6b6457;margin:12px 0 6px}
+.dsec label{display:block;font-size:15px;color:#5a5448;margin:12px 0 6px}
 .dsec .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .links2{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:15px}.links2 li{display:flex;justify-content:space-between;border-bottom:1px dotted #cfc6b4;padding-bottom:4px}.links2 b{font-weight:600;color:#8a8275}.links2 b.ok{color:#1f7a3a}
 .taken{opacity:.45;pointer-events:none}
 .code{font-family:"Inter Tight",sans-serif;font-size:30px;letter-spacing:.18em;margin:4px 0 0}
-.feed{list-style:none;padding:0 0 0 14px;margin:6px 0 0;font-family:Caveat,cursive;font-size:20px;line-height:28px;font-weight:500;background:repeating-linear-gradient(180deg,transparent 0 27px,#9fb7d466 27px 28px)}
+.feed{list-style:none;padding:0 0 0 14px;margin:6px 0 0;font-family:Caveat,cursive;font-size:23px;line-height:30px;font-weight:500;background:repeating-linear-gradient(180deg,transparent 0 29px,#9fb7d466 29px 30px)}
 .feed li.big{color:var(--red)}
 .feed time{font-size:16px;color:#7a7266;margin-left:6px}
 </style>
@@ -107,6 +108,7 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
     <a href="#mom" id="nMom">Board</a>
     <a href="#kid" id="nKid">Me<span class="badge" id="kidBadge" hidden></span></a>
     <a href="#frame" id="nFrame">Display</a>
+    <a href="#report" id="nReport">Report</a>
   </nav>
   <section class="dsec" id="addPanel">
     <h2>Add a kid</h2>
@@ -127,12 +129,12 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
     <label for="setParent">Parent</label>
     <input id="setParent" list="parents" maxlength="24">
     <datalist id="parents"><option value="Mom"><option value="Dad"><option value="Grandma"><option value="Grandpa"><option value="Nana"><option value="Abuela"></datalist>
-    <label for="setFamily">Family name</label>
-    <input id="setFamily" maxlength="40">
+    <label for="setFamily">Family last name</label>
+    <input id="setFamily" maxlength="30" placeholder="e.g. Kerby">
     <div class="row"><button id="saveSet">Save</button></div>
   </section>
   <section class="dsec" id="acctPanel" hidden><h2>Account</h2><p class="small" id="acctWho" style="margin-top:2px"></p>
-    <div class="dbtns"><button class="ghost" id="signOut">Sign out</button><button class="ghost" id="reportBtn">Report a problem</button><button class="ghost" id="leaveBtn" hidden>Leave this family</button><button class="ghost danger" id="delBtn">Delete my account</button></div>
+    <div class="dbtns"><button class="ghost" id="signOut">Sign out</button><button class="ghost" id="reportBtn">Report a problem</button><button class="ghost" id="leaveBtn" hidden>Leave this family</button><button class="ghost" id="newFamBtn" hidden>Start a new family</button><button class="ghost danger" id="delBtn">Delete my account</button></div>
     <p class="small"><a href="https://favored-rankings-kerby.netlify.app/terms.html" target="_blank" rel="noopener">Terms</a> · <a href="https://favored-rankings-kerby.netlify.app/privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="https://favored-rankings-kerby.netlify.app/support.html" target="_blank" rel="noopener">Support</a></p></section>
 </aside>
 
@@ -155,33 +157,34 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
 .links{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
 .lnk{background:none;border:0;padding:0;min-height:36px;color:#1d1c22;text-decoration:underline;font-weight:500;font-size:14px}
 .full{width:100%}
-.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.35;color:#4a453c;text-align:left}
-.consent input{width:20px;height:20px;min-height:0;flex:none;margin:1px 0 0;accent-color:#1d1c22}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.35;color:#4a453c;text-align:left}
+.consent input{width:24px;height:24px;min-height:0;flex:none;margin:1px 0 0;accent-color:#1d1c22}
 .consent a{color:#1d1c22}
 .dbtns{display:grid;gap:8px;margin-top:12px}.dbtns button{width:100%}
 .danger{color:#c3172b!important;border-color:#c3172b!important}
 </style>
 <main class="view" id="vAuth" hidden>
   <div class="frameW"><div class="cork">
-    <div class="ttl"><div class="nb"><span class="tp"></span><div class="pg"><h1>Rankings</h1></div></div></div>
+    <div class="ttl"><div class="nb"><span class="tp"></span><div class="pg"><h1 class="rt">Rankings</h1></div></div></div>
     <div class="welcome"><div class="wcard paper"><span class="pin"></span>
       <div id="stRole">
         <h2>Welcome to Favored</h2>
-        <p class="lead">First, who are you in this family?</p>
+        <p class="lead">Who are you?</p>
         <div class="roles">
-          <button data-role="parent"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="22" width="12" height="20" rx="2" fill="#8a8278"/><rect x="18" y="8" width="12" height="34" rx="2" fill="#d8b46a"/><rect x="32" y="28" width="12" height="14" rx="2" fill="#8a8278"/></svg><b>Parent</b><span>I do the ranking</span></button>
+          <button data-role="parent"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="22" width="12" height="20" rx="2" fill="#8a8278"/><rect x="18" y="8" width="12" height="34" rx="2" fill="#d8b46a"/><rect x="32" y="28" width="12" height="14" rx="2" fill="#8a8278"/></svg><b>Parent</b><span>I rank</span></button>
           <button data-role="kid"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="6" width="30" height="36" rx="1" fill="#fbfbf8" stroke="#1c1c22" stroke-width="2"/><rect x="13" y="10" width="22" height="22" fill="#56607a"/><circle cx="24" cy="6" r="3.5" fill="#ea2208"/></svg><b>Kid</b><span>I get ranked</span></button>
         </div>
       </div>
       <div id="stAcct" hidden>
         <h2 id="acctTitle">Create your account</h2>
         <p class="lead" id="acctLead"></p>
+        <input id="aFam" maxlength="30" placeholder="Family last name (e.g. Kerby)" autocomplete="family-name" style="margin-bottom:12px" hidden>
         <button class="gbtn" id="gBtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.2 5.6c4.2-3.9 7.1-9.6 7.1-17.1z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.9l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.2-5.6c-2.2 1.5-5 2.4-8.7 2.4-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>
         <div class="or">or with email</div>
         <form class="stack" id="emailForm">
           <input id="aEmail" type="email" autocomplete="email" placeholder="Email" required>
           <input id="aPass" type="password" autocomplete="new-password" placeholder="Password (6+ characters)" required minlength="6">
-          <label class="consent" id="aConsent"><input type="checkbox" id="aAge"> <span>I'm 13 or older and I agree to the <a href="https://favored-rankings-kerby.netlify.app/terms.html" target="_blank" rel="noopener">Terms</a> and <a href="https://favored-rankings-kerby.netlify.app/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+          <label class="consent" id="aConsent"><input type="checkbox" id="aAge"> <span>I'm 13+ and agree to the <a href="https://favored-rankings-kerby.netlify.app/terms.html" target="_blank" rel="noopener">Terms</a> and <a href="https://favored-rankings-kerby.netlify.app/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
           <button type="submit" class="full" id="aSubmit">Create account</button>
         </form>
         <p class="err" id="aErr" hidden></p>
@@ -189,7 +192,7 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
       </div>
       <div id="stJoin" hidden>
         <h2>Join your family</h2>
-        <p class="lead">Ask your parent for the family code. It's in their menu under Invite.</p>
+        <p class="lead">Enter the code from your parent.</p>
         <form class="stack" id="joinForm">
           <input id="jCode" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="Family code" style="text-transform:uppercase;letter-spacing:.2em;font-size:20px;text-align:center" required>
           <button type="submit" class="full" id="jBtn">Join</button>
@@ -203,7 +206,7 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
 
 <main class="view" id="vMom" hidden>
   <div class="frameW"><div class="cork">
-    <div class="ttl"><div class="nb"><span class="tp"></span><div class="pg"><h1>Rankings</h1></div></div></div>
+    <div class="ttl"><div class="nb"><span class="tp"></span><div class="pg"><h1 class="rt">Rankings</h1></div></div></div>
     <ol class="grid tap" id="board"><li class="empty">Loading the family…</li></ol>
   </div></div>
 </main>
@@ -223,7 +226,7 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
 </style>
 <main class="view" id="vKid" hidden>
   <div class="frameW"><div class="cork">
-    <div class="ttl"><div class="nb"><span class="tp"></span><div class="pg"><h1 id="kidTitle">Rankings</h1></div></div></div>
+    <div class="ttl"><div class="nb"><span class="tp"></span><div class="pg"><h1 id="kidTitle" class="rt">Rankings</h1></div></div></div>
     <ol class="grid tap" id="pickGrid" hidden></ol>
     <div class="kidwrap" id="kidMain" hidden>
       <div id="kPol"></div>
@@ -231,8 +234,7 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
         <div class="big" id="kRank"></div>
         <div class="t" id="kTier"></div>
         <div class="m" id="kMsg"></div>
-        <div class="last" id="kLast"></div>
-        <div class="kidAct"><button id="appeal">File an appeal</button><button id="switchKid" class="ghost">Not you?</button></div>
+        <div class="kidAct"><button id="appeal">File an appeal</button><button id="switchKid" class="ghost">Not me</button></div>
       </div>
     </div>
   </div></div>
@@ -246,9 +248,38 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
 .flash .nb{animation:wig .5s ease 4}
 @keyframes wig{50%{transform:rotate(1deg) scale(1.04)}}
 </style>
+<style>
+.rpt{min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:4px 2px 18px}
+.rpt .paper{max-width:880px;margin:0 auto;padding:clamp(18px,3vw,34px);transform:rotate(-.3deg)}
+.rpt h2{font-family:"Permanent Marker",cursive;font-size:26px;margin:0 0 4px}
+.rpt h3{font-family:"Permanent Marker",cursive;font-weight:400;font-size:22px;margin:26px 0 8px}
+.rpt .sub{color:#5a5448;font-size:16px;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 4px}
+.kpi{background:#fbf6e4;border:1px solid #e3d9b8;padding:12px 14px}
+.kpi b{display:block;font-family:"Permanent Marker",cursive;font-weight:400;font-size:28px;line-height:1.1}
+.kpi span{font-size:15px;color:#5a5448}
+.chart{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:16px;margin:6px 0 0}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.rtable{width:100%;border-collapse:collapse;font-size:16px;margin-top:6px}
+.rtable th{text-align:left;font-size:14px;color:#5a5448;font-weight:600;border-bottom:2px solid #1d1c22;padding:6px 8px 6px 0}
+.rtable td{border-bottom:1px solid #ddd4bf;padding:8px 8px 8px 0;vertical-align:top}
+.rbar{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-bottom:6px}
+.rempty{font-size:18px;color:#4a453c;margin:18px 0}
+</style>
+<main class="view" id="vReport" hidden>
+  <div class="frameW"><div class="cork">
+    <div class="ttl"><div class="nb"><span class="tp"></span><div class="pg"><h1 id="repTitle">Report</h1></div></div></div>
+    <div class="rpt"><div class="paper"><span class="pin" style="--pc:#c3172b"></span>
+      <div class="rbar"><button id="repDl">Download PDF</button></div>
+      <div id="repBody"><p class="rempty">Loading…</p></div>
+    </div></div>
+  </div></div>
+</main>
+
 <main class="view" id="vFrame" hidden>
   <div class="frameW"><div class="cork">
-    <div class="ttl" style="justify-content:center;padding:0"><div class="nb"><span class="tp"></span><div class="pg"><h1>Rankings</h1></div></div></div>
+    <div class="ttl" style="justify-content:center;padding:0"><div class="nb"><span class="tp"></span><div class="pg"><h1 class="rt">Rankings</h1></div></div></div>
     <ol class="grid" id="fBody"></ol>
   </div></div>
   <div class="fctl"><button id="fsBtn">Full screen</button><a href="#mom" id="fExit">Exit</a></div>
@@ -257,16 +288,16 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
 <style>
 .pend{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:0 12px max(12px,env(safe-area-inset-bottom))}
 .pend .in{max-width:860px;margin:0 auto;background:linear-gradient(180deg,#f8e47c,#f0d55c);color:#2a2416;padding:12px 16px 14px;box-shadow:0 14px 30px #000a;transform:rotate(-.4deg)}
-.pend b{font-family:"Permanent Marker",cursive;font-size:19px;font-weight:400}
+.pend b{font-family:"Permanent Marker",cursive;font-size:22px;font-weight:400}
 .chips{display:flex;gap:6px;margin:8px 0;overflow-x:auto;scrollbar-width:none}
-.chip{flex:none;min-height:36px;padding:0 12px;background:transparent;border:1.5px solid #2a241680;color:#2a2416;font-size:14px;font-weight:500}
+.chip{flex:none;min-height:44px;padding:0 14px;background:transparent;border:1.5px solid #2a241680;color:#2a2416;font-size:16px;font-weight:600}
 .chip.on{background:#2a2416;color:#f8e47c}
 .prow{display:flex;gap:8px;flex-wrap:wrap}
 .prow input{flex:1 1 200px;border-color:#2a241640}
 .sheet{position:fixed;inset:0;z-index:60;background:#000b;display:grid;place-items:center;padding:16px}
 .sheet .paper{width:min(100%,460px);max-height:92vh;overflow:auto;padding:24px 22px 22px;transform:rotate(-.5deg)}
 .sheet h2{font-family:"Permanent Marker",cursive;font-size:24px}
-.sheet label{display:block;font-size:13px;color:#6b6457;margin:12px 0 6px}
+.sheet label{display:block;font-size:15px;color:#5a5448;margin:12px 0 6px}
 .sheet .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:90;display:grid;gap:10px;width:min(92vw,420px)}
 .toast{background:linear-gradient(175deg,#fae880,#f0d65a);color:#2a2416;font-family:Caveat,cursive;font-size:23px;font-weight:700;line-height:1.15;padding:14px 18px;box-shadow:0 16px 30px #000b;transform:rotate(-1deg);animation:pop .3s ease}
@@ -279,10 +310,10 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
 .txl small{color:#6b6457}
 </style>
 <div class="pend" id="pend" hidden><div class="in">
-  <b>Unpublished changes</b>
+  <b id="pendTitle">Why the move?</b>
   <div class="chips" id="chips"></div>
   <div class="prow">
-    <input id="reason" placeholder="Or write your own reason" maxlength="120">
+    <input id="reason" placeholder="Or type a reason" maxlength="60">
     <button class="ghost" id="undo">Discard</button>
     <button id="publish">Publish</button>
   </div>
@@ -294,27 +325,37 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
     <input id="eName" maxlength="40">
     <label for="ePhoto">New photo</label>
     <input id="ePhoto" type="file" accept="image/*">
-    <label for="eTel">Mobile number (for texts, only you can see it)</label>
+    <label for="eTel">Phone (for texts, private)</label>
     <input id="eTel" type="tel" inputmode="tel" maxlength="20" autocomplete="off">
-    <label for="eNote">Comment on the Polaroid</label>
-    <textarea id="eNote" maxlength="120" placeholder="Leave blank to show the latest reason"></textarea>
-    <div class="row"><button class="ghost" id="eUp">Move up</button><button class="ghost" id="eDn">Move down</button></div>
+    <label for="eNote">Comment</label>
+    <textarea id="eNote" maxlength="120" placeholder="Optional"></textarea>
+    <div class="row"><button class="ghost" id="eUp">▲ Move up</button><button class="ghost" id="eDn">▼ Move down</button></div>
     <div class="row"><button id="eSave">Save</button><button class="ghost" id="eCancel">Cancel</button><button class="ghost" id="eDel" style="color:#c3172b">Disown</button></div>
   </div>
 </div>
 <div class="sheet" id="txt" hidden>
   <div class="paper"><span class="pin" style="--pc:#047a58"></span>
     <h2>Send the texts</h2>
-    <p class="small" style="margin-top:4px">Each one opens your Messages app ready to send.</p>
+    <p class="small" style="margin-top:4px">Tap to open Messages.</p>
     <ul class="txl" id="txList"></ul>
     <div class="row"><button class="ghost" id="txDone">Done</button></div>
+  </div>
+</div>
+<div class="sheet" id="newFamSheet" hidden>
+  <div class="paper"><span class="pin" style="--pc:#047a58"></span>
+    <h2>Start a new family</h2>
+    <p class="small" style="font-size:16px;color:#4a453c">This clears your board and makes a new family code.</p>
+    <label for="nfName">Family last name</label>
+    <input id="nfName" maxlength="30" placeholder="e.g. Kerby">
+    <p class="err" id="nfErr" hidden></p>
+    <div class="row"><button id="nfGo">Start fresh</button><button class="ghost" id="nfCancel">Cancel</button></div>
   </div>
 </div>
 <div class="sheet" id="delSheet" hidden>
   <div class="paper"><span class="pin" style="--pc:#ea2208"></span>
     <h2>Delete your account?</h2>
     <p class="small" id="delWhat" style="font-size:15px;color:#4a453c"></p>
-    <div id="delPwWrap"><label for="delPw">Type your password to confirm</label><input id="delPw" type="password" autocomplete="current-password"></div>
+    <div id="delPwWrap"><label for="delPw">Your password</label><input id="delPw" type="password" autocomplete="current-password"></div>
     <p class="err" id="delErr" hidden></p>
     <div class="row"><button class="danger ghost" id="delGo">Delete forever</button><button id="delCancel">Keep my account</button></div>
   </div>
@@ -331,18 +372,18 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const COLORS=['#6a5a4a','#4f6a6a','#7a6040','#566b52','#7a5058','#56607a'];
 const PINS=['#ea2208','#0866a8','#efcc08','#047a58','#ebe9e3','#ea2208'];
 const MID=['Meets expectations','Meets some expectations','Under review','Needs improvement','Exists. Noted.'];
-const REASONS=['Called me this week','Forgot my birthday','Gave me grandchildren','Fixed my printer','Left dishes in the sink','Brought snacks','Took my side','No reason. I\'m the parent.'];
-const APPEALS=['Your appeal has been logged. Expected response time: never.','{P} has reviewed your appeal and stands by the decision.','Appeal received. Your siblings have been cc\'d.','Appeals are processed on the 31st of February.','Thank you for your feedback. It has been noted and disregarded.','Your appeal is in the queue behind 4,000 others. All from you.'];
+const REASONS=['Called me','Forgot my birthday','Gave me grandkids','Fixed my printer','Left dishes out','Brought snacks','No reason'];
+const APPEALS=['Appeal denied.','{P} stands by the decision.','Appeals are heard on February 31st.','Noted. And ignored.','Your siblings have been told.'];
 const FB=window.FAVORED_FIREBASE;
 const SUPPORT='taylor@ateyourhomework.com';
 const CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
 const plug=n=>NATIVE&&CAP.Plugins?CAP.Plugins[n]:null;
 const buzz=(s='Light')=>{try{plug('Haptics')?.impact({style:s})}catch(e){}};
 const BAD=/\b(fuck\w*|shit\w*|bitch\w*|cunt\w*|asshole\w*|dick(head)?s?|bastard\w*|whore\w*|slut\w*|retard\w*|fag\w*|nigg\w*|kill yourself|kys)\b/i;
-const clean=(...t)=>{if(t.some(x=>BAD.test(String(x||'')))){toast('Keep it friendly. That word isn\'t allowed on the board.');return false}return true};
+const clean=(...t)=>{if(t.some(x=>BAD.test(String(x||'')))){toast('Please keep it friendly.');return false}return true};
 
 let db=null,U=null,me=null,canEdit=false,sortable=null,dragging=false,editing=null,chip=null,wake=null,moved=false,gate=null,role=null,FX=null;
-const S={kids:{},order:[],settings:{},notices:[],claims:{},contacts:{},pending:null,loaded:false};
+const S={kids:{},order:[],settings:{},notices:[],claims:{},contacts:{},pending:null,loaded:false,active:[],reasons:{}};
 const seenIds=new Set();let firstNotices=true;
 
 const P=()=>S.settings.parent||'Mom';
@@ -359,7 +400,7 @@ function initials(n){return String(n||'?').trim().split(/\s+/).map(w=>w[0]).slic
 function pic(k){if(!k)return '';const c=COLORS[(k.color|0)%COLORS.length];return k.photo?`<img src="${/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(k.photo)?k.photo:'/_blob/'+esc(k.photo)}" alt="">`:`<span class="ini" style="background:${c}">${esc(initials(k.name))}</span>`}
 function lastNotice(id){return S.notices.find(x=>x.kid===id&&x.kind==='move')}
 function lastMove(id){const n=lastNotice(id);return n?n.from-n.to:0}
-function why(id,i){const k=S.kids[id];if(k.note)return k.note;const l=lastNotice(id);if(l)return l.reason+(l.to<l.from?'. Moved up.':'. Moved down.');return i===0?'Calls on Sundays. Never forgets.':'No comment at this time.'}
+function why(id,i){const k=S.kids[id];if(k.note)return k.note;const l=lastNotice(id);if(l)return l.reason+'.';return i===0?'Calls on Sundays.':'No comment.'}
 const ARW=u=>`<svg viewBox="0 0 10 12" aria-hidden="true"><path d="${u?'M5 11V2M1.6 5.2L5 1.6l3.4 3.6':'M5 1v9M1.6 6.8L5 10.4l3.4-3.6'}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 function mvTag(id){const d=lastMove(id);return d>0?`<span class="mv up" aria-label="up ${d}">${ARW(1)}${d}</span>`:d<0?`<span class="mv dn" aria-label="down ${-d}">${ARW(0)}${-d}</span>`:''}
 function polaroid(id,i,n,o={}){const k=S.kids[id];return `<div class="pol${i===0?' first':''}" style="--r:${rot(id)}deg"><span class="pin" style="--pc:${pinC(id)}"></span>
@@ -377,9 +418,11 @@ function shrink(root){root.querySelectorAll('.cap').forEach(cap=>{
   const nm=cap.querySelector('.nm'),w=cap.querySelector('.why');
   nm.style.fontSize='';if(w)w.style.fontSize='';
   let f=parseFloat(getComputedStyle(nm).fontSize),i=0;while(nm.scrollWidth>nm.clientWidth+1&&i++<20){f*=.93;nm.style.fontSize=f+'px'}
-  if(w){let g=parseFloat(getComputedStyle(w).fontSize);i=0;while(cap.scrollHeight>cap.clientHeight+1&&i++<25){g*=.93;w.style.fontSize=g+'px'}}})}
-const fitAll=()=>{fit($('#board'),$('#board').querySelectorAll('li.card').length);fit($('#fBody'),$('#fBody').querySelectorAll('li').length);if(!$('#pickGrid').hidden)fit($('#pickGrid'),$('#pickGrid').querySelectorAll('li.card').length)};
-const ro=new ResizeObserver(fitAll);if(document.fonts)document.fonts.ready.then(()=>{fitAll();shrink($('#kPol'))});['#board','#fBody','#pickGrid'].forEach(s=>ro.observe($(s)));
+  if(w){w.classList.remove('clip');let g=parseFloat(getComputedStyle(w).fontSize);i=0;
+    while(cap.scrollHeight>cap.clientHeight-2&&i++<25&&g>11){g*=.93;w.style.fontSize=g+'px'}
+    if(cap.scrollHeight>cap.clientHeight-2)w.classList.add('clip')}})}
+const fitAll=()=>{fitTitles();fit($('#board'),$('#board').querySelectorAll('li.card').length);fit($('#fBody'),$('#fBody').querySelectorAll('li').length);if(!$('#pickGrid').hidden)fit($('#pickGrid'),$('#pickGrid').querySelectorAll('li.card').length)};
+const ro=new ResizeObserver(fitAll);if(document.fonts)document.fonts.ready.then(()=>{fitAll();shrink($('#kPol'))});addEventListener('orientationchange',()=>setTimeout(()=>{fitAll();shrink($('#kPol'))},300));['#board','#fBody','#pickGrid'].forEach(s=>ro.observe($(s)));
 
 /* storage */
 async function put(path,obj){if(db){await db.doc(path).set(obj);return}applyLocal(path,obj);renderAll()}
@@ -401,37 +444,49 @@ function renderMom(){
   if(dragging)return;
   const o=viewOrder(),n=o.length,b=$('#board');
   if(!S.loaded)return;
-  if(!n){b.innerHTML=`<li class="empty">Nobody's on the board yet.</li>`;return}
+  if(!n){b.style.gridTemplateColumns='1fr';b.innerHTML=canEdit?`<li class="empty"><button id="firstKid" style="font-family:Inter,sans-serif;font-size:20px;min-height:60px;padding:0 28px">+ Add your first kid</button></li>`:`<li class="empty">Nobody's on the board yet.</li>`;return}
   b.innerHTML=o.map((id,i)=>`<li class="card" data-id="${esc(id)}">${polaroid(id,i,n,{mv:!S.pending})}</li>`).join('');
   b.classList.toggle('tap',canEdit);
   fit(b,n);
   $('#pend').hidden=!S.pending;
   if(canEdit&&window.Sortable&&!sortable){sortable=new Sortable(b,{animation:200,delay:140,delayOnTouchOnly:true,
-    onStart(){dragging=true;moved=true},onEnd(){dragging=false;buzz();setTimeout(()=>moved=false,50);setPending([...b.querySelectorAll('.card')].map(e=>e.dataset.id))}})}
+    onStart(){dragging=true;moved=true},onEnd(ev){dragging=false;buzz();setTimeout(()=>moved=false,50);setPending([...b.querySelectorAll('.card')].map(e=>e.dataset.id),ev.item&&ev.item.dataset.id)}})}
 }
-function setPending(ids){S.pending=ids.join()===effOrder().join()?null:ids;renderMom();renderChips()}
-function renderChips(){$('#chips').innerHTML=REASONS.map(r=>`<button class="chip${chip===r?' on':''}" data-r="${esc(r)}">${esc(r)}</button>`).join('')}
-$('#chips').addEventListener('click',e=>{const t=e.target.closest('.chip');if(!t)return;chip=chip===t.dataset.r?null:t.dataset.r;renderChips()});
-$('#board').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c||!canEdit||moved)return;openEdit(c.dataset.id)});
-$('#undo').addEventListener('click',()=>{S.pending=null;chip=null;$('#reason').value='';renderMom()});
-function nudge(d){const o=[...viewOrder()],i=o.indexOf(editing),j=i+d;if(i<0||j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];$('#sheet').hidden=true;setPending(o)}
+function setPending(ids,mover){S.pending=ids.join()===effOrder().join()?null:ids;
+  if(!S.pending){S.active=[];S.reasons={}}
+  else if(mover&&S.kids[mover]){S.active=S.active.filter(x=>x!==mover);S.active.push(mover)}
+  renderMom();renderChips()}
+const cur=()=>S.active[S.active.length-1];
+function renderChips(){const c=cur(),sel=c?S.reasons[c]:null;
+  $('#pendTitle').textContent=c&&S.kids[c]?`Why did ${S.kids[c].name} move?`:'Why the move?';
+  $('#chips').innerHTML=REASONS.map(r=>`<button class="chip${sel===r?' on':''}" data-r="${esc(r)}">${esc(r)}</button>`).join('');
+  const inp=$('#reason');if(document.activeElement!==inp)inp.value=sel&&!REASONS.includes(sel)?sel:''}
+$('#chips').addEventListener('click',e=>{const t=e.target.closest('.chip');const c=cur();if(!t||!c)return;S.reasons[c]=S.reasons[c]===t.dataset.r?undefined:t.dataset.r;$('#reason').value='';renderChips()});
+$('#reason').addEventListener('input',e=>{const c=cur();if(c){S.reasons[c]=e.target.value.trim()||undefined;$('#chips').querySelectorAll('.chip').forEach(x=>x.classList.remove('on'))}});
+$('#board').addEventListener('click',e=>{if(e.target.closest('#firstKid')){setMenu(true);setTimeout(()=>{$('#addPanel').scrollIntoView({block:'start'});$('#addName').focus()},320);return}const c=e.target.closest('.card');if(!c||!canEdit||moved)return;openEdit(c.dataset.id)});
+$('#undo').addEventListener('click',()=>{S.pending=null;S.active=[];S.reasons={};$('#reason').value='';renderMom()});
+function nudge(d){const o=[...viewOrder()],i=o.indexOf(editing),j=i+d;if(i<0||j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];$('#sheet').hidden=true;setPending(o,editing)}
 $('#eUp').addEventListener('click',()=>nudge(-1));$('#eDn').addEventListener('click',()=>nudge(1));
 
-function moveText(name,f,t,reason){const p=P();
-  if(t===1)return `${name}, you've been promoted to #1. Reason: ${reason}. Enjoy it while it lasts.`;
-  if(t<f)return `${name}, you moved from #${f} to #${t}. Reason: ${reason}. Don't let it go to your head.`;
-  return `${name}, you moved from #${f} to #${t}. Reason: ${reason}. ${p} is not mad, just disappointed.`}
+function moveText(name,f,t,reason){
+  if(t===1)return `${name} is the new #1! ${reason}.`;
+  if(t<f)return `${name} moved up to #${t}. ${reason}.`;
+  return `${name} dropped to #${t}. ${reason}.`}
 $('#publish').addEventListener('click',async()=>{
-  if(!S.pending||!clean($('#reason').value))return;const btn=$('#publish');btn.disabled=true;buzz('Medium');
-  const old=effOrder(),nw=[...S.pending],reason=($('#reason').value.trim()||chip||`No reason. ${P()} doesn't owe anyone an explanation`).replace(/\.$/,'');
-  const at=Date.now();
+  if(!S.pending||!clean(...Object.values(S.reasons)))return;const btn=$('#publish');btn.disabled=true;buzz('Medium');
+  const old=effOrder(),nw=[...S.pending],at=Date.now();
+  const movers=S.active.filter(id=>{const f=old.indexOf(id),t=nw.indexOf(id);return f>=0&&f!==t});
+  const nm=ids=>ids.map(id=>S.kids[id].name).join(' & ');
+  const reasonFor=(id,f,t)=>{if(movers.includes(id))return String(S.reasons[id]||'No reason given').replace(/\.$/,'');
+    const up=movers.filter(m=>nw.indexOf(m)<old.indexOf(m)),dn=movers.filter(m=>nw.indexOf(m)>old.indexOf(m));
+    if(t>f&&up.length)return `Bumped by ${nm(up)}`;if(t<f&&dn.length)return `${nm(dn)} dropped`;return t>f?'Bumped down':'Moved up a spot'};
   try{
-    await put('family/state',{order:nw,at,reason});
+    await put('family/state',{order:nw,at,reason:movers.map(id=>S.reasons[id]||'').join(' / ')});
     let count=0;const sent=[];
-    for(const id of nw){const f=old.indexOf(id)+1,t=nw.indexOf(id)+1;if(f&&f!==t){count++;const text=moveText(S.kids[id].name,f,t,reason);sent.push({id,text});await put('notices/'+nid(),{kid:id,from:f,to:t,reason,at,kind:'move',text})}}
-    if(old[0]&&old[0]!==nw[0])await put('notices/'+nid(),{kid:null,at:at+1,kind:'crown',reason,text:`New #1: ${S.kids[nw[0]].name} replaces ${S.kids[old[0]].name}.`});
-    S.pending=null;chip=null;$('#reason').value='';
-    toast(`Published. ${count} ${count===1?'kid':'kids'} notified.`);
+    for(const id of nw){const f=old.indexOf(id)+1,t=nw.indexOf(id)+1;if(f&&f!==t){count++;const passive=!movers.includes(id),reason=reasonFor(id,f,t),text=moveText(S.kids[id].name,f,t,reason);sent.push({id,text});await put('notices/'+nid(),{kid:id,from:f,to:t,reason,passive,at,kind:'move',text})}}
+    if(old[0]&&old[0]!==nw[0])await put('notices/'+nid(),{kid:null,at:at+1,kind:'crown',reason:'',text:`${S.kids[nw[0]].name} is the new #1.`});
+    S.pending=null;S.active=[];S.reasons={};$('#reason').value='';
+    toast(count?`Done. ${count} ${count===1?'kid':'kids'} notified.`:'Done.');
     const linked=new Set(Object.values(S.claims));const unl=sent.filter(x=>!linked.has(x.id)&&telOf(x.id));if(unl.length)openTexts(unl);
   }catch(err){toast('That didn\'t save: '+(err&&err.message||'unknown error'))}
   btn.disabled=false;renderAll()});
@@ -448,7 +503,7 @@ $('#addForm').addEventListener('submit',async e=>{e.preventDefault();const name=
   try{const photo=await uploadPhoto($('#addPhoto').files[0]);const id=nid();
     await put('kids/'+id,{name,photo,note:$('#addNote').value.trim(),color:Object.keys(S.kids).length%COLORS.length,created:Date.now()});
     const o=effOrder();if(!o.includes(id))o.push(id);await put('family/state',{order:o,at:Date.now(),reason:'New arrival'});
-    $('#addForm').reset();setMenu(false);toast(`${name} is on the board. At the bottom, naturally.`)}catch(err){toast('Couldn\'t add: '+(err&&err.message||'error'))}
+    $('#addForm').reset();setMenu(false);toast(`${name} added.`)}catch(err){toast('Couldn\'t add: '+(err&&err.message||'error'))}
   btn.disabled=false;btn.textContent='Pin it up'});
 function openEdit(id){editing=id;const k=S.kids[id],o=viewOrder(),i=o.indexOf(id);$('#eName').value=k.name;$('#eNote').value=k.note||'';$('#eTel').value=(S.contacts[id]||{}).tel||'';$('#ePhoto').value='';$('#eUp').disabled=i<=0;$('#eDn').disabled=i>=o.length-1;$('#eDel').textContent='Disown';$('#eDel').dataset.armed='';$('#sheet').hidden=false}
 $('#eCancel').addEventListener('click',()=>{$('#sheet').hidden=true});
@@ -477,21 +532,20 @@ function renderFeed(){const k=myKid();const list=(canEdit||!k?S.notices:S.notice
 /* ---------- me ---------- */
 function renderKid(){
   const k=myKid(),o=effOrder(),n=o.length;
-  $('#pickGrid').hidden=!!k;$('#kidMain').hidden=!k;$('#kidTitle').textContent=k?'Rankings':'Who are you?';
+  $('#pickGrid').hidden=!!k;$('#kidMain').hidden=!k;$('#kidTitle').textContent=k?rankTitle():'Who are you?';
   if(!k){$('#pickGrid').innerHTML=n?o.map((id,i)=>{const t=Object.entries(S.claims).some(([u,k])=>k===id&&u!==me);return `<li class="card${t?' taken':''}" data-k="${esc(id)}" role="button" tabindex="${t?-1:0}" aria-disabled="${t}">${polaroid(id,i,n,{why:false,mv:false})}</li>`}).join(''):'<li class="empty">No kids on the board yet.</li>';fit($('#pickGrid'),n);updateBadge();return}
   const i=o.indexOf(k);
   $('#kPol').innerHTML=polaroid(k,i,n);requestAnimationFrame(()=>shrink($('#kPol')));
   $('#kRank').innerHTML=`#${i+1}<small> of ${n}</small>`;
   $('#kTier').textContent=tier(i,n);
   const d=lastMove(k);
-  $('#kMsg').textContent=i===0?`You're ${P()}'s favorite. Act natural.`:d>0?'Trending up. Keep doing whatever that was.':d<0?`Trending down. Maybe call ${P()}?`:`Holding steady. ${P()} is watching.`;
-  const l=S.notices.find(x=>x.kid===k);$('#kLast').textContent=l?l.text:'No news. Probably fine.';
+  $('#kMsg').textContent=i===0?'Act natural.':d>0?'Keep it up.':d<0?`Maybe call ${P()}?`:`${P()} is watching.`;
   updateBadge();
 }
 function updateBadge(){const k=myKid(),seen=+(LS.get('fav-seen')||0);const c=k?S.notices.filter(x=>x.kid===k&&x.at>seen).length:0;const b=$('#kidBadge');b.hidden=!c;b.textContent=c;$('#burgerDot').hidden=!c}
 async function claim(k){LS.set('fav-kid',k);LS.set('fav-seen',String(Date.now()));
   if(db&&me){try{await db.doc('claims/'+me).set({kid:k});S.claims[me]=k}catch(err){toast('Couldn\'t save that: '+(err&&err.message||'error'))}}
-  toast(`Welcome, ${S.kids[k].name}. Brace yourself.`);renderKid();renderFeed()}
+  toast(`Welcome, ${S.kids[k].name}!`);renderKid();renderFeed()}
 $('#pickGrid').addEventListener('click',e=>{const c=e.target.closest('[data-k]');if(c)claim(c.dataset.k)});
 $('#pickGrid').addEventListener('keydown',e=>{const c=e.target.closest('[data-k]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();claim(c.dataset.k)}});
 $('#switchKid').addEventListener('click',async()=>{LS.set('fav-kid','');if(db&&me){try{await db.doc('claims/'+me).delete()}catch(e){}}delete S.claims[me];renderKid()});
@@ -508,6 +562,90 @@ document.addEventListener('visibilitychange',keepAwake);
 $('#vFrame').addEventListener('pointerdown',keepAwake);
 setInterval(()=>{keepAwake();const d=new Date(),k=d.toDateString();if(!$('#vFrame').hidden&&d.getHours()===3&&LS.get('fav-reload')!==k){LS.set('fav-reload',k);location.reload()}if(!$('#drawer').matches('body.open *'))renderFeed()},60000);
 
+/* ---------- report ---------- */
+const KC=['#c3172b','#0866a8','#d39a00','#047a58','#7a3fc0','#e06a1a','#2a9d8f','#8a5a2b','#d63384','#556b2f'];
+const DAY=864e5;
+async function allNotices(){
+  try{if(db&&db.fb){const {F,fdb}=FX;const q=await F.getDocs(F.query(F.collection(fdb,'families/'+FX.fid+'/notices'),F.orderBy('at','asc')));return q.docs.map(d=>({...d.data(),id:d.id}))}}catch(e){console.warn(e)}
+  return [...S.notices].sort((a,b)=>a.at-b.at)}
+function buildHistory(notes){
+  const cur=effOrder(),now=Date.now();
+  const groups={};notes.filter(n=>n.kind==='move'&&S.kids[n.kid]).forEach(n=>{(groups[n.at]=groups[n.at]||[]).push(n)});
+  const times=Object.keys(groups).map(Number).sort((a,b)=>b-a);
+  const segs=[];let after=[...cur],end=now;
+  for(const t of times){const g=groups[t],n=after.length,before=Array(n).fill(null),moved=new Set();
+    g.forEach(x=>{if(x.from>=1&&x.from<=n&&!before[x.from-1]){before[x.from-1]=x.kid;moved.add(x.kid)}});
+    const rest=after.filter(id=>!moved.has(id));let j=0;for(let i=0;i<n;i++)if(!before[i])before[i]=rest[j++];
+    segs.unshift({from:t,to:end,order:[...after]});after=before.filter(Boolean);end=t}
+  const kidStart=Math.min(...cur.map(id=>S.kids[id].created>1e12?S.kids[id].created:now),now);
+  const start=Math.min(end,times.length?Math.min(...times):kidStart,kidStart);
+  segs.unshift({from:Math.min(start,end-1),to:end,order:after});
+  return segs.filter(x=>x.to>x.from)}
+function reportStats(segs,notes){
+  const ids=effOrder(),total=segs.reduce((a,x)=>a+(x.to-x.from),0)||1,n=ids.length;
+  const st={};ids.forEach(id=>st[id]={at:Array(n).fill(0),sumRank:0,best:99,worst:0,ups:0,downs:0,reasons:{}});
+  segs.forEach(x=>{const d=x.to-x.from;x.order.forEach((id,i)=>{const o=st[id];if(!o||i>=n)return;o.at[i]+=d;o.sumRank+=(i+1)*d;o.best=Math.min(o.best,i+1);o.worst=Math.max(o.worst,i+1)})});
+  notes.filter(x=>x.kind==='move'&&st[x.kid]).forEach(x=>{const o=st[x.kid];if(x.to<x.from)o.ups++;else o.downs++;if(!x.passive&&x.reason)o.reasons[x.reason]=(o.reasons[x.reason]||0)+1});
+  ids.forEach(id=>{const o=st[id];o.avg=o.sumRank/total;o.top=o.at[0]/total;o.topReason=Object.entries(o.reasons).sort((a,b)=>b[1]-a[1])[0]?.[0]||''});
+  return {ids,st,total,n}}
+function fmtDur(ms){if(ms<6e4)return 'None';const d=ms/DAY;if(d>=1)return `${d<10?d.toFixed(1):Math.round(d)} days`;const h=ms/36e5;if(h>=1)return `${Math.round(h)} hr`;return `${Math.max(1,Math.round(ms/6e4))} min`}
+function fmtDate(t){return new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'})}
+function lineChart(segs,R){const W=760,H=300,L=44,Rt=16,T=16,B=36,ids=R.ids,n=R.n;if(!segs.length||!n)return '';
+  const t0=segs[0].from,t1=segs[segs.length-1].to,span=Math.max(1,t1-t0);
+  const X=t=>L+(W-L-Rt)*(t-t0)/span,Y=r=>T+(H-T-B)*(n<=1?0.5:(r-1)/(n-1));
+  let g='';for(let r=1;r<=n;r++)g+=`<line x1="${L}" x2="${W-Rt}" y1="${Y(r)}" y2="${Y(r)}" stroke="#ddd4bf"/><text x="${L-10}" y="${Y(r)+5}" text-anchor="end" font-size="15" fill="#5a5448" font-family="Inter,Arial">#${r}</text>`;
+  [t0,t0+span/2,t1].forEach((t,i)=>g+=`<text x="${X(t)}" y="${H-10}" text-anchor="${['start','middle','end'][i]}" font-size="14" fill="#5a5448" font-family="Inter,Arial">${esc(fmtDate(t))}</text>`);
+  ids.forEach((id,k)=>{let d='';segs.forEach((x,i)=>{const r=x.order.indexOf(id)+1;if(!r)return;d+=(d?`L${X(x.from)},${Y(r)}`:`M${X(x.from)},${Y(r)}`)+`L${X(x.to)},${Y(r)}`});
+    g+=`<path d="${d}" fill="none" stroke="${KC[k%KC.length]}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>`});
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rankings over time">${g}</svg>`}
+function rankColor(i,n){if(i===0)return '#d39a00';const a=n<=2?1:(i-1)/(n-2);const c=[[122,166,204],[86,96,122]];return `rgb(${[0,1,2].map(j=>Math.round(c[0][j]+(c[1][j]-c[0][j])*a)).join(',')})`}
+function stackChart(R){const W=760,rowH=40,L=110,Rt=16,T=8,ids=R.ids,n=R.n,H=T+ids.length*rowH+8;
+  let g='';ids.forEach((id,k)=>{const y=T+k*rowH,o=R.st[id];let x=L;
+    g+=`<text x="${L-12}" y="${y+24}" text-anchor="end" font-size="16" fill="#1d1c22" font-family="Inter,Arial" font-weight="600">${esc(S.kids[id].name.slice(0,12))}</text>`;
+    o.at.forEach((ms,i)=>{const w=(W-L-Rt)*ms/R.total;if(w<=0)return;g+=`<rect x="${x}" y="${y+6}" width="${w}" height="26" fill="${rankColor(i,n)}"/>`;if(w>34)g+=`<text x="${x+w/2}" y="${y+24}" text-anchor="middle" font-size="14" fill="#fff" font-family="Inter,Arial" font-weight="700">#${i+1}</text>`;x+=w})});
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Time spent at each spot">${g}</svg>`}
+let repCache=null;
+async function renderReport(){
+  $('#repTitle').textContent=famName()?`${famName()} Family Report`:'Family Report';requestAnimationFrame(fitTitles);
+  $('#repDl').hidden=!!(db&&!db.fb);
+  const body=$('#repBody');if(!effOrder().length){body.innerHTML='<p class="rempty">Add some kids first.</p>';return}
+  const notes=await allNotices(),segs=buildHistory(notes),R=reportStats(segs,notes);repCache={segs,R,notes};
+  const ids=R.ids,leader=[...ids].sort((a,b)=>R.st[b].top-R.st[a].top)[0],climber=[...ids].sort((a,b)=>(R.st[b].ups-R.st[b].downs)-(R.st[a].ups-R.st[a].downs))[0];
+  const changes=new Set(notes.filter(x=>x.kind==='move').map(x=>x.at)).size;
+  body.innerHTML=`<p class="sub">${esc(fmtDate(segs[0].from))} to today · ${changes} ${changes===1?'change':'changes'}</p>
+  <div class="kpis"><div class="kpi"><b>${esc(S.kids[ids[0]].name)}</b><span>#1 right now</span></div>
+  <div class="kpi"><b>${esc(S.kids[leader].name)}</b><span>Most time at #1 (${Math.round(R.st[leader].top*100)}%)</span></div>
+  <div class="kpi"><b>${esc(S.kids[climber].name)}</b><span>Biggest climber</span></div></div>
+  <h3>Rankings over time</h3>${lineChart(segs,R)}
+  <div class="legend">${ids.map((id,k)=>`<span><i style="background:${KC[k%KC.length]}"></i>${esc(S.kids[id].name)}</span>`).join('')}</div>
+  <h3>Time spent at each spot</h3>${stackChart(R)}
+  <h3>The numbers</h3><table class="rtable"><thead><tr><th>Kid</th><th>Now</th><th>Avg</th><th>Time at #1</th><th>Ups / downs</th><th>Top reason</th></tr></thead><tbody>
+  ${ids.map((id,i)=>{const o=R.st[id];return `<tr><td><b>${esc(S.kids[id].name)}</b></td><td>#${i+1}</td><td>#${o.avg.toFixed(1)}</td><td>${fmtDur(o.at[0])}</td><td>${o.ups} / ${o.downs}</td><td>${esc(o.topReason||'None')}</td></tr>`}).join('')}</tbody></table>`}
+async function svgToPng(svg,w){const img=new Image();const url='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url});
+  const c=document.createElement('canvas'),k=w/img.width;c.width=w;c.height=Math.round(img.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);return {data:c.toDataURL('image/jpeg',.9),ratio:c.height/c.width}}
+$('#repDl').addEventListener('click',async e=>{const b=e.currentTarget;if(!repCache)return;b.disabled=true;b.textContent='Making PDF…';
+  try{const {jsPDF}=await import('./report.js');const {segs,R,notes}=repCache,ids=R.ids;
+    const doc=new jsPDF({unit:'pt',format:'letter'}),PW=612,M=48,CW=PW-2*M;let y=M;
+    doc.setFont('helvetica','bold');doc.setFontSize(24);doc.text(rankTitle(),M,y+6);y+=28;
+    doc.setFont('helvetica','normal');doc.setFontSize(12);doc.setTextColor(90);doc.text(`${fmtDate(segs[0].from)} to ${fmtDate(Date.now())}  ·  made with Favored`,M,y);doc.setTextColor(0);y+=26;
+    doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text('Rankings over time',M,y);y+=10;
+    let im=await svgToPng(lineChart(segs,R).replace('class="chart" ',''),1520);doc.addImage(im.data,'JPEG',M,y,CW,CW*im.ratio);y+=CW*im.ratio+8;
+    doc.setFont('helvetica','normal');doc.setFontSize(11);let lx=M;ids.forEach((id,k)=>{const c=KC[k%KC.length];doc.setFillColor(c);doc.rect(lx,y-8,9,9,'F');doc.text(S.kids[id].name,lx+13,y);lx+=doc.getTextWidth(S.kids[id].name)+32;if(lx>PW-M-60){lx=M;y+=16}});y+=26;
+    doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text('Time spent at each spot',M,y);y+=10;
+    im=await svgToPng(stackChart(R).replace('class="chart" ',''),1520);const sh=CW*im.ratio;if(y+sh>740){doc.addPage();y=M}doc.addImage(im.data,'JPEG',M,y,CW,sh);y+=sh+24;
+    if(y>620){doc.addPage();y=M}
+    doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text('The numbers',M,y);y+=18;
+    const cols=[['Kid',0],['Now',110],['Avg',160],['Time at #1',215],['Ups/downs',310],['Top reason',390]];
+    doc.setFontSize(10);doc.setTextColor(90);cols.forEach(([t,x])=>doc.text(t,M+x,y));doc.setTextColor(0);y+=6;doc.line(M,y,PW-M,y);y+=16;doc.setFont('helvetica','normal');doc.setFontSize(12);
+    ids.forEach((id,i)=>{if(y>740){doc.addPage();y=M}const o=R.st[id];[S.kids[id].name,'#'+(i+1),'#'+o.avg.toFixed(1),fmtDur(o.at[0]),o.ups+' / '+o.downs,(o.topReason||'None').slice(0,28)].forEach((t,j)=>doc.text(String(t),M+cols[j][1],y));y+=20});
+    const name=(famName()||'Family').replace(/[^A-Za-z0-9 ]/g,'')+' Rankings Report.pdf';
+    const FS=plug('Filesystem'),Sh=plug('Share');
+    if(FS&&Sh){const b64=doc.output('datauristring').split(',')[1];const w=await FS.writeFile({path:name,data:b64,directory:'CACHE'});await Sh.share({title:name,url:w.uri})}
+    else doc.save(name);
+  }catch(err){toast('Couldn\'t make the PDF: '+(err&&err.message||'error'))}
+  b.disabled=false;b.textContent='Download PDF'});
+
 /* ---------- menu + routing ---------- */
 function setMenu(o){document.body.classList.toggle('open',o);$('#burger').setAttribute('aria-expanded',o);if(o)setTimeout(()=>$('#xbtn').focus(),50)}
 $('#burger').addEventListener('click',()=>setMenu(true));
@@ -516,14 +654,15 @@ $('#scrim').addEventListener('click',()=>setMenu(false));
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 $('.dnav').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 function route(){
-  const h=location.hash.slice(1);let v=['mom','kid','frame'].includes(h)?h:null;
+  const h=location.hash.slice(1);let v=['mom','kid','frame','report'].includes(h)?h:null;
   if(gate&&v!=='frame')v='auth';
   if(!v)v=canEdit?'mom':(role==='kid'||myKid()?'kid':'mom');
-  ['Auth','Mom','Kid','Frame'].forEach(x=>$('#v'+x).hidden=v!==x.toLowerCase());
+  ['Auth','Mom','Kid','Frame','Report'].forEach(x=>$('#v'+x).hidden=v!==x.toLowerCase());
   $('#burger').hidden=v==='frame'||v==='auth';setMenu(false);
   $('#pend').hidden=v!=='mom'||!S.pending;
   $('#nKid').hidden=canEdit&&!!FB;
-  [['nMom','mom'],['nKid','kid'],['nFrame','frame']].forEach(([a,b])=>$('#'+a).classList.toggle('on',v===b));
+  if(v==='report')renderReport();
+  [['nMom','mom'],['nKid','kid'],['nFrame','frame'],['nReport','report']].forEach(([a,b])=>$('#'+a).classList.toggle('on',v===b));
   $('#fExit').href=canEdit?'#mom':'#kid';
   if(v==='auth')renderGate();
   if(v==='kid'){renderKid();LS.set('fav-seen',String(Date.now()));setTimeout(updateBadge,50)}
@@ -531,12 +670,17 @@ function route(){
   requestAnimationFrame(fitAll);
 }
 addEventListener('hashchange',route);
+function famName(){return String(S.settings.family||'').trim().replace(/^the\s+/i,'').replace(/\s+family$/i,'').trim()}
+function rankTitle(){const f=famName();return f?`${f} Family Rankings`:'Rankings'}
+function fitTitles(){document.querySelectorAll('.nb').forEach(nb=>{const box=nb.closest('.ttl');if(!box||!box.clientWidth)return;nb.style.fontSize='';
+  let f=parseFloat(getComputedStyle(nb).fontSize),i=0;const max=box.clientWidth-(box.style.padding==='0px'?8:64);while(nb.getBoundingClientRect().width>max&&i++<30){f*=.93;nb.style.fontSize=f+'px'}})}
 function renderAll(){
+  document.querySelectorAll('h1.rt').forEach(h=>{if(h.id!=='kidTitle')h.textContent=rankTitle()});document.title=famName()?rankTitle()+' · Favored':'Favored';
   $('#brandFor').textContent=canEdit||!FB?P():(role==='kid'?'Kid':'Viewer');
   document.querySelectorAll('#addPanel,#setPanel').forEach(e=>e.hidden=!canEdit);
   if(document.activeElement!==$('#setParent'))$('#setParent').value=S.settings.parent||'Mom';
   if(document.activeElement!==$('#setFamily'))$('#setFamily').value=S.settings.family||'';
-  renderMom();renderFeed();renderKid();renderFrame();renderShare();
+  renderMom();renderFeed();renderKid();renderFrame();renderShare();requestAnimationFrame(fitTitles);if(!$('#vReport').hidden)renderReport();
 }
 function onNewNotices(list){const k=myKid();
   for(const n of list){if(k&&n.kid===k)toast(n.text);
@@ -586,34 +730,43 @@ async function attach(fid){const {F,fdb}=FX;
   db=fbAdapter(F,fdb,fid);
   if(qs.get('family')!==fid)history.replaceState(null,'','?family='+fid+location.hash);
 }
-async function createFamily(){const {F,fdb,user}=FX;
+async function wipeFamily(fid,code){const {F,fdb}=FX;
+  for(const c of ['kids','notices','contacts','claims','family']){const q=await F.getDocs(F.collection(fdb,'families/'+fid+'/'+c));let bt=F.writeBatch(fdb),n=0;for(const d of q.docs){bt.delete(d.ref);if(++n%400===0){await bt.commit();bt=F.writeBatch(fdb)}}await bt.commit()}
+  if(code)await F.deleteDoc(F.doc(fdb,'codes',code)).catch(()=>{});
+  await F.deleteDoc(F.doc(fdb,'families',fid))}
+async function createFamily(opts={}){const {F,fdb,user}=FX;
   const fid=rnd(20,ALPH),code=rnd(6,CODEA);
   await F.setDoc(F.doc(fdb,'families',fid),{owner:user.uid,created:Date.now(),code});
   await F.setDoc(F.doc(fdb,'codes',code),{family:fid});
-  const ad=fbAdapter(F,fdb,fid),d=sample();
-  await ad.doc('family/settings').set(d.settings);
-  for(const [id,k] of Object.entries(d.kids))await ad.doc('kids/'+id).set(k);
-  await ad.doc('family/state').set({order:d.order,at:Date.now(),reason:'Board created'});
+  opts={empty:true,...opts};const ad=fbAdapter(F,fdb,fid),d=sample(),fam=(opts.name??FX.profile.familyName??'').trim();
+  await ad.doc('family/settings').set({parent:'Mom',family:fam});
+  if(!opts.empty)for(const [id,k] of Object.entries(d.kids))await ad.doc('kids/'+id).set(k);
+  await ad.doc('family/state').set({order:opts.empty?[]:d.order,at:Date.now(),reason:'Board created'});
   await F.setDoc(F.doc(fdb,'users',user.uid),{...FX.profile,family:fid});FX.profile.family=fid;
   return fid}
 const WEB='https://favored-rankings-kerby.netlify.app/';
 function link(view){return (NATIVE?WEB:location.origin+location.pathname)+'?family='+encodeURIComponent(FX.fid)+'#'+view}
 function renderShare(){const p=$('#sharePanel'),b=$('#shareBody');p.hidden=!(FB&&FX&&FX.fid&&canEdit);if(p.hidden)return;
-  b.innerHTML=`<p class="small" style="margin-top:2px">Kids sign up, choose Kid, then enter this code:</p><p class="code">${esc(FX.code||'')}</p>
+  b.innerHTML=`<label style="margin-top:4px">Family code</label><p class="code">${esc(FX.code||'')}</p>
   <div class="row"><button class="ghost" id="shareInv">Share invite</button><button class="ghost" data-cp="frame">Copy frame link</button></div>
-  <p class="small">The frame link needs no account. Open it on the tablet you're framing.</p>
-  <label>Linked kid accounts</label><ul class="links2">${effOrder().map(id=>{const u=Object.keys(S.claims).find(k=>S.claims[k]===id);return `<li><span>${esc(S.kids[id].name)}</span>${u?`<span><b class="ok">Linked</b> <button class="lnk" data-unlink="${esc(u)}">Unlink</button></span>`:'<b>Not yet</b>'}</li>`}).join('')}</ul>`}
+
+  <label>Kids linked</label><ul class="links2">${effOrder().map(id=>{const u=Object.keys(S.claims).find(k=>S.claims[k]===id);return `<li><span>${esc(S.kids[id].name)}</span>${u?`<span><b class="ok">Linked</b> <button class="lnk" data-unlink="${esc(u)}">Unlink</button></span>`:'<b>Not yet</b>'}</li>`}).join('')}</ul>`}
 $('#shareBody').addEventListener('click',async e=>{
   const ul=e.target.closest('[data-unlink]');if(ul){if(!ul.dataset.armed){ul.dataset.armed=1;ul.textContent='Tap to confirm';return}try{await db.doc('claims/'+ul.dataset.unlink).delete();toast('Unlinked. They can pick again or be blocked by removing their photo.')}catch(err){toast('Couldn\'t unlink: '+err.message)}return}
   if(e.target.closest('#shareInv')){const text=`Join ${P()}'s rankings on Favored. Sign up as a Kid and enter code ${FX.code}. ${link('kid')}`;
     try{const Sh=plug('Share');if(Sh)await Sh.share({title:'Favored invite',text});else if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);toast('Invite copied.')}}catch(err){}return}
   const t=e.target.closest('[data-cp]');if(!t)return;try{await navigator.clipboard.writeText(link(t.dataset.cp));t.textContent='Copied'}catch(err){toast(link(t.dataset.cp))}});
-function renderAcct(){const p=$('#acctPanel');p.hidden=!(FB&&FX&&FX.user);if(p.hidden)return;$('#leaveBtn').hidden=!(role==='kid'&&FX.fid);$('#acctWho').textContent=`${FX.user.email||'Signed in'} · ${role==='parent'?'Parent':'Kid'}`}
+function renderAcct(){const p=$('#acctPanel');p.hidden=!(FB&&FX&&FX.user);if(p.hidden)return;$('#leaveBtn').hidden=!(role==='kid'&&FX.fid);$('#newFamBtn').hidden=!(role==='parent'&&canEdit);$('#acctWho').textContent=`${FX.user.email||'Signed in'} · ${role==='parent'?'Parent':'Kid'}`}
+$('#newFamBtn').addEventListener('click',()=>{$('#nfName').value=famName();showErr('#nfErr','');setMenu(false);$('#newFamSheet').hidden=false});
+$('#nfCancel').addEventListener('click',()=>{$('#newFamSheet').hidden=true});
+$('#nfGo').addEventListener('click',async e=>{const b=e.currentTarget,name=$('#nfName').value.trim();if(!clean(name))return;b.disabled=true;b.textContent='Starting…';
+  try{const old=FX.fid,oc=FX.code;if(old&&canEdit)await wipeFamily(old,oc);const fid=await createFamily({empty:true,name});
+    history.replaceState(null,'','?family='+fid+'#mom');location.reload()}catch(err){showErr('#nfErr',err.message||'Couldn\'t start a new family.');b.disabled=false;b.textContent='Start fresh'}});
 $('#reportBtn').addEventListener('click',()=>{const u=FX&&FX.user;const body=`Describe the problem here.\n\n(Account: ${u?u.email:'unknown'}, family: ${FX&&FX.fid||'none'})`;location.href=`mailto:${SUPPORT}?subject=${encodeURIComponent('Favored: report a problem')}&body=${encodeURIComponent(body)}`;toast('Opening email to '+SUPPORT)});
 $('#leaveBtn').addEventListener('click',async e=>{const b=e.currentTarget;if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Tap again to leave';return}
   try{if(db&&me)await db.doc('claims/'+me).delete().catch(()=>{});await FX.F.setDoc(FX.F.doc(FX.fdb,'users',FX.user.uid),{...FX.profile,family:null});location.href=location.pathname}catch(err){toast('Couldn\'t leave: '+err.message)}});
 $('#delBtn').addEventListener('click',()=>{if(!FX||!FX.user)return;const pw=(FX.user.providerData||[]).some(p=>p.providerId==='password');
-  $('#delWhat').textContent=role==='parent'?'This permanently deletes your account and your whole family board: every kid, photo, comment and notification. Kids\' accounts will be unlinked. This can\'t be undone.':'This permanently deletes your account and unlinks you from your family\'s board. This can\'t be undone.';
+  $('#delWhat').textContent=role==='parent'?'This deletes your account and your whole family board. It can\'t be undone.':'This deletes your account. It can\'t be undone.';
   $('#delPwWrap').hidden=!pw;$('#delPw').value='';showErr('#delErr','');setMenu(false);$('#delSheet').hidden=false});
 $('#delCancel').addEventListener('click',()=>{$('#delSheet').hidden=true});
 $('#delGo').addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;showErr('#delErr','');const {F,Au,auth,fdb}=FX;const u=auth.currentUser;
@@ -621,11 +774,7 @@ $('#delGo').addEventListener('click',async e=>{const b=e.currentTarget;b.disable
     if((u.providerData||[]).some(p=>p.providerId==='password')){const pw=$('#delPw').value;if(!pw)throw{message:'Type your password to confirm.'};await Au.reauthenticateWithCredential(u,Au.EmailAuthProvider.credential(u.email,pw))}
     else await Au.reauthenticateWithPopup(u,new Au.GoogleAuthProvider());
     const fid=FX.fid;
-    if(role==='parent'&&fid&&canEdit){
-      for(const c of ['kids','notices','contacts','claims','family']){const q=await F.getDocs(F.collection(fdb,'families/'+fid+'/'+c));let bt=F.writeBatch(fdb),n=0;for(const d of q.docs){bt.delete(d.ref);if(++n%400===0){await bt.commit();bt=F.writeBatch(fdb)}}await bt.commit()}
-      if(FX.code)await F.deleteDoc(F.doc(fdb,'codes',FX.code)).catch(()=>{});
-      await F.deleteDoc(F.doc(fdb,'families',fid));
-    }else if(fid){await F.deleteDoc(F.doc(fdb,'families/'+fid+'/claims/'+u.uid)).catch(()=>{})}
+    if(role==='parent'&&fid&&canEdit)await wipeFamily(fid,FX.code);else if(fid){await F.deleteDoc(F.doc(fdb,'families/'+fid+'/claims/'+u.uid)).catch(()=>{})}
     await F.deleteDoc(F.doc(fdb,'users',u.uid));
     await Au.deleteUser(u);
     LS.set('fav-family','');LS.set('fav-kid','');
@@ -641,7 +790,7 @@ function renderGate(){
   if(gate==='role'&&pickRole){
     const signedIn=!!(FX&&FX.user);
     $('#acctTitle').textContent=signedIn?'Almost done':(mode==='up'?'Create your account':'Welcome back');
-    $('#acctLead').textContent=signedIn?`Signed in as ${FX.user.email}. Finish setting up as a ${pickRole}.`:(pickRole==='parent'?'Parents run the board. You\'ll get a family code to share with the kids.':'You\'ll join your family with the code from your parent.');
+    $('#acctLead').textContent=signedIn?FX.user.email:'';$('#acctLead').hidden=!signedIn;$('#aFam').hidden=pickRole!=='parent'||(mode!=='up'&&!signedIn);
     $('#gBtn').hidden=signedIn||NATIVE;$('#emailForm').hidden=signedIn;document.querySelector('.or').hidden=signedIn||NATIVE;$('#aConsent').hidden=mode!=='up'&&!signedIn;
     if(signedIn&&!$('#aConsent').dataset.moved){$('#aConsent').dataset.moved=1;$('#emailForm').before($('#aConsent'))}
     $('#aSubmit').textContent=signedIn?'Continue':(mode==='up'?'Create account':'Sign in');
@@ -664,7 +813,7 @@ $('#aSwitch').addEventListener('click',()=>{mode=mode==='up'?'in':'up';showErr('
 $('#aForgot').addEventListener('click',async()=>{const em=$('#aEmail').value.trim();if(!em)return showErr('#aErr','Type your email first, then tap Forgot password.');try{await FX.Au.sendPasswordResetEmail(FX.auth,em);showErr('#aErr','');toast('Check your email for a reset link.')}catch(err){showErr('#aErr',authMsg(err))}});
 async function afterAuth(){const {F,fdb,auth}=FX;const u=auth.currentUser;
   const p=await F.getDoc(F.doc(fdb,'users',u.uid));
-  if(!p.exists()){if(!$('#aAge').checked)throw{code:'consent',message:'Please confirm you\'re 13 or older and agree to the Terms.'};await F.setDoc(F.doc(fdb,'users',u.uid),{role:pickRole,family:(pickRole==='kid'&&qs.get('family'))||null,created:Date.now(),ageOk:true,termsAt:Date.now()})}
+  if(!p.exists()){if(!$('#aAge').checked)throw{code:'consent',message:'Please confirm you\'re 13 or older and agree to the Terms.'};if(!clean($('#aFam').value))throw{message:'Please keep it friendly.'};await F.setDoc(F.doc(fdb,'users',u.uid),{role:pickRole,family:(pickRole==='kid'&&qs.get('family'))||null,familyName:pickRole==='parent'?$('#aFam').value.trim():'',created:Date.now(),ageOk:true,termsAt:Date.now()})}
   history.replaceState(null,'',location.pathname+location.search);location.reload()}
 async function finish(b){b.disabled=true;try{FX.user=FX.auth.currentUser;await afterAuth()}catch(err){showErr('#aErr',authMsg(err));b.disabled=false}}
 $('#gBtn').addEventListener('click',async()=>{if(!FX)return;showErr('#aErr','');if(mode==='up'&&!$('#aAge').checked)return showErr('#aErr','Please confirm you\'re 13 or older and agree to the Terms.');try{await FX.Au.signInWithPopup(FX.auth,new FX.Au.GoogleAuthProvider());await afterAuth()}catch(err){showErr('#aErr',authMsg(err))}});
