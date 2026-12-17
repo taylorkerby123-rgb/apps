@@ -1,0 +1,8 @@
+node_modules/
+www/
+ios/App/App/public/
+ios/App/CapApp-SPM/.build/
+ios/App/App/capacitor.config.json
+ios/App/App/config.xml
+firebase/functions/node_modules/
+.DS_Store
