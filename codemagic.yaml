@@ -209,5 +209,8 @@ workflows:
           agvtool new-version -all $BUILD_NUMBER
       - name: Build IPA
         script: xcode-project build-ipa --project "ios/App/App.xcodeproj" --scheme "App"
-    artifacts: *ios_artifacts
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - "*/build/ios/ipa/*.ipa"
+      - /tmp/xcodebuild_logs/*.log
     publishing: *ios_publish
