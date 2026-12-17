@@ -563,7 +563,7 @@ let idleT;function poke(){const f=$('#vFrame');f.classList.remove('idle');clearT
 async function keepAwake(){if($('#vFrame').hidden)return;try{plug('KeepAwake')?.keepAwake()}catch(e){}if(document.visibilityState!=='visible'||wake)return;try{if(navigator.wakeLock){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null})}}catch(e){}}
 document.addEventListener('visibilitychange',keepAwake);
 $('#vFrame').addEventListener('pointerdown',keepAwake);
-setInterval(()=>{keepAwake();const d=new Date(),k=d.toDateString();if(!$('#vFrame').hidden&&d.getHours()===3&&LS.get('fav-reload')!==k){LS.set('fav-reload',k);location.reload()}if(!$('#drawer').matches('body.open *'))renderFeed()},60000);
+setInterval(()=>{keepAwake();const d=new Date(),k=d.toDateString();if(!$('#vFrame').hidden&&d.getHours()===3&&LS.get('fav-reload')!==k){LS.set('fav-reload',k);leave()}if(!$('#drawer').matches('body.open *'))renderFeed()},60000);
 
 /* ---------- report ---------- */
 const KC=['#c3172b','#0866a8','#d39a00','#047a58','#7a3fc0','#e06a1a','#2a9d8f','#8a5a2b','#d63384','#556b2f'];
@@ -700,16 +700,18 @@ function fbAdapter(F,fdb,fid){
   const coll=(p,c=[])=>({orderBy:(f,d)=>coll(p,[...c,F.orderBy(f,d)]),limit:n=>coll(p,[...c,F.limit(n)]),
     onSnapshot(cb,err){if(p==='claims'&&!FX.user){setTimeout(()=>cb({docs:[],metadata:{fromCache:false}}));return()=>{}}return F.onSnapshot(F.query(F.collection(fdb,Pth(p)),...c),q=>cb(wq(q)),err)}});
   return{fb:true,collection:p=>coll(p),doc:p=>({set:o=>F.setDoc(F.doc(fdb,Pth(p)),o),delete:()=>F.deleteDoc(F.doc(fdb,Pth(p))),onSnapshot:(cb,err)=>F.onSnapshot(F.doc(fdb,Pth(p)),x=>cb(wd(x)),err)})}}
+const within=(p,ms=15000)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j({code:'timeout',message:'Favored is taking too long to connect. Check your internet and try again.'}),ms))]);
+async function leave(url){try{if(FX&&FX.F.terminate)await Promise.race([FX.F.terminate(FX.fdb),new Promise(r=>setTimeout(r,1500))])}catch(e){}if(url)location.replace(url);else location.reload()}
 async function initFirebase(){
   const M=await import('./fb.js'),A=M,F=M,Au=M;
   const app=A.initializeApp(FB);
-  let fdb;try{fdb=F.initializeFirestore(app,{localCache:F.persistentLocalCache()})}catch(e){fdb=F.getFirestore(app)}
+  let fdb;try{fdb=F.initializeFirestore(app,{localCache:NATIVE?F.memoryLocalCache():F.persistentLocalCache()})}catch(e){fdb=F.getFirestore(app)}
   const auth=NATIVE?Au.initializeAuth(app,{persistence:Au.indexedDBLocalPersistence}):Au.getAuth(app);
-  const user=await new Promise(res=>{const u=Au.onAuthStateChanged(auth,x=>{u();res(x)})});
+  const user=await within(new Promise(res=>{const u=Au.onAuthStateChanged(auth,x=>{u();res(x)})}));
   FX={F,Au,auth,fdb,user,profile:null,fid:null,code:null};
   me=user?user.uid:null;canEdit=false;
   const urlFid=qs.get('family');
-  if(user){const p=await F.getDoc(F.doc(fdb,'users',user.uid));FX.profile=p.exists()?p.data():null}
+  if(user){const p=await within(F.getDoc(F.doc(fdb,'users',user.uid)));FX.profile=p.exists()?p.data():null}
   role=FX.profile&&FX.profile.role||null;
   if(!user){if(urlFid&&location.hash==='#frame')return attach(urlFid);gate='role';return}
   if(!FX.profile){gate='role';return}
@@ -726,7 +728,7 @@ async function registerPush(){const M=plug('FirebaseMessaging');if(!M||!FX||!FX.
     M.addListener('notificationActionPerformed',()=>{location.hash='#kid'})}catch(e){console.warn('push',e)}}
 async function attach(fid){const {F,fdb}=FX;
   if(!/^[A-Za-z0-9]{12,40}$/.test(fid))throw new Error('That family link looks broken.');
-  const fam=await F.getDoc(F.doc(fdb,'families',fid));
+  const fam=await within(F.getDoc(F.doc(fdb,'families',fid)));
   if(!fam.exists())throw new Error('That family board no longer exists.');
   const d=fam.data();FX.fid=fid;FX.code=d.code||null;
   canEdit=!!(FX.user&&role==='parent'&&d.owner===FX.user.uid);
@@ -764,10 +766,10 @@ $('#newFamBtn').addEventListener('click',()=>{$('#nfName').value=famName();showE
 $('#nfCancel').addEventListener('click',()=>{$('#newFamSheet').hidden=true});
 $('#nfGo').addEventListener('click',async e=>{const b=e.currentTarget,name=$('#nfName').value.trim();if(!clean(name))return;b.disabled=true;b.textContent='Starting…';
   try{const old=FX.fid,oc=FX.code;if(old&&canEdit)await wipeFamily(old,oc);const fid=await createFamily({empty:true,name});
-    history.replaceState(null,'','?family='+fid+'#mom');location.reload()}catch(err){showErr('#nfErr',err.message||'Couldn\'t start a new family.');b.disabled=false;b.textContent='Start fresh'}});
+    history.replaceState(null,'','?family='+fid+'#mom');await leave()}catch(err){showErr('#nfErr',err.message||'Couldn\'t start a new family.');b.disabled=false;b.textContent='Start fresh'}});
 $('#reportBtn').addEventListener('click',()=>{const u=FX&&FX.user;const body=`Describe the problem here.\n\n(Account: ${u?u.email:'unknown'}, family: ${FX&&FX.fid||'none'})`;location.href=`mailto:${SUPPORT}?subject=${encodeURIComponent('Favored: report a problem')}&body=${encodeURIComponent(body)}`;toast('Opening email to '+SUPPORT)});
 $('#leaveBtn').addEventListener('click',async e=>{const b=e.currentTarget;if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Tap again to leave';return}
-  try{if(db&&me)await db.doc('claims/'+me).delete().catch(()=>{});await FX.F.setDoc(FX.F.doc(FX.fdb,'users',FX.user.uid),{...FX.profile,family:null});location.href=location.pathname}catch(err){toast('Couldn\'t leave: '+err.message)}});
+  try{if(db&&me)await db.doc('claims/'+me).delete().catch(()=>{});await FX.F.setDoc(FX.F.doc(FX.fdb,'users',FX.user.uid),{...FX.profile,family:null});await leave(location.pathname)}catch(err){toast('Couldn\'t leave: '+err.message)}});
 $('#delBtn').addEventListener('click',()=>{if(!FX||!FX.user)return;const pw=(FX.user.providerData||[]).some(p=>p.providerId==='password');
   $('#delWhat').textContent=role==='parent'?'This deletes your account and your whole family board. It can\'t be undone.':'This deletes your account. It can\'t be undone.';
   $('#delPwWrap').hidden=!pw;$('#delPw').value='';showErr('#delErr','');setMenu(false);$('#delSheet').hidden=false});
@@ -781,9 +783,9 @@ $('#delGo').addEventListener('click',async e=>{const b=e.currentTarget;b.disable
     await F.deleteDoc(F.doc(fdb,'users',u.uid));
     await Au.deleteUser(u);
     LS.set('fav-family','');LS.set('fav-kid','');
-    $('#delSheet').hidden=true;toast('Your account was deleted.');setTimeout(()=>location.href=location.pathname,1500);
+    $('#delSheet').hidden=true;toast('Your account was deleted.');setTimeout(()=>leave(location.pathname),1500);
   }catch(err){showErr('#delErr',authMsg(err));b.disabled=false}});
-async function doSignOut(){try{await FX.Au.signOut(FX.auth)}catch(e){}LS.set('fav-kid','');location.href=location.pathname}
+async function doSignOut(){const b=$('#signOut');b.disabled=true;b.textContent='Signing out…';try{await Promise.race([FX.Au.signOut(FX.auth),new Promise(r=>setTimeout(r,3000))])}catch(e){}LS.set('fav-kid','');await leave(location.pathname)}
 $('#signOut').addEventListener('click',doSignOut);$('#jOut').addEventListener('click',doSignOut);
 
 /* onboarding gate */
@@ -815,9 +817,9 @@ $('#aBack').addEventListener('click',()=>{pickRole=null;renderGate()});
 $('#aSwitch').addEventListener('click',()=>{mode=mode==='up'?'in':'up';showErr('#aErr','');renderGate()});
 $('#aForgot').addEventListener('click',async()=>{const em=$('#aEmail').value.trim();if(!em)return showErr('#aErr','Type your email first, then tap Forgot password.');try{await FX.Au.sendPasswordResetEmail(FX.auth,em);showErr('#aErr','');toast('Check your email for a reset link.')}catch(err){showErr('#aErr',authMsg(err))}});
 async function afterAuth(){const {F,fdb,auth}=FX;const u=auth.currentUser;
-  const p=await F.getDoc(F.doc(fdb,'users',u.uid));
+  const p=await within(F.getDoc(F.doc(fdb,'users',u.uid)));
   if(!p.exists()){if(!$('#aAge').checked)throw{code:'consent',message:'Please confirm you\'re 13 or older and agree to the Terms.'};if(!clean($('#aFam').value))throw{message:'Please keep it friendly.'};await F.setDoc(F.doc(fdb,'users',u.uid),{role:pickRole,family:(pickRole==='kid'&&qs.get('family'))||null,familyName:pickRole==='parent'?$('#aFam').value.trim():'',created:Date.now(),ageOk:true,termsAt:Date.now()})}
-  history.replaceState(null,'',location.pathname+location.search);location.reload()}
+  history.replaceState(null,'',location.pathname+location.search);await leave()}
 async function finish(b){b.disabled=true;try{FX.user=FX.auth.currentUser;await afterAuth()}catch(err){showErr('#aErr',authMsg(err));b.disabled=false}}
 $('#gBtn').addEventListener('click',async()=>{if(!FX)return;showErr('#aErr','');if(mode==='up'&&!$('#aAge').checked)return showErr('#aErr','Please confirm you\'re 13 or older and agree to the Terms.');try{await FX.Au.signInWithPopup(FX.auth,new FX.Au.GoogleAuthProvider());await afterAuth()}catch(err){showErr('#aErr',authMsg(err))}});
 $('#emailForm').addEventListener('submit',async e=>{e.preventDefault();if(!FX)return;if(mode==='up'&&!$('#aAge').checked)return showErr('#aErr','Please confirm you\'re 13 or older and agree to the Terms.');const b=$('#aSubmit');b.disabled=true;showErr('#aErr','');
@@ -828,7 +830,7 @@ $('#joinForm').addEventListener('submit',async e=>{e.preventDefault();const b=$(
   try{const code=$('#jCode').value.trim().toUpperCase();const c=await FX.F.getDoc(FX.F.doc(FX.fdb,'codes',code));
     if(!c.exists())throw{message:'No family with that code. Check it with your parent.'};
     await FX.F.setDoc(FX.F.doc(FX.fdb,'users',FX.user.uid),{...FX.profile,family:c.data().family});
-    history.replaceState(null,'',location.pathname+'?family='+c.data().family+'#kid');location.reload()}
+    history.replaceState(null,'',location.pathname+'?family='+c.data().family+'#kid');await leave()}
   catch(err){showErr('#jErr',err.message||'Couldn\'t join.');b.disabled=false}});
 
 /* ---------- boot ---------- */
@@ -838,7 +840,9 @@ route();
   if(U){try{canEdit=!!(await U.canEdit())}catch(e){}try{me=await U.id()}catch(e){me=null}}
   else canEdit=true;
   try{db=await claude.use('db')}catch(e){db=null}
-  if(!db&&FB){try{await initFirebase()}catch(e){console.warn(e);gate=null;toast(e&&e.message?e.message:'Couldn\'t reach the shared board.')}}
+  if(!db&&FB){try{await initFirebase()}catch(e){console.warn(e);gate=null;S.loaded=true;route();
+    $('#board').innerHTML='<li class="empty"><p>'+esc(e&&e.message||'Couldn\'t reach Favored.')+'</p><button id="retryBoot">Try again</button></li>';
+    $('#retryBoot').addEventListener('click',()=>leave());return}}
   renderShare();renderAcct();
   if(gate){S.loaded=true;route();return}
   if(!db){loadLocal();S.loaded=true;renderAll();route();return}

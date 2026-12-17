@@ -23,6 +23,7 @@ When the rankings change, the kids find out right away with a push notification,
 • Marker comments on every Polaroid
 • Instant notifications when someone moves up or down
 • A private family code so only your family can join
+• A downloadable family report with charts: who held #1 the longest, who climbed, and the most common reasons
 • Display mode for an iPad or old tablet, so the rankings can hang on the wall like a framed photo
 
 Favored is satire, made for families who are in on the joke. Boards are private to your family.
@@ -65,7 +66,7 @@ Safety (guideline 1.2): offensive words are blocked in names and comments; Menu 
 Demo accounts (already linked to the same family):
 Parent: REPLACE_parent_email / REPLACE_password
 Kid: REPLACE_kid_email / REPLACE_password
-To test, sign in as the parent, drag a Polaroid and tap Publish; the kid account shows the change and receives a notification.
+To test: sign in as the parent, drag a Polaroid to a new spot, pick a reason (or type one), and tap Publish. The kid account shows the change and receives a notification. Menu > Report shows the family's ranking history with charts and a Download PDF button. Menu > Display turns the device into a wall frame. Menu > Account has Start a new family, Report a problem, and Delete my account.
 
 ## Screenshots
-store/screenshots: iphone-1 to iphone-4 (6.9-inch, 1320 x 2868) and ipad-1, ipad-2 (13-inch).
+store/screenshots: iphone-1 to iphone-3 (6.9-inch, 1320 x 2868) and ipad-1, ipad-2 (13-inch).
