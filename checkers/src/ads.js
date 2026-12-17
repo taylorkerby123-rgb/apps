@@ -15,12 +15,12 @@ import {
 // SWAP THESE FOR YOUR REAL AD UNIT IDS FROM ADMOB BEFORE RELEASE.
 // Current values are Google's official test units (safe to tap).
 // ============================================================
-const USE_TEST_ADS = true;
+const USE_TEST_ADS = false; // iOS uses real Checkers units; Android still has Google's test units
 
 const IDS = {
   ios: {
-    banner: 'ca-app-pub-3940256099942544/2934735716',
-    interstitial: 'ca-app-pub-3940256099942544/4411468910',
+    banner: 'ca-app-pub-5434218408649372/6617397002',
+    interstitial: 'ca-app-pub-5434218408649372/7892830555',
   },
   android: {
     banner: 'ca-app-pub-3940256099942544/6300978111',
