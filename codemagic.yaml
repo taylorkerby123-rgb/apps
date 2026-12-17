@@ -181,7 +181,7 @@ workflows:
       <<: *ios_env
       vars:
         BUNDLE_ID: com.ateyourhomework.favored
-        FIREBASE_IOS_APP_ID: "REPLACE_WITH_IOS_APP_ID"  # FILL ME: Firebase > Project settings > Favored iOS app > App ID (1:710536597237:ios:...)
+        FIREBASE_IOS_APP_ID: "1:710536597237:ios:886abcbb8b79d4590abfbc"  # Firebase > Project settings > Favored iOS app > App ID
     scripts:
       - name: Install packages
         script: npm ci
