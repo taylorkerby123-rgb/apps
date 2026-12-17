@@ -11,7 +11,7 @@ if(html.includes('fonts.googleapis')||html.includes('cdnjs'))throw new Error('CD
 fs.writeFileSync(path.join(www,'index.html'),html);
 fs.copyFileSync(path.join(nm,'sortablejs/Sortable.min.js'),path.join(www,'Sortable.min.js'));
 // fonts: latin subsets only
-const fonts=[['permanent-marker','Permanent Marker',400,'latin-400-normal'],['caveat','Caveat',500,'latin-500-normal'],['caveat','Caveat',700,'latin-700-normal'],['inter','Inter',400,'latin-400-normal'],['inter','Inter',500,'latin-500-normal'],['inter','Inter',600,'latin-600-normal'],['inter-tight','Inter Tight',700,'latin-700-normal']];
+const fonts=[['kalam','Kalam',400,'latin-400-normal'],['kalam','Kalam',700,'latin-700-normal'],['inter','Inter',400,'latin-400-normal'],['inter','Inter',500,'latin-500-normal'],['inter','Inter',600,'latin-600-normal'],['inter-tight','Inter Tight',700,'latin-700-normal']];
 let css='';
 for(const [pkg,fam,w,file] of fonts){const src=path.join(nm,'@fontsource',pkg,'files',`${pkg}-${file}.woff2`);const out=`${pkg}-${w}.woff2`;fs.copyFileSync(src,path.join(www,'fonts',out));css+=`@font-face{font-family:"${fam}";font-style:normal;font-weight:${w};font-display:swap;src:url(${out}) format("woff2")}\n`}
 fs.writeFileSync(path.join(www,'fonts','fonts.css'),css);
