@@ -29,7 +29,7 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSUserTrackingUsageDescription</key>
-	<string>This lets us show ads that are more relevant to you. Tempo stays free either way.</string>
+	<string>This lets us show ads that are more relevant to you. This game stays free either way.</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>
