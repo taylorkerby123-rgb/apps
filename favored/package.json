@@ -8,24 +8,24 @@
     "sync": "npm run build && npx cap sync ios"
   },
   "dependencies": {
-    "@capacitor-community/keep-awake": "^7.1.0",
-    "@capacitor-firebase/messaging": "^7.5.0",
-    "@capacitor/core": "^7.6.11",
-    "@capacitor/haptics": "^7.0.5",
-    "@capacitor/ios": "^7.6.11",
-    "@capacitor/share": "^7.0.4",
-    "@capacitor/splash-screen": "^7.0.5",
-    "@capacitor/status-bar": "^7.0.6",
+    "@capacitor-community/keep-awake": "^8.0.1",
+    "@capacitor-firebase/messaging": "^8.7.0",
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/ios": "^8.7.1",
+    "@capacitor/share": "^8.0.3",
+    "@capacitor/splash-screen": "^8.0.2",
+    "@capacitor/status-bar": "^8.0.4",
     "@fontsource/caveat": "^5.3.1",
     "@fontsource/inter": "^5.3.2",
     "@fontsource/inter-tight": "^5.3.1",
     "@fontsource/permanent-marker": "^5.3.1",
-    "firebase": "^11.10.0",
+    "firebase": "^12.19.0",
     "sortablejs": "^1.15.2"
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",
-    "@capacitor/cli": "^7.6.11",
+    "@capacitor/cli": "^8.7.1",
     "esbuild": "^0.28.2"
   }
 }
