@@ -22,6 +22,13 @@ input,textarea{min-height:48px;border-radius:4px;border:1.5px solid #cfc6b4;back
 textarea{resize:vertical;min-height:70px}
 :focus-visible{outline:3px solid #f0c04a;outline-offset:2px}
 [hidden]{display:none!important}
+.flab{display:block;font-size:15px;color:#5a5448;margin:12px 0 6px}
+.pick,.dsec .pick,.sheet .pick{display:flex;color:#1d1c22;align-items:center;gap:12px;min-height:56px;padding:8px 14px 8px 8px;border:1.5px dashed #9a8f80;border-radius:10px;background:#fffdf8;cursor:pointer;font:inherit;margin:0}
+.pick input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.pick .pv{display:block;width:48px;height:48px;flex:none;border-radius:4px;background:#e9e4da center/cover no-repeat;box-shadow:inset 0 0 0 4px #fff,0 1px 3px #0003;position:relative}
+.pick .pv:empty:not(.has)::after{content:"+";position:absolute;inset:0;display:grid;place-items:center;font-size:26px;color:#8a7f70}
+.pick b{font-size:17px;font-weight:600}
+.pick:active{background:#f3eee4}
 p,li,h1,h2,h3,label,.why,.toast,.lead,.small,.sticky,.kpi span,.feed li{text-wrap:balance}
 .dsec h2,.wcard h2,.rpt h2,.rpt h3,.sheet h2,.kpi b,.roles b,.pend b,.dnav a,.empty,.sticky,.toast,.feed,.txl p{font-weight:700!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -117,8 +124,8 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
     <form id="addForm">
       <label for="addName">Name</label>
       <input id="addName" required maxlength="40">
-      <label for="addPhoto">Photo</label>
-      <input id="addPhoto" type="file" accept="image/*">
+      <span class="flab">Photo</span>
+      <label class="pick"><input id="addPhoto" type="file" accept="image/*"><span class="pv"></span><b>Add photo</b></label>
       <label for="addNote">Comment</label>
       <textarea id="addNote" maxlength="120"></textarea>
       <div class="row"><button type="submit" id="addBtn">Pin it up</button></div>
@@ -325,8 +332,8 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
     <h2>Edit</h2>
     <label for="eName">Name</label>
     <input id="eName" maxlength="40">
-    <label for="ePhoto">New photo</label>
-    <input id="ePhoto" type="file" accept="image/*">
+    <span class="flab">Photo</span>
+    <label class="pick"><input id="ePhoto" type="file" accept="image/*"><span class="pv"></span><b>Change photo</b></label>
     <label for="eTel">Phone (for texts, private)</label>
     <input id="eTel" type="tel" inputmode="tel" maxlength="20" autocomplete="off">
     <label for="eNote">Comment</label>
@@ -506,9 +513,9 @@ $('#addForm').addEventListener('submit',async e=>{e.preventDefault();const name=
   try{const photo=await uploadPhoto($('#addPhoto').files[0]);const id=nid();
     await put('kids/'+id,{name,photo,note:$('#addNote').value.trim(),color:Object.keys(S.kids).length%COLORS.length,created:Date.now()});
     const o=effOrder();if(!o.includes(id))o.push(id);await put('family/state',{order:o,at:Date.now(),reason:'New arrival'});
-    $('#addForm').reset();setMenu(false);toast(`${name} added.`)}catch(err){toast('Couldn\'t add: '+(err&&err.message||'error'))}
+    $('#addForm').reset();setPick($('#addPhoto'),'');$('#addPhoto').parentElement.querySelector('b').textContent='Add photo';setMenu(false);toast(`${name} added.`)}catch(err){toast('Couldn\'t add: '+(err&&err.message||'error'))}
   btn.disabled=false;btn.textContent='Pin it up'});
-function openEdit(id){editing=id;const k=S.kids[id],o=viewOrder(),i=o.indexOf(id);$('#eName').value=k.name;$('#eNote').value=k.note||'';$('#eTel').value=(S.contacts[id]||{}).tel||'';$('#ePhoto').value='';$('#eUp').disabled=i<=0;$('#eDn').disabled=i>=o.length-1;$('#eDel').textContent='Disown';$('#eDel').dataset.armed='';$('#sheet').hidden=false}
+function openEdit(id){editing=id;const k=S.kids[id],o=viewOrder(),i=o.indexOf(id);$('#eName').value=k.name;$('#eNote').value=k.note||'';$('#eTel').value=(S.contacts[id]||{}).tel||'';$('#ePhoto').value='';setPick($('#ePhoto'),k.photo||'');$('#eUp').disabled=i<=0;$('#eDn').disabled=i>=o.length-1;$('#eDel').textContent='Disown';$('#eDel').dataset.armed='';$('#sheet').hidden=false}
 $('#eCancel').addEventListener('click',()=>{$('#sheet').hidden=true});
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('#sheet').hidden=true});
 $('#eSave').addEventListener('click',async()=>{const k=S.kids[editing];if(!k||!clean($('#eName').value,$('#eNote').value))return;const b=$('#eSave');b.disabled=true;
@@ -788,6 +795,9 @@ $('#delGo').addEventListener('click',async e=>{const b=e.currentTarget;b.disable
 async function doSignOut(){const b=$('#signOut');b.disabled=true;b.textContent='Signing out…';try{await Promise.race([FX.Au.signOut(FX.auth),new Promise(r=>setTimeout(r,3000))])}catch(e){}LS.set('fav-kid','');await leave(location.pathname)}
 $('#signOut').addEventListener('click',doSignOut);$('#jOut').addEventListener('click',doSignOut);
 
+/* photo pickers */
+function setPick(inp,url){const pv=inp.parentElement.querySelector('.pv');pv.style.backgroundImage=url?`url("${url}")`:'';pv.classList.toggle('has',!!url)}
+['#addPhoto','#ePhoto'].forEach(id=>{const inp=$(id);inp.addEventListener('change',()=>{const f=inp.files[0];setPick(inp,f?URL.createObjectURL(f):'');inp.parentElement.querySelector('b').textContent=f?'Change photo':(id==='#addPhoto'?'Add photo':'Change photo')})});
 /* onboarding gate */
 let pickRole=null,mode='up';
 function renderGate(){
