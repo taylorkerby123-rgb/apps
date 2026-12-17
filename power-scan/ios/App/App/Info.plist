@@ -33,7 +33,7 @@
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Choose a selfie photo to scan instead of using the camera. Photos stay on your device.</string>
 	<key>NSUserTrackingUsageDescription</key>
-	<string>This lets us show ads that are more relevant to you. Tempo stays free either way.</string>
+	<string>This lets us show ads that are more relevant to you. This game stays free either way.</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>
