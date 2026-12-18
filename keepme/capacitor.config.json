@@ -1,0 +1,10 @@
+{
+  "appId": "com.ateyourhomework.keepme",
+  "appName": "KeepMe",
+  "webDir": "www",
+  "ios": { "contentInset": "never", "backgroundColor": "#000000", "scheme": "KeepMe" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 800, "backgroundColor": "#000000", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#F5C518" }
+  }
+}
