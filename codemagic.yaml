@@ -214,3 +214,40 @@ workflows:
       - "*/build/ios/ipa/*.ipa"
       - /tmp/xcodebuild_logs/*.log
     publishing: *ios_publish
+
+  keepme-ios:
+    name: KeepMe iOS to TestFlight
+    <<: *ios_base
+    working_directory: keepme
+    environment:
+      <<: *ios_env
+      vars:
+        BUNDLE_ID: com.ateyourhomework.keepme
+    scripts:
+      - name: Install packages
+        script: npm ci
+      - name: Build web files and copy into iOS project
+        script: npm run build && npx cap sync ios
+      - name: Set up keychain
+        script: keychain initialize
+      - name: Fetch signing files from Apple
+        script: |
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_STORE \
+            --certificate-key=@env:CERTIFICATE_PRIVATE_KEY \
+            --create
+      - name: Add certificates to keychain
+        script: keychain add-certificates
+      - name: Apply signing profiles
+        script: xcode-project use-profiles
+      - name: Set build number
+        script: |
+          cd ios/App
+          agvtool new-version -all $BUILD_NUMBER
+      - name: Build IPA
+        script: xcode-project build-ipa --project "ios/App/App.xcodeproj" --scheme "App"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - "*/build/ios/ipa/*.ipa"
+      - /tmp/xcodebuild_logs/*.log
+    publishing: *ios_publish
