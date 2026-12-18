@@ -2,9 +2,43 @@
   "appId": "com.ateyourhomework.keepme",
   "appName": "KeepMe",
   "webDir": "www",
-  "ios": { "contentInset": "never", "backgroundColor": "#000000", "scheme": "KeepMe" },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#000000",
+    "scheme": "KeepMe"
+  },
   "plugins": {
-    "SplashScreen": { "launchShowDuration": 800, "backgroundColor": "#000000", "showSpinner": false },
-    "LocalNotifications": { "iconColor": "#F5C518" }
+    "SplashScreen": {
+      "launchShowDuration": 800,
+      "backgroundColor": "#000000",
+      "showSpinner": false
+    },
+    "LocalNotifications": {
+      "iconColor": "#F5C518"
+    },
+    "FirebaseAuthentication": {
+      "skipNativeAuth": true,
+      "providers": [
+        "google.com",
+        "apple.com"
+      ]
+    }
+  },
+  "experimental": {
+    "ios": {
+      "spm": {
+        "swiftToolsVersion": "6.1",
+        "packageTraits": {
+          "@capacitor-firebase/authentication": [
+            "Google"
+          ]
+        },
+        "packageOptions": {
+          "@capacitor-firebase/authentication": {
+            "symlink": true
+          }
+        }
+      }
+    }
   }
 }

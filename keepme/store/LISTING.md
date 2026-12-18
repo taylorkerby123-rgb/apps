@@ -11,7 +11,7 @@
 ## App Privacy
 Privacy URL: https://ateyourhomework.com/privacy/ (the KeepMe section goes live with the website PR). Click **Publish** when done.
 Data collected, all **linked to the user**, used for **App Functionality** only, **no tracking**:
-- Contact Info: **Name** (student display name, teacher name), **Email Address** (teachers, and students who add one)
+- Contact Info: **Name** (student display name, teacher name), **Email Address** (teachers, and students who connect an account; Apple users may share a private relay address)
 - User Content: **Other User Content** (tasks, questions, class messages)
 - Identifiers: **User ID**
 - Usage Data: **Product Interaction** (task results and creature care)
@@ -56,10 +56,10 @@ KeepMe is a classroom app. A teacher creates a class and assigns review tasks; s
 Fastest way to see everything: on the first screen tap "Try a demo class with sample students". It opens a sample class on the device with six students, tasks, and results, with no sign-in. From there, "Student view" shows the student side.
 
 To test with a real account:
-• Teacher: tap "I'm a teacher" and sign in with demo-teacher@ateyourhomework.com / [PASSWORD]. The class "App Review Demo" is already set up.
+• Teacher: tap "I'm a teacher" and sign in with email: demo-teacher@ateyourhomework.com / [PASSWORD]. The class "App Review Demo" is already set up. Sign in with Apple and Google also work for new accounts.
 • Student: tap "I'm a student" and enter class code [CODE]. No account is needed. Enter any name, pick a creature, and tap the task on the home screen to play.
 
-Account deletion: students go to the SET button > DELETE MY ACCOUNT. Teachers tap "Delete my account" under Account on the class list, or in a class's Settings tab.
+Account deletion: students go to the SET button > DELETE MY ACCOUNT. Teachers tap "Delete my account" under Account on the class list, or in a class's Settings tab. For accounts created with Sign in with Apple, deletion also revokes the Apple token.
 Notifications are local reminders scheduled on the device; turn them on in the student Settings screen.
 The app has no ads, no tracking, and no in-app purchases.
 

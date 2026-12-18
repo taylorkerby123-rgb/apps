@@ -60,15 +60,30 @@ const Fire = {
   uidNow(){ return this.user? this.user.uid : null; },
   account(){ const u=this.user; return u? {uid:u.uid, anonymous:u.isAnonymous, name:u.displayName||'', email:u.email||''} : null; },
   async ensureUser(){ if(!this.user){ const r=await this.auth.signInAnonymously(); this.user=r.user; } return this.account(); },
-  async google(){
-    const p=new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({prompt:'select_account'});
+  /* Google or Apple. Website: a pop-up. App: the native sign-in sheet (native.js), handed to this SDK as a credential.
+     A this-device-only student is linked, so the creature comes along; if that Google/Apple account already
+     has its own account, sign in to that one instead. */
+  _provider(kind){
+    if(kind==='apple'){ const p=new firebase.auth.OAuthProvider('apple.com'); p.addScope('email'); p.addScope('name'); return p; }
+    const p=new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({prompt:'select_account'}); return p;
+  },
+  async _nativeCredential(kind){
+    const r=await g.KMNative.oauth(kind); // {idToken, accessToken, nonce}
+    return kind==='apple'
+      ? new firebase.auth.OAuthProvider('apple.com').credential({idToken:r.idToken, rawNonce:r.nonce})
+      : firebase.auth.GoogleAuthProvider.credential(r.idToken, r.accessToken||null);
+  },
+  async oauth(kind){
+    const native=!!g.KM_NATIVE;
+    const cred=native? await this._nativeCredential(kind) : null, p=native? null : this._provider(kind);
     if(this.user && this.user.isAnonymous){
-      try{ const r=await this.user.linkWithPopup(p); this.user=r.user; return this.account(); }
+      try{ const r=native? await this.user.linkWithCredential(cred) : await this.user.linkWithPopup(p); this.user=r.user; return this.account(); }
       catch(e){ if(e.code!=='auth/credential-already-in-use' || !e.credential) throw e;
         const r=await this.auth.signInWithCredential(e.credential); this.user=r.user; return this.account(); }
     }
-    const r=await this.auth.signInWithPopup(p); this.user=r.user; return this.account();
+    const r=native? await this.auth.signInWithCredential(cred) : await this.auth.signInWithPopup(p); this.user=r.user; return this.account();
   },
+  google(){ return this.oauth('google'); },
   async email(email, pw, create){
     const r = create? await this.auth.createUserWithEmailAndPassword(email,pw) : await this.auth.signInWithEmailAndPassword(email,pw);
     this.user=r.user; return this.account();
@@ -80,18 +95,36 @@ const Fire = {
     if(this.user && this.user.isAnonymous){ const r=await this.user.linkWithCredential(cred); this.user=r.user; return this.account(); }
     return this.email(email,pw,true);
   },
-  provider(){ const u=this.user; if(!u || u.isAnonymous) return 'anonymous'; return (u.providerData||[]).some(p=>p.providerId==='password')? 'password' : 'google'; },
+  provider(){ const u=this.user; if(!u || u.isAnonymous) return 'anonymous'; const ids=(u.providerData||[]).map(p=>p.providerId);
+    return ids.includes('apple.com')? 'apple' : ids.includes('password')? 'password' : 'google'; },
   // Firebase only lets an account delete itself a few minutes after signing in.
   needsReauth(){ const u=this.user; if(!u || u.isAnonymous) return false; const t=Date.parse((u.metadata||{}).lastSignInTime||0); return !t || Date.now()-t > 4*60*1000; },
   async reauth(pw){
     const u=this.user; if(!u) return;
-    if(this.provider()==='password') await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email, pw));
-    else await u.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());
+    const kind=this.provider();
+    if(kind==='password') await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email, pw));
+    else if(g.KM_NATIVE) await u.reauthenticateWithCredential(await this._nativeCredential(kind));
+    else await u.reauthenticateWithPopup(this._provider(kind));
+  },
+  /* Apple's rule: deleting an account that signed in with Apple also cancels that Apple sign-in. */
+  async _revokeApple(accessToken){
+    const a=this.auth._delegate;
+    if(a && typeof a.revokeAccessToken==='function') return a.revokeAccessToken(accessToken);
+    const idToken=await this.user.getIdToken();
+    await fetch('https://identitytoolkit.googleapis.com/v2/accounts:revokeToken?key='+encodeURIComponent(firebase.app().options.apiKey),
+      {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({providerId:'apple.com', tokenType:'ACCESS_TOKEN', token:accessToken, idToken})});
   },
   /* Deletes this account and its KeepMe data: the creature in classCode (if given) with its results,
      and every class this account owns with all its students, tasks, messages and results. */
   async deleteAccount(opts){
     opts=opts||{}; const u=this.user; if(!u) return;
+    // 1. confirm who this is (Firebase wants a recent sign-in), and for Apple, cancel the Apple sign-in.
+    //    Nothing is deleted until this step succeeds.
+    let nativeDelete=false;
+    if(this.provider()==='apple'){
+      if(g.KM_NATIVE){ await g.KMNative.appleRevoke(); nativeDelete=true; } // native sign-in, revoke; the native session deletes the account below
+      else { const r=await u.reauthenticateWithPopup(this._provider('apple')); const t=r.credential && r.credential.accessToken; if(t) await this._revokeApple(t); }
+    } else if(this.needsReauth()) await this.reauth(opts.password);
     const zap=async q=>{ const s=await q.get(); for(const d of s.docs) await d.ref.delete(); };
     if(opts.classCode){
       const c=this.cls(opts.classCode);
@@ -102,7 +135,9 @@ const Fire = {
       const mine=await this.db.collection('snapgapClasses').where('ownerUid','==',u.uid).get();
       for(const cd of mine.docs){ for(const col of SUBS) await zap(cd.ref.collection(col)); await cd.ref.delete(); }
     }
-    await u.delete(); this.user=null; this._owner={}; this._code={};
+    if(nativeDelete){ await g.KMNative.deleteNativeUser(); try{ await this.auth.signOut(); }catch(e){} }
+    else await u.delete();
+    this.user=null; this._owner={}; this._code={};
   },
   async signOut(){ await this.auth.signOut(); this.user=null; this._owner={}; },
   /* ----- paths ----- */
@@ -175,6 +210,7 @@ const Store = {
   email(e,p,c){ return this.impl.email(e,p,c); },
   resetPassword(e){ return this.impl.resetPassword(e); },
   linkEmail(e,p){ return this.impl.linkEmail(e,p); },
+  oauth(k){ return this.impl.oauth(k); },
   provider(){ return this.impl.provider? this.impl.provider() : 'local'; },
   needsReauth(){ return this.impl.needsReauth? this.impl.needsReauth() : false; },
   reauth(p){ return this.impl.reauth(p); },

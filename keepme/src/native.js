@@ -43,6 +43,28 @@ const KMNative={
     try{ await LN.cancel({notifications:[{id:REMINDER_ID}]}); }catch(e){}
   },
 
+  /* ----- Google and Apple sign-in (native sheet; the web SDK signs in with the result) ----- */
+  async oauth(kind){
+    const FA=P().FirebaseAuthentication; if(!FA) throw new Error('Sign-in is not available.');
+    const r= kind==='apple'? await FA.signInWithApple({skipNativeAuth:true}) : await FA.signInWithGoogle({skipNativeAuth:true});
+    const c=(r&&r.credential)||{};
+    if(!c.idToken) throw new Error('Sign-in did not finish.');
+    return {idToken:c.idToken, accessToken:c.accessToken, nonce:c.nonce};
+  },
+  /* Account deletion for Apple accounts: sign in natively (this also counts as the recent sign-in),
+     then cancel the Apple sign-in, as Apple requires. deleteNativeUser() then deletes the account. */
+  async appleRevoke(){
+    const FA=P().FirebaseAuthentication; if(!FA) throw new Error('Sign-in is not available.');
+    const r=await FA.signInWithApple({skipNativeAuth:false});
+    const code=r&&r.credential&&r.credential.authorizationCode;
+    if(code) await FA.revokeAccessToken({token:code});
+  },
+  async deleteNativeUser(){
+    const FA=P().FirebaseAuthentication; if(!FA) return;
+    await FA.deleteUser();
+    try{ await FA.signOut(); }catch(e){}
+  },
+
   /* ----- files: returns true when the share sheet handled it ----- */
   async saveFile(name, text){
     const FS=P().Filesystem, SH=P().Share;

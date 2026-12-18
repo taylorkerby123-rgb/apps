@@ -64,6 +64,15 @@ function emailModal(opts){
   });
 }
 const authMsg=e=>({'auth/invalid-credential':'That email and password don\'t match.','auth/wrong-password':'That email and password don\'t match.','auth/user-not-found':'No account with that email.','auth/email-already-in-use':'That email already has an account. Sign in instead.','auth/credential-already-in-use':'That email already has an account. Sign in instead.','auth/weak-password':'Use at least 6 characters for the password.','auth/invalid-email':'Check the email address.','auth/too-many-requests':'Too many tries. Wait a minute and try again.','auth/network-request-failed':'No connection. Try again.'}[e&&e.code]||'That didn\'t work. Try again.');
+/* Google and Apple sign-in buttons (Apple's guidelines: black, Apple logo, "Continue with Apple"). */
+const APPLE_LOGO='<svg viewBox="0 0 814 1000" width="14" height="17" aria-hidden="true" style="vertical-align:-2px;margin-right:8px"><path fill="currentColor" d="M788 341c-6 4-108 62-108 190 0 148 130 200 134 201-1 3-21 72-69 142-43 62-88 123-156 123s-86-39-164-39c-77 0-104 40-167 40s-107-57-157-127C42 789 0 671 0 560 0 381 116 286 231 286c61 0 112 40 150 40 37 0 94-42 163-42 26 0 120 2 182 91zM569 174c29-34 49-81 49-129 0-6-1-13-2-18-47 2-102 31-136 70-26 30-51 77-51 126 0 7 1 15 2 17 3 1 8 1 13 1 42 0 95-28 125-67z"/></svg>';
+const PROV={google:'Google', apple:'Apple', password:'email'};
+const quietCancel=e=>{ const m=String((e&&(e.code||e.message))||''); return /popup-closed-by-user|cancelled-popup-request|cancel/i.test(m); };
+/* Sign in (or link a this-device-only student) with Google or Apple. Returns true when it worked. */
+async function oauthSignIn(kind){
+  try{ await DB.oauth(kind); return true; }
+  catch(e){ if(!quietCancel(e)){ console.warn(e); toast(PROV[kind]+' sign-in didn\'t finish. Try again.'); } return false; }
+}
 /* Save a text file: the share sheet in the app, a download on the web. */
 async function saveText(name, text, type){
   if(NATIVE && KMN.saveFile && await KMN.saveFile(name, text)) return;
@@ -80,15 +89,13 @@ async function deleteAccountFlow(opts){
       : 'Delete your account? '+(opts.petName||'Your creature')+', your results, and your sign-in ('+(a.email||a.name)+') will be erased for good. This can\'t be undone.';
   if(!(await ask(msg,'Delete my account'))) return false;
   try{
-    if(DB.needsReauth()){
-      if(DB.provider()==='password'){
-        const r=await emailModal({title:'Confirm it\'s you', intro:'Enter the password for '+a.email+' to delete this account.', pwOnly:true, ok:'Delete my account'});
-        if(!r) return false;
-        await DB.reauth(r.pw);
-      } else await DB.reauth();
+    let password;
+    if(DB.provider()==='password' && DB.needsReauth()){
+      const r=await emailModal({title:'Confirm it\'s you', intro:'Enter the password for '+a.email+' to delete this account.', pwOnly:true, ok:'Delete my account'});
+      if(!r) return false; password=r.pw;
     }
-    await DB.deleteAccount({classCode:opts.classCode});
-  }catch(e){ console.warn(e); toast(e&&e.code&&e.code.startsWith('auth/')? authMsg(e) : 'Couldn\'t delete everything. Check your connection and try again.'); return false; }
+    await DB.deleteAccount({classCode:opts.classCode, password}); // Google and Apple accounts confirm with their own sign-in here
+  }catch(e){ console.warn(e); if(quietCancel(e)) return false; toast(e&&e.code&&e.code.startsWith('auth/')? authMsg(e) : 'Couldn\'t delete everything. Check your connection and try again.'); return false; }
   if(NATIVE && KMN.cancelReminders) KMN.cancelReminders();
   delete ME.studentId; delete ME.teacher; saveMe();
   toast('Your account was deleted.');
@@ -262,7 +269,7 @@ Student.whoAccount=function(cls){
   $('#lcd').innerHTML=`<h2>${esc(cls.name)}</h2><p>with ${esc(cls.teacher)}</p>
     <div class="field"><label for="jn">YOUR NAME</label><input id="jn" autocomplete="name" placeholder="First name + last initial" value="${esc(a.anonymous?'':(a.name||''))}"></div>
     <button class="btn" id="jgo">GO</button><p id="jerr" style="color:var(--fail)"></p>
-    ${a.anonymous?`<p class="fine" style="font-size:12px;opacity:.8">Joining on this device only. To keep your creature on every device, go back and sign in with ${NATIVE?'email':'Google'} first.</p>`:`<p class="fine" style="font-size:12px;opacity:.8">Signed in as ${esc(a.email||a.name)}. Your creature follows you to any device.</p>`}`;
+    ${a.anonymous?`<p class="fine" style="font-size:12px;opacity:.8">Joining on this device only. To keep your creature on every device, go back and sign in first.</p>`:`<p class="fine" style="font-size:12px;opacity:.8">Signed in as ${esc(a.email||a.name)}. Your creature follows you to any device.</p>`}`;
   $('#jgo').onclick=async()=>{
     const name=$('#jn').value.trim();
     if(!name){ $('#jerr').textContent='Add your name.'; return; }
@@ -277,10 +284,10 @@ Student.whoAccount=function(cls){
 Student.accountBox=function(){
   const a=DB.account();
   if(a && !a.anonymous) return `<p style="font-size:12px;opacity:.85;margin-top:14px">Signed in as ${esc(a.email||a.name)}.</p><button class="btn ghost" id="jout">USE A DIFFERENT ACCOUNT</button>`;
-  return `<p style="font-size:12px;opacity:.85;margin-top:14px">Want your creature on every device?</p>${NATIVE?`<button class="btn ghost" id="jemail">SIGN IN WITH EMAIL</button>`:`<button class="btn ghost" id="jgoogle">SIGN IN WITH GOOGLE</button>`}`;
+  return `<p style="font-size:12px;opacity:.85;margin-top:14px">Want your creature on every device?</p><button class="btn ghost" id="jgoogle">SIGN IN WITH GOOGLE</button><button class="btn" id="japple" style="background:#000;color:#fff">${APPLE_LOGO}SIGN IN WITH APPLE</button><button class="btn ghost" id="jemail">SIGN IN WITH EMAIL</button>`;
 };
 Student.wireAccount=function(after){
-  const g=$('#jgoogle'); if(g) g.onclick=async()=>{ try{ await DB.google(); delete ME.studentId; saveMe(); after(); }catch(e){ if(e.code!=='auth/popup-closed-by-user' && e.code!=='auth/cancelled-popup-request') toast('Google sign-in didn\'t finish. Try again.'); } };
+  [['#jgoogle','google'],['#japple','apple']].forEach(([id,kind])=>{ const b=$(id); if(b) b.onclick=async()=>{ if(await oauthSignIn(kind)){ delete ME.studentId; saveMe(); after(); } }; });
   const em=$('#jemail'); if(em) em.onclick=async()=>{
     const r=await emailModal({title:'Sign in', intro:'Use an email and password to keep your creature on every device.', create:'both'}); if(!r) return;
     try{ if(r.create) await DB.linkEmail(r.email,r.pw); else { if(DB.account()&&DB.account().anonymous) await DB.signOut(); await DB.email(r.email,r.pw,false); } delete ME.studentId; saveMe(); after(); }
@@ -484,7 +491,7 @@ Student.settings=async function(){
     <div class="field"><label for="rh">REMIND ME AFTER</label><select id="rh">${Array.from({length:15},(_,i)=>i+8).map(h=>`<option value="${h}" ${h===hr?'selected':''}>${h>12?h-12:h}:00 ${h>=12?'PM':'AM'}</option>`).join('')}</select></div>
     <div class="field"><label>CLASS</label><p>${esc(S.cls.name)} · ${esc(S.cls.teacher)}<br>You: ${esc(S.st.name)}</p></div>
     ${DB.mode==='firebase'?(()=>{ const a=DB.account()||{}; return a.anonymous
-      ? `<div class="field"><label>ACCOUNT</label><p>${esc(S.pet.name)} lives on this device only.</p><button class="btn ghost" id="sgoogle">KEEP ${esc(S.pet.name.toUpperCase())} ON EVERY DEVICE</button></div>`
+      ? `<div class="field"><label>ACCOUNT</label><p>${esc(S.pet.name)} lives on this device only.</p><p>Keep ${esc(S.pet.name)} on every device:</p><button class="btn ghost" id="sgoogle">WITH GOOGLE</button><button class="btn" id="sapple" style="background:#000;color:#fff">${APPLE_LOGO}WITH APPLE</button><button class="btn ghost" id="semail">WITH EMAIL</button></div>`
       : `<div class="field"><label>ACCOUNT</label><p>${esc(a.email||a.name)}</p></div>`; })():''}
     ${DB.mode==='firebase'?`<button class="btn ghost" id="sdel">DELETE MY ACCOUNT</button>`:''}
     <div style="flex:1"></div>
@@ -495,23 +502,23 @@ Student.settings=async function(){
   const nt=$('#ntest'); if(nt) nt.onclick=()=>Student.notify(C.say('reminder',{species:S.pet.species,name:S.pet.name,task:'today\'s review',seed:String(Date.now())}), 'test'+Date.now());
   $('#rh').onchange=e=>{ ME.reminderHour=+e.target.value; saveMe(); Student.snapshotForSW(); toast('Saved'); };
   const sdel=$('#sdel'); if(sdel) sdel.onclick=async()=>{ if(await deleteAccountFlow({classCode:S.cls.code, petName:S.pet.name})){ teardown(); location.hash='#/'; } };
-  const sg=$('#sgoogle'); if(sg && NATIVE) sg.onclick=async()=>{
+  const se=$('#semail'); if(se) se.onclick=async()=>{
     const r=await emailModal({title:'Keep '+S.pet.name+' on every device', intro:'Make an email account. Sign in with it on any device to see '+S.pet.name+'.', create:true}); if(!r) return;
     try{ await DB.linkEmail(r.email,r.pw); toast('Done. Sign in with '+r.email+' on any device to see '+S.pet.name+'.'); Student.go('settings'); }
     catch(e){ toast(authMsg(e)); }
   };
-  else if(sg) sg.onclick=async()=>{
-    // Linking keeps the same account id, so the creature comes along. If that Google account was already used, it can't be merged.
+  // Linking keeps the same account id, so the creature comes along. If that Google/Apple account was already used, it can't be merged.
+  [['#sgoogle','google'],['#sapple','apple']].forEach(([id,kind])=>{ const b=$(id); if(b) b.onclick=async()=>{
     const before=(DB.account()||{}).uid;
-    try{ await DB.google(); }catch(e){ if(e.code!=='auth/popup-closed-by-user' && e.code!=='auth/cancelled-popup-request') toast('Google sign-in didn\'t finish. Try again.'); return; }
-    const a=DB.account(); if(a.uid===before){ toast('Done. Sign in with Google on any device to see '+S.pet.name+'.'); Student.go('settings'); }
-    else { toast('That Google account was already in use, so you\'re signed in as it now.'); delete ME.studentId; saveMe(); location.hash='#/join/'+S.cls.code; }
-  };
+    if(!(await oauthSignIn(kind))) return;
+    const a=DB.account(); if(a.uid===before){ toast('Done. Sign in with '+PROV[kind]+' on any device to see '+S.pet.name+'.'); Student.go('settings'); }
+    else { toast('That '+PROV[kind]+' account was already in use, so you\'re signed in as it now.'); delete ME.studentId; saveMe(); location.hash='#/join/'+S.cls.code; }
+  }; });
   $('#out').onclick=async()=>{
     const a=DB.mode==='firebase'? (DB.account()||{}) : null;
     const msg= !a ? 'Log out? You can log back in with your name and PIN.'
       : a.anonymous ? 'Log out? '+S.pet.name+' lives on this device only, so you won\'t be able to get back to it. Tap "Keep on every device" first if you want to keep it.'
-      : 'Log out? Sign in with '+(DB.provider()==='password'?(a.email||'your email'):'Google')+' again to get back to '+S.pet.name+'.';
+      : 'Log out? Sign in with '+(DB.provider()==='password'?(a.email||'your email'):PROV[DB.provider()])+' again to get back to '+S.pet.name+'.';
     if(!(await ask(msg,'Log out'))) return; delete ME.studentId; saveMe(); if(a) await DB.signOut(); location.hash='#/'; };
   $('[data-nav2]').onclick=()=>Student.go('home');
 };
@@ -775,8 +782,9 @@ Teacher.signin=function(){
     <main style="max-width:520px">
       <div class="panel"><h2>Sign in</h2><p class="lede">Use your Ate Your Homework account, the same one you use for the Teacher Portal.</p>
         <div class="form">
-          ${NATIVE?'':`<div><button class="tbtn" id="ggl" style="width:100%">Continue with Google</button></div>
-          <div class="hint" style="text-align:center">or use email</div>`}
+          <div><button class="tbtn" id="ggl" style="width:100%">Continue with Google</button></div>
+          <div><button class="tbtn" id="gap" style="width:100%;background:#000;border-color:#000;color:#fff">${APPLE_LOGO}Continue with Apple</button></div>
+          <div class="hint" style="text-align:center">or use email</div>
           <div><label class="l" for="em">Email</label><input type="email" id="em" autocomplete="email"></div>
           <div><label class="l" for="pw">Password</label><input type="password" id="pw" autocomplete="current-password"></div>
           <div class="toolbar" style="margin:0"><button class="tbtn alt" id="esin">Sign in</button><button class="tbtn alt" id="enew">Create account</button><button class="linkish" id="efgt" style="margin-left:auto">Forgot password?</button></div>
@@ -786,7 +794,7 @@ Teacher.signin=function(){
   const err=m=>{ $('#aerr').textContent=m; };
   const nice=e=>({'auth/invalid-credential':'That email and password don\'t match.','auth/wrong-password':'That email and password don\'t match.','auth/user-not-found':'No account with that email. Try "Create account."','auth/email-already-in-use':'That email already has an account. Try "Sign in."','auth/weak-password':'Use at least 6 characters for the password.','auth/invalid-email':'Check the email address.','auth/too-many-requests':'Too many tries. Wait a minute and try again.','auth/network-request-failed':'Can\'t reach the internet right now.'}[e.code]||'Sign-in didn\'t work. Try again.');
   const done=()=>{ delete ME.teacher; saveMe(); Teacher.start(); };
-  if($('#ggl')) $('#ggl').onclick=async()=>{ try{ if(DB.account()&&DB.account().anonymous) await DB.signOut(); await DB.google(); done(); }catch(e){ if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request') err(nice(e)); } };
+  [['#ggl','google'],['#gap','apple']].forEach(([id,kind])=>{ $(id).onclick=async()=>{ if(DB.account()&&DB.account().anonymous) await DB.signOut(); if(await oauthSignIn(kind)) done(); }; });
   const em=async create=>{ const e1=$('#em').value.trim(), p1=$('#pw').value; if(!e1||!p1) return err('Add your email and password.'); try{ if(DB.account()&&DB.account().anonymous) await DB.signOut(); await DB.email(e1,p1,create); done(); }catch(e){ err(nice(e)); } };
   $('#esin').onclick=()=>em(false); $('#enew').onclick=()=>em(true);
   $('#pw').onkeydown=e=>{ if(e.key==='Enter') em(false); };
