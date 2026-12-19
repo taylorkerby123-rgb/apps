@@ -1,5 +1,5 @@
 {
-  "_about": "One entry per teacher tool app. dir = the tool's folder on ateyourhomework.com (site/<dir>); everything the app needs is copied with its site path, so the tool's own links keep working. Paths outside 'local' open in an in-app Safari window. 'extra' lists other site files a tool loads (copied with the same path).",
+  "_about": "One entry per teacher tool app. dir = the tool's folder on ateyourhomework.com (site/<dir>); everything the app needs is copied with its site path, so the tool's own links keep working. Paths outside 'local' open in an in-app Safari window. 'extra' lists other site files a tool loads (copied with the same path). 'dirs' (instead of 'dir'): an app with several pages. 'firebase': accounts, with Firebase bundled and native Google/Apple sign-in. 'siteOrigin': links built from the page address point to ateyourhomework.com. 'launcher': a start screen with a card per page. An 'extra' entry ending in / copies that whole folder.",
   "besharp": {
     "name": "Be Sharp",
     "store": "Be Sharp: Music Visuals",
@@ -104,6 +104,98 @@
     ],
     "vendor": {
       "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js": "jszip/dist/jszip.min.js",
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js": "pdfjs-dist/build/pdf.min.js",
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js": "pdfjs-dist/build/pdf.worker.min.js"
+    }
+  },
+  "classroom": {
+    "name": "Ate Your Homework",
+    "store": "Ate Your Homework: Classroom",
+    "dirs": [
+      "teachers/hub",
+      "students/hub",
+      "rollcall",
+      "teachers/worksheets"
+    ],
+    "icon": "teacher-hub",
+    "subtitle": "Classes, assignments, roll call",
+    "firebase": true,
+    "siteOrigin": true,
+    "extra": [
+      "/biblioteca/bookcase.js",
+      "/biblioteca/bookcase.css",
+      "/courses/assets/data/",
+      "/courses/assets/img/icons/",
+      "/courses/assets/img/audience-presentation.jpg",
+      "/courses/assets/img/books-stack.jpg",
+      "/courses/assets/img/classroom-hands-up.jpg",
+      "/courses/assets/img/college-class.jpg",
+      "/courses/assets/img/hero-lecture.jpg",
+      "/courses/assets/img/instructor-whiteboard.jpg",
+      "/courses/assets/img/kids-backpacks.jpg",
+      "/courses/assets/img/laptop-pointing.jpg",
+      "/courses/assets/img/professor-lecture.jpg",
+      "/courses/assets/img/students-tablet.jpg",
+      "/courses/assets/img/students-writing.jpg",
+      "/courses/assets/img/teacher-portrait.jpg",
+      "/courses/assets/img/teacher-reading.jpg",
+      "/courses/assets/img/writing-notebook.jpg"
+    ],
+    "plist": {
+      "NSCameraUsageDescription": "Ate Your Homework uses the camera when you take a photo or video of your work to turn in.",
+      "NSPhotoLibraryUsageDescription": "Ate Your Homework uses your photos when you choose a picture or video to turn in or post.",
+      "NSMicrophoneUsageDescription": "Ate Your Homework uses the microphone when you record a video or audio answer."
+    },
+    "launcher": {
+      "title": "Ate Your Homework",
+      "subtitle": "Classes, assignments and roll call for teachers and students.",
+      "items": [
+        {
+          "dir": "teachers/hub",
+          "emoji": "🍎",
+          "label": "I'm a teacher",
+          "hint": "Your classes, assignments, grading and roll call"
+        },
+        {
+          "dir": "students/hub",
+          "emoji": "🎒",
+          "label": "I'm a student",
+          "hint": "Join a class, see assignments and turn in work"
+        },
+        {
+          "dir": "rollcall",
+          "emoji": "✋",
+          "label": "Sign in to class",
+          "hint": "Call the Roll: type your teacher's 6-letter code"
+        }
+      ]
+    },
+    "vendor": {
+      "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js": "jspdf/dist/jspdf.umd.min.js"
+    }
+  },
+  "sierratest": {
+    "name": "SierraTest",
+    "store": "SierraTest: Test Builder",
+    "dir": "sierratest",
+    "icon": "sierratest",
+    "subtitle": "State-test-style practice tests",
+    "firebase": true,
+    "siteOrigin": true,
+    "plist": {
+      "NSCameraUsageDescription": "SierraTest uses the camera when you take a photo or video to add to a test.",
+      "NSPhotoLibraryUsageDescription": "SierraTest uses your photos when you choose an image or video to add to a test."
+    }
+  },
+  "biblioteca": {
+    "name": "Biblioteca",
+    "store": "Build-A-Biblioteca",
+    "dir": "biblioteca",
+    "icon": "biblioteca",
+    "subtitle": "A class bookcase from Google Drive",
+    "firebase": true,
+    "siteOrigin": true,
+    "vendor": {
       "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js": "pdfjs-dist/build/pdf.min.js",
       "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js": "pdfjs-dist/build/pdf.worker.min.js"
     }

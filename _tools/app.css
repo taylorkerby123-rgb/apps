@@ -9,3 +9,5 @@ html.ayh-app .dock{bottom:calc(14px + env(safe-area-inset-bottom))}
 html.ayh-app body.drawer .lib{top:calc(12px + env(safe-area-inset-top));bottom:calc(84px + env(safe-area-inset-bottom))}
 /* Strung's floating "About Strung" link goes to the website; the app doesn't need it */
 html.ayh-app .ayh-back{display:none}
+/* Website header and menu drawn by a page's own script (SierraTest) */
+html.ayh-app .ayh-top,html.ayh-app .ayh-nav{display:none!important}

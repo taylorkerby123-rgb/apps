@@ -1,0 +1,77 @@
+/* Bookcase look, shared by Build-A-Biblioteca and the Student Portal */
+@import url("https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap");
+.case{--serif:"Libre Baskerville",Georgia,"Times New Roman",serif;--sans:"IBM Plex Sans",-apple-system,"Segoe UI",Arial,sans-serif;text-align:left}
+.case button{font:inherit}
+/* walnut case, dark back panel, oak shelf boards */
+.case{position:relative;border-radius:6px;padding:14px 16px 16px;
+  background:linear-gradient(90deg,rgba(0,0,0,.22),transparent 4%,transparent 96%,rgba(0,0,0,.25)),
+    repeating-linear-gradient(91deg,rgba(255,240,220,.025) 0 1px,transparent 1px 7px,rgba(0,0,0,.035) 7px 8px,transparent 8px 19px),
+    linear-gradient(180deg,#5B4433,#4A3627);
+  box-shadow:0 1px 0 #2F2219,0 24px 44px -26px rgba(25,15,8,.6),inset 0 1px 0 rgba(255,240,220,.08)}
+.crown{display:flex;justify-content:center;margin:0 0 12px}
+.nameplate{background:linear-gradient(180deg,#E2CE95,#C6A664 55%,#A88B4E);color:#33261A;padding:7px 24px;border-radius:3px;font:700 clamp(15px,1.9vw,18px)/1.2 var(--serif);letter-spacing:.02em;text-align:center;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.2),0 2px 3px rgba(0,0,0,.35);max-width:90%;text-shadow:0 1px 0 rgba(255,255,255,.3)}
+.nameplate input{font:inherit;color:inherit;text-align:center;background:transparent;border:0;padding:0;width:min(560px,70vw)}
+.nameplate input:focus{outline:1px dashed rgba(51,38,26,.5)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:-2px 0 12px;font-size:12px;color:#E6D8C2}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:16px;border-radius:2px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.bsect{margin-top:6px;padding:0;border:0}
+.bsect+.bsect{margin-top:14px}
+.plaq{display:flex;align-items:center;gap:8px;margin:0 0 5px 2px}
+.plaq .lab{display:inline-block;background:linear-gradient(180deg,#EFE4C8,#D8C49A);color:#33261A;font:700 12px/1 var(--serif);letter-spacing:.06em;text-transform:uppercase;padding:6px 11px;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+.plaq input.lab{width:auto;min-width:120px;max-width:360px;border:0}
+.plaq .ctl{display:flex;gap:2px;opacity:.7}
+.plaq .ctl button{border:0;background:rgba(255,240,220,.1);color:#EFE2CC;border-radius:4px;width:26px;height:26px;cursor:pointer;font-size:12px}
+.plaq .ctl button:hover{background:rgba(255,240,220,.22)}
+.plaq .cnt{color:#D9C8AE;font-size:12px;opacity:.85}
+.shelf{--rowh:212px;display:flex;flex-wrap:wrap;align-items:flex-end;align-content:flex-start;gap:0 2px;padding:0 12px;min-height:var(--rowh);border-radius:2px;
+  background:
+    repeating-linear-gradient(180deg,transparent 0,transparent calc(var(--rowh) - 14px),#8C6B4C calc(var(--rowh) - 14px),#755638 calc(var(--rowh) - 5px),#3E2D20 calc(var(--rowh) - 5px),#3E2D20 var(--rowh)),
+    linear-gradient(180deg,#1F1712,#2A2019 70%,#241B15);
+  box-shadow:inset 0 10px 16px -8px rgba(0,0,0,.7),inset 10px 0 14px -10px rgba(0,0,0,.6),inset -10px 0 14px -10px rgba(0,0,0,.6)}
+.shelf.over{outline:2px dashed #D8C49A;outline-offset:-4px}
+.slot{height:var(--rowh);padding-bottom:14px;box-sizing:border-box;display:flex;align-items:flex-end;position:relative}
+.shelf>.slot>.book{max-height:calc(var(--rowh) - 24px)}
+.slot.dropb:before{content:"";position:absolute;left:-3px;top:20px;bottom:0;width:3px;background:#D8C49A;border-radius:2px}
+.bempty{text-align:left;height:var(--rowh);padding-bottom:14px;box-sizing:border-box;display:flex;align-items:center;color:#B8A486;font:italic 14px var(--serif);padding-left:6px}
+/* a cloth-bound spine: soft round shading, two foil rules top and bottom, and a paper title label */
+.book{--c:#344A66;position:relative;width:auto;min-width:var(--w,40px);padding:0 7px!important;height:var(--h,170px);border:0;padding:0;cursor:pointer;border-radius:3px 3px 1px 1px;transform-origin:bottom center;transition:transform .15s,box-shadow .15s;
+  background:linear-gradient(90deg,rgba(0,0,0,.34) 0,rgba(255,255,255,.10) 18%,rgba(255,255,255,.03) 38%,rgba(0,0,0,.02) 62%,rgba(0,0,0,.3) 100%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),var(--c);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),1px 0 0 rgba(0,0,0,.45),-1px 0 0 rgba(255,255,255,.04);display:flex;flex-direction:column;align-items:center;color:#2A2118;overflow:hidden}
+.book.lean{transform:rotate(var(--lean,3deg))}
+.book:hover,.book:focus-visible{transform:translateY(-9px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),0 12px 16px -8px rgba(0,0,0,.7);outline:none;z-index:2}
+.book .band{flex:none;align-self:stretch;margin-left:-7px!important;margin-right:-7px!important;height:7px;margin-top:9px;border-top:1px solid rgba(214,186,120,.75);border-bottom:1px solid rgba(214,186,120,.75)}
+.book .band.b{margin:0 0 7px}
+.book .t{flex:none;margin:10px 0 auto;writing-mode:vertical-rl;background:linear-gradient(90deg,#E9DFC8,#F3ECDB 40%,#EADFC6);color:#2A2118;border-radius:2px;
+  box-shadow:0 0 0 1px rgba(0,0,0,.18),inset 0 0 6px rgba(120,95,55,.18);font:700 12.5px/1.22 var(--serif);letter-spacing:.005em;padding:8px 4px;
+  max-height:calc(var(--h,170px) - 78px);overflow:hidden;text-align:left;word-break:normal;overflow-wrap:normal}
+.book.long .t{font-size:11px;line-height:1.18}
+.book .k{flex:none;font:600 8px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(222,196,135,.95);margin:6px 0 5px}
+.book.lightc .k{color:#6B5230}.book.lightc .band{border-color:rgba(107,82,48,.6)}
+.book.hid{opacity:.4}
+.book .new{position:absolute;top:0;right:5px;width:9px;height:20px;background:#B5523A;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
+.book[draggable=true]{cursor:grab}
+.book.dragging{opacity:.35}
+.case-foot{display:flex;justify-content:space-between;color:#D9C8AE;font-size:12.5px;margin-top:10px;opacity:.85}
+/* small previews on the "Your bookcases" page */
+.mbook{display:block;border-radius:2px 2px 0 0;background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(255,255,255,.1) 30%,rgba(0,0,0,.25)),var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);border-top:2px solid rgba(214,186,120,.5)}
+/* face-out covers */
+.book.face{width:var(--w,132px);min-width:0;padding:0 9px 0 15px!important;border-radius:2px 5px 5px 2px;justify-content:flex-start;align-items:stretch;
+  background:linear-gradient(90deg,rgba(0,0,0,.38) 0,rgba(0,0,0,.12) 8px,rgba(255,255,255,.10) 11px,rgba(255,255,255,.02) 40%,rgba(0,0,0,.14) 100%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),var(--c);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),2px 0 0 rgba(0,0,0,.35),4px 2px 8px -2px rgba(0,0,0,.5)}
+.book.face+.book.face{margin-left:2px}
+.slot:has(.face){margin-right:10px}
+.book.face .hinge{position:absolute;left:9px;top:0;bottom:0;width:1px;background:rgba(0,0,0,.35);box-shadow:1px 0 0 rgba(255,255,255,.08)}
+.book.face .fband{flex:none;height:6px;margin:14px 0 0;border-top:1px solid rgba(214,186,120,.7);border-bottom:1px solid rgba(214,186,120,.7)}
+.book.face .ft{flex:none;margin:12px 0 0;background:linear-gradient(180deg,#F3ECDB,#E9DFC8);color:#2A2118;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18),inset 0 0 6px rgba(120,95,55,.15);
+  font:700 13px/1.25 var(--serif);text-align:center;padding:8px 6px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;word-break:normal;overflow-wrap:break-word;hyphens:none;max-height:calc(var(--h,160px) - 64px)}
+.book.face.m .ft{font-size:12px;line-height:1.24;-webkit-line-clamp:6}
+.book.face.s .ft{font-size:11px;line-height:1.22;-webkit-line-clamp:8}
+.book.face .fk{margin-top:auto;margin-bottom:10px;font:600 8.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(222,196,135,.95);text-align:center}
+.book.face.lightc .fk{color:#6B5230}
+.book.face .new{right:8px}
+.book.face:hover,.book.face:focus-visible{transform:translateY(-7px) rotate(-1deg)}
+@media (max-width:620px){.book.face{width:112px}.book.face .ft{font-size:11.5px}.book.face.s .ft,.book.face.m .ft{font-size:10.5px}}

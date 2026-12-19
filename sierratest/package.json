@@ -1,0 +1,40 @@
+{
+  "name": "sierratest",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "sync-site": "node ../_tools/sync.mjs",
+    "build": "node ../_tools/build.mjs",
+    "ios": "npm run build && npx cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/browser": "^8.0.0",
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/ios": "^8.7.1",
+    "@capacitor/share": "^8.0.3",
+    "@capacitor/splash-screen": "^8.0.2",
+    "@capacitor/status-bar": "^8.0.4",
+    "@capgo/capacitor-printer": "8.1.11",
+    "@fontsource/bebas-neue": "^5.2.5",
+    "@fontsource/bricolage-grotesque": "^5.2.5",
+    "@fontsource/dm-sans": "^5.2.5",
+    "@fontsource/figtree": "^5.2.5",
+    "@fontsource/ibm-plex-mono": "^5.2.5",
+    "@fontsource/ibm-plex-sans": "^5.2.5",
+    "@fontsource/libre-baskerville": "^5.2.5",
+    "@fontsource/patrick-hand": "^5.2.5",
+    "@fontsource/press-start-2p": "^5.2.5",
+    "@fontsource/source-serif-4": "^5.2.5",
+    "jspdf": "2.5.1",
+    "jszip": "3.10.1",
+    "pdfjs-dist": "3.11.174",
+    "firebase": "^12.19.0",
+    "@capacitor-firebase/authentication": "^8.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.7.1",
+    "esbuild": "^0.28.2"
+  }
+}

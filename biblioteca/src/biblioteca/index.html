@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build-A-Biblioteca | Your class library | Ate Your Homework</title>
+<meta name="description" content="Build-A-Biblioteca turns a Google Drive folder into a class bookcase. Each file is a book, each subfolder a shelf. Share it with your students and assign any book as a video discussion, assignment, or reading.">
+<link rel="icon" type="image/svg+xml" href="/courses/assets/img/icons/biblioteca.svg?v=3">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Libre+Baskerville:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/courses/assets/ayh-site.css?v=20261125n">
+<link rel="stylesheet" href="/courses/assets/ayh-top.css?v=20261209a">
+<link rel="stylesheet" href="bookcase.css?v=6">
+<style>
+:root{--wood:#6B4226;--wood2:#8A5A34;--wood3:#4A2D18;--back:#2E1C10;--brass:#C9A24A;--brass2:#E9CF83;--ok:#2E7D4F;--bad:#B23B2E;--soft:#F4F5F1;--serif:"Libre Baskerville",Georgia,"Times New Roman",serif}
+body{background:var(--soft)}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit}
+.btn{border:1px solid transparent}
+.btn.wd{background:var(--wood);color:#fff}.btn.wd:hover{background:var(--wood2)}
+.btn.xs{padding:7px 12px;font-size:13px}
+.btn.ghost{background:transparent;color:var(--ink2)}.btn.ghost:hover{background:rgba(0,0,0,.05);color:var(--ink)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.bbar{background:#fff;border-bottom:1px solid var(--line2)}
+.bbar .in{max-width:1240px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bbar .lock{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.bbar .lock img{width:44px;height:44px}
+.bbar .lock b{font:800 23px/1 var(--disp);letter-spacing:-.02em;display:block}
+.bbar .lock small{font:500 12.5px/1.3 var(--sans);color:var(--ink3)}
+.bbar .sp{flex:1}.bbar .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.who{font-size:13px;color:var(--ink3)}
+main{max-width:1240px;margin:0 auto;padding:26px 28px 80px}
+h1.pg{font:800 clamp(26px,3.4vw,36px)/1.1 var(--disp);margin:0 0 6px}
+p.sub{color:var(--ink2);margin:0 0 22px;max-width:780px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-bottom:18px}
+.panel h2{font:700 19px/1.2 var(--disp);margin:0 0 4px}
+.hint{color:var(--ink3);font-size:14px;margin:0 0 12px}
+.muted{color:var(--ink3)}.small{font-size:14px}.tiny{font-size:12.5px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input[type=text],input[type=url],textarea,select{font:15px/1.4 var(--sans);border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--wood2);outline-offset:0;border-color:var(--wood2)}
+label.f{display:block;font:600 13px/1.3 var(--sans);color:var(--ink2);margin:0 0 6px}
+.check{display:flex;gap:8px;align-items:center;font-size:14.5px;color:var(--ink2);cursor:pointer}
+.status{font-size:13.5px;margin-top:8px}.status.err{color:var(--bad)}.status.ok{color:var(--ok)}
+
+/* ---------- the bookcase ---------- */
+
+
+/* the grand library */
+.grandcta{display:flex;align-items:center;gap:18px;margin:0 0 24px;padding:14px 20px 14px 14px;border-radius:12px;text-decoration:none;color:#F6E7C4;background:linear-gradient(90deg,#1B0F07,#3A2414);box-shadow:0 10px 24px rgba(40,20,5,.18)}
+.grandcta .gc-pic{flex:none;width:120px;height:72px;border-radius:8px;background:url(/biblioteca/library/look-library.jpg) center/cover}
+.grandcta b{display:block;font:700 18px/1.2 var(--serif);color:#F6E7C4}
+.grandcta small{display:block;margin-top:4px;font-size:13.5px;line-height:1.45;color:#D9C29A}
+.grandcta i{margin-left:auto;font-style:normal;font-weight:600;font-size:14px;color:#E9CF83;white-space:nowrap}
+.grandcta:hover{filter:brightness(1.08)}
+.cgrand{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:var(--wood)}
+@media (max-width:700px){.grandcta{flex-wrap:wrap}.grandcta i{margin-left:0}}
+/* list of bookcases */
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.mini{border:0;padding:0;background:none;cursor:pointer;text-align:left}
+.mini{display:block;width:100%;min-width:0}.mini .case{padding:10px 10px 12px;overflow:hidden}
+.mini .shelf{--rowh:96px;padding:0 8px}
+.mini .legend{display:none}.mini .slot{height:var(--rowh)}.mini .bsect+.bsect{margin-top:6px}
+.mini .nameplate{font-size:13px;padding:5px 12px}
+.mini .meta{margin-top:8px;color:var(--ink2);font-size:14px}
+.casewrap{position:relative;min-width:0}
+.casewrap .cdel{position:absolute;top:8px;right:8px;z-index:3;border:0;border-radius:6px;background:rgba(20,14,8,.55);color:#F3E8D6;font:600 12px var(--sans);padding:5px 9px;cursor:pointer;opacity:0;transition:opacity .15s}
+.casewrap:hover .cdel,.casewrap .cdel:focus{opacity:1}.casewrap .cdel:hover{background:#9B2C2C;color:#fff}
+@media (hover:none){.casewrap .cdel{opacity:1}}
+.folders{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.folders li{display:flex;align-items:center;gap:8px;background:#F6F0E4;border-radius:6px;padding:6px 8px;font-size:13px;color:var(--ink2);min-width:0}
+.folders li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.folders li button{border:0;background:none;color:#9B2C2C;cursor:pointer;font-size:13px;padding:2px 6px}
+.newcase{display:flex;flex-direction:column;justify-content:center;align-items:center;border:2px dashed #C6CBBE;border-radius:8px;min-height:170px;background:#fff;color:var(--ink2);cursor:pointer;text-decoration:none}
+.newcase{padding:18px;text-align:center;gap:6px}.newcase .small{text-wrap:balance;max-width:24ch;line-height:1.4}.mini .meta{text-wrap:pretty}
+.newcase b{font:700 18px var(--disp);color:var(--ink)}
+
+/* tools row */
+.tools{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;margin-bottom:18px}
+.tools .panel{margin:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}.seg button{border:0;background:#fff;padding:7px 14px;font-size:13.5px;cursor:pointer;color:var(--ink2)}.seg button[aria-pressed=true]{background:var(--wood);color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 12px;font-size:13.5px;cursor:pointer}
+.chip.on{background:var(--wood);border-color:var(--wood);color:#fff}
+
+/* book detail */
+.modal-back{position:fixed;inset:0;background:rgba(21,31,44,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal{background:#fff;border-radius:12px;max-width:620px;width:100%;padding:24px;max-height:92vh;overflow:auto}
+.modal{position:relative}.modal.wide{max-width:760px}.modal .x{position:absolute;right:12px;top:10px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--ink3)}
+.modal h2,.modal h3{font:700 22px/1.25 var(--disp);margin:0 0 6px;padding-right:24px}.modal .btn-row{display:flex;gap:10px}.modal .btn{background:var(--wood);color:#fff}.modal .btn.line{background:#fff;color:var(--ink);border-color:var(--line)}.modal .btn.ghost{background:transparent;color:var(--ink2)}
+.bk{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:start}
+.cover{height:170px;border-radius:3px 8px 8px 3px;background:linear-gradient(90deg,rgba(0,0,0,.35) 0,rgba(0,0,0,.08) 8%,rgba(255,255,255,.08) 10%,transparent 40%),var(--c);color:#F3ECDB;padding:16px 12px 12px 18px;display:flex;flex-direction:column;justify-content:space-between;font:700 14px/1.25 var(--serif);box-shadow:0 10px 18px -8px rgba(0,0,0,.5);overflow:hidden;word-break:normal;overflow-wrap:normal;hyphens:auto;font-size:13px}
+.cover .k{font:600 9px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(222,196,135,.95)}
+.cover.lightc{color:#2A1A0C}.cover.lightc .k{color:#7A5420}
+.asg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.asg button{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 12px;cursor:pointer}
+.asg button:hover{border-color:var(--wood2)}
+.asg b{display:block;font:600 14px var(--sans)}.asg span{font-size:12px;color:var(--ink3);display:block;line-height:1.3}
+.asg svg{width:22px;height:22px;flex:none;color:var(--wood)}
+.sw{display:flex;gap:6px;flex-wrap:wrap}
+.sw button{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:8px;font-size:14.5px;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:90vw}
+details.help summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--ink2)}
+details.help ol{font-size:14px;color:var(--ink2);padding-left:20px}
+details.help li{margin:5px 0}
+.signin{max-width:560px;margin:30px auto;text-align:center}
+@media (max-width:900px){.tools{grid-template-columns:1fr}}
+@media (max-width:620px){main{padding:18px 14px 60px}.bbar .in{padding:12px 16px}.shelf{--rowh:176px;padding:0 8px}.book .t{font-size:12px}.bk{grid-template-columns:1fr}.cover{height:120px}.asg{grid-template-columns:1fr}.case{padding:12px 10px 16px}}
+</style>
+</head>
+<body>
+<header class="ayh-top"><div class="w">
+  <a class="bd" href="/"><img src="/courses/assets/img/ayh-logo-dog.png" alt="" width="77" height="66"><span><b>Ate Your Homework</b><small>Learn · Teach · Grow</small></span></a>
+  <span class="sp"></span>
+  <div class="ac"><a class="tb ln" href="/tools/biblioteca/">How it works</a><a class="tb dk" href="/teachers/hub/#/biblioteca">Teacher Hub</a></div>
+</div></header>
+<nav class="ayh-nav" aria-label="Main"><div class="w"><a href="/learn/">Learn Something</a><a href="/teach/">Teach a Course</a><a href="/tools/" class="on" aria-current="page">Teacher Tools</a><a href="/teachers/hub/">Teacher Hub</a><a href="/teachersmarket/" class="mk">Teacher Marketplace</a><a href="/research">Let’s Check the Data</a><a href="/professional-prep/">Professional Prep</a><a href="/pricing/">Pricing and Plans</a></div></nav>
+<script src="/courses/assets/ayh-mobile.js?v=1"></script>
+<div class="bbar"><div class="in">
+  <a class="lock" href="#/" data-home><img src="/courses/assets/img/icons/biblioteca.svg?v=3" alt=""><span><b>Build-A-Biblioteca</b><small>Your Google Drive, as a class bookcase.</small></span></a>
+  <span class="sp"></span>
+  <div class="acts" data-acts></div>
+</div></div>
+<main id="view"><p class="muted">Loading…</p></main>
+
+<script src="/courses/assets/ayh-config.js"></script>
+<script src="/courses/assets/catalog.js?v=4"></script>
+<script src="/hub/assets/hub-config.js?v=20261125q"></script>
+<script src="/hub/assets/ui.js?v=20261218del"></script>
+<script src="/hub/assets/icons.js?v=20261125q"></script>
+<script src="/hub/assets/db.js?v=20261218del"></script>
+<script src="bookcase.js?v=8"></script>
+<script src="biblioteca.js?v=20261218app"></script>
+</body></html>

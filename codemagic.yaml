@@ -391,3 +391,68 @@ workflows:
     scripts: *tool_scripts
     artifacts: *tool_artifacts
     publishing: *ios_publish
+
+  # ---- Teacher tools with accounts (Firebase + Google/Apple sign-in; each needs its own GoogleService-Info.plist) ----
+  classroom-ios:
+    name: Classroom iOS to TestFlight
+    <<: *ios_base
+    working_directory: classroom
+    environment:
+      <<: *ios_env
+      vars:
+        BUNDLE_ID: com.ateyourhomework.classroom
+    scripts: &firebase_tool_scripts
+      - name: Install packages
+        script: npm ci
+      - name: Check Firebase file and add Google sign-in URL scheme
+        script: |
+          PL=ios/App/App/GoogleService-Info.plist
+          if grep -q REPLACE_WITH_REAL_FILE "$PL"; then echo "Replace $PWD/$PL with the real file from Firebase (see _tools/START_HERE.md)"; exit 1; fi
+          RCID=$(/usr/libexec/PlistBuddy -c "Print :REVERSED_CLIENT_ID" "$PL")
+          sed -i '' "s/REPLACE_WITH_REVERSED_CLIENT_ID/$RCID/" ios/App/App/Info.plist
+      - name: Build the tool and copy into iOS project
+        script: npm run build && npx cap sync ios
+      - name: Set up keychain
+        script: keychain initialize
+      - name: Fetch signing files from Apple
+        script: |
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_STORE \
+            --certificate-key=@env:CERTIFICATE_PRIVATE_KEY \
+            --create
+      - name: Add certificates to keychain
+        script: keychain add-certificates
+      - name: Apply signing profiles
+        script: xcode-project use-profiles
+      - name: Set build number
+        script: |
+          cd ios/App
+          agvtool new-version -all $BUILD_NUMBER
+      - name: Build IPA
+        script: xcode-project build-ipa --project "ios/App/App.xcodeproj" --scheme "App"
+    artifacts: *tool_artifacts
+    publishing: *ios_publish
+
+  sierratest-ios:
+    name: SierraTest iOS to TestFlight
+    <<: *ios_base
+    working_directory: sierratest
+    environment:
+      <<: *ios_env
+      vars:
+        BUNDLE_ID: com.ateyourhomework.sierratest
+    scripts: *firebase_tool_scripts
+    artifacts: *tool_artifacts
+    publishing: *ios_publish
+
+  biblioteca-ios:
+    name: Biblioteca iOS to TestFlight
+    <<: *ios_base
+    working_directory: biblioteca
+    environment:
+      <<: *ios_env
+      vars:
+        BUNDLE_ID: com.ateyourhomework.biblioteca
+    scripts: *firebase_tool_scripts
+    artifacts: *tool_artifacts
+    publishing: *ios_publish

@@ -97,3 +97,45 @@ Check: Cards from a document with a PDF from Files, play Dig-A-Match, save a dec
   Hand-it-Out, Iris to KeepMe) open that tool on the website, but the hand-off data stays in the app, so the
   website opens empty. A later update can pass the data in the link instead.
 - Updating a tool: see `_tools/README.md`.
+
+---
+
+# Apps with accounts: Classroom, SierraTest, Biblioteca
+
+| App | Bundle ID | Store name | SKU | Subtitle |
+|---|---|---|---|---|
+| Classroom (Teacher Portal, Student Portal, Call the Roll) | com.ateyourhomework.classroom | Ate Your Homework: Classroom | ayh-classroom | Classes, assignments, roll call |
+| SierraTest | com.ateyourhomework.sierratest | SierraTest: Test Builder | ayh-sierratest | State-test-style practice tests |
+| Build-A-Biblioteca | com.ateyourhomework.biblioteca | Build-A-Biblioteca | ayh-biblioteca | A class bookcase from Google Drive |
+
+They use the same Ate Your Homework accounts as the website (Google, Apple, or email), with the iPhone's own Google
+and Apple sign-in sheets. Each has **Delete account** (Apple requires it): Classroom in teacher and student Settings,
+SierraTest next to Sign out, Biblioteca on the bookcase list. Apple accounts also end their Sign in with Apple when deleted.
+
+**Classroom** opens on a start screen with three choices: I'm a teacher (Teacher Portal), I'm a student (Student
+Portal), and **Sign in to class**, which is Call the Roll's quick sign-in: type the 6-letter code, tap your name, sign.
+The presenter screen (big QR) works from the Teacher Portal's roll call. QR codes, join links and "go to ..." text all
+point to ateyourhomework.com, so students can scan with any phone. Colloquy and the Worksheet Generator are inside the
+Teacher Portal.
+
+## Extra steps for each of these three (on top of the steps above)
+1. **developer.apple.com > Identifiers > +**: register the bundle ID and check **Sign In with Apple**. Click Edit next to
+   it and choose **Group with an existing primary App ID: KeepMe** (people who approved one AYH app aren't asked again).
+2. **Firebase > Project settings > Add app > iOS**: the bundle ID, nickname like "SierraTest iOS". Download its
+   **GoogleService-Info.plist** and upload it on GitHub to `<app>/ios/App/App/` (replacing the placeholder), or send it
+   to Claude. The Codemagic build stops with a message until the real file is there.
+3. App Store Connect listing:
+   - **Sign-in required: Yes.** Give the demo teacher account (the same one as KeepMe's review notes works).
+   - **Age rating:** Advertising No; everything else None/No (class posts go only to a teacher's own class).
+   - **App Privacy** (all linked to the user, App Functionality only, no tracking): Name, Email Address, User ID,
+     Other User Content (assignments, posts, tests, answers); Classroom also Photos or Videos and Audio Data (work
+     students turn in); Biblioteca: Name, Email Address, User ID only (Drive files are read, never stored by us).
+   - Review notes: what the app does, the demo account, where Delete account is, and that Google sign-in in
+     Biblioteca also asks for read-only Google Drive access because the bookcase shows files from the teacher's Drive.
+
+## What to check in TestFlight
+- **Classroom:** Teacher > Continue with Apple, then with Google; create a class; start a roll call and open the
+  presenter screen. Then on a second device, **Sign in to class** with the code. Student > join with the class code.
+  Delete a throwaway account.
+- **SierraTest:** sign in, add the sample test, give it to yourself with the code (Student View), check Results.
+- **Biblioteca:** sign in, New bookcase, connect a Drive folder (Google asks for Drive access), open the student link.

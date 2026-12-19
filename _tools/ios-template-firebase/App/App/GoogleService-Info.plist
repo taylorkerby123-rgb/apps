@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyLists/PLIST-1.0.dtd">
+<!-- PLACEHOLDER: replace this whole file with the GoogleService-Info.plist that Firebase gives you
+     for this app (Firebase > Project settings > Your apps > the app's iOS entry > download).
+     The Codemagic build stops with a clear message until it's replaced. -->
+<plist version="1.0">
+<dict>
+	<key>PROJECT_ID</key><string>ate-your-homework</string>
+	<key>BUNDLE_ID</key><string>__BUNDLE_ID__</string>
+	<key>GOOGLE_APP_ID</key><string>REPLACE_WITH_REAL_FILE</string>
+	<key>CLIENT_ID</key><string>REPLACE_WITH_REAL_FILE</string>
+	<key>REVERSED_CLIENT_ID</key><string>REPLACE_WITH_REAL_FILE</string>
+</dict>
+</plist>
