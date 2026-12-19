@@ -24,7 +24,22 @@ function outside(u){
   }
   return /^https?:$/.test(url.protocol)? url.href : null;
 }
+/* Hand-offs: tools pass data to each other in browser storage (Notekin deck to KeepMe, pictures to
+   Hand-it-Out...). The website can't see this app's storage, so hand-offs written in the last two minutes
+   ride along in the link; the website's ayh-carry.js puts them back. */
+var HANDOFF=/^ayh\.(bridge\.[a-z]+|notekin\.handoff|practiced\.handoff|bib\.handoff|visuals\.v1)$/, recent={};
+try{ var setItem=Storage.prototype.setItem; Storage.prototype.setItem=function(k,v){ if(this===window.localStorage && HANDOFF.test(k)) recent[k]=Date.now(); return setItem.apply(this,arguments); }; }catch(e){}
+function withHandoff(href){
+  if(href.indexOf(SITE+'/')!==0) return href;
+  var o={}, n=0, now=Date.now();
+  for(var k in recent){ if(now-recent[k]<120000){ var v=localStorage.getItem(k); if(v!=null){ o[k]=v; n+=v.length; } } }
+  recent={};
+  if(!Object.keys(o).length || n>1500000) return href;
+  var b=btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return href+(href.indexOf('#')>=0?'|':'#')+'ayhcarry='+b;
+}
 function openOutside(href){
+  href=withHandoff(href);
   var B=P().Browser;
   if(B) B.open({url:href, presentationStyle:'popover'}); else location.href=href;
 }
@@ -39,6 +54,14 @@ document.addEventListener('click', function(e){
   var o=outside(a.getAttribute('href')); if(!o) return;
   e.preventDefault(); openOutside(o);
 }, true);
+
+/* ---------- website functions ----------
+   fetch('/api/...') means a Netlify function on ateyourhomework.com (e.g. Biblioteca's link titles). */
+var wFetch=window.fetch;
+window.fetch=function(input, init){
+  if(typeof input==='string' && /^\/(api|\.netlify)\//.test(input)) input=SITE+input;
+  return wFetch.call(this, input, init);
+};
 
 /* ---------- downloads -> share sheet ---------- */
 function blobToBase64(b){ return new Promise(function(res,rej){ var r=new FileReader(); r.onload=function(){ res(String(r.result).split(',')[1]||''); }; r.onerror=rej; r.readAsDataURL(b); }); }

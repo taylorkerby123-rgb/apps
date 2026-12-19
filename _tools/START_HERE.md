@@ -92,10 +92,11 @@ the terms and definitions for you to keep or fix. Then study with five games, fr
 Dig-A-Match, where you tunnel underground to the buried match.
 Check: Cards from a document with a PDF from Files, play Dig-A-Match, save a deck file (share sheet).
 
-## Known limits in the apps
-- "Send to" buttons that hand a deck or test to another AYH tool (Notekin to KeepMe or SierraTest, Calcupix to
-  Hand-it-Out, Iris to KeepMe) open that tool on the website, but the hand-off data stays in the app, so the
-  website opens empty. A later update can pass the data in the link instead.
+## Hand-offs between tools
+"Send to" buttons that hand something to another AYH tool (a Notekin deck to KeepMe, pictures to Hand-it-Out,
+an Iris reading to KeepMe) open that tool on the website with the hand-off added to the link, and the website
+picks it up (courses/assets/ayh-carry.js on the website). Website functions the tools call, like Biblioteca's
+link titles at /api/link-title, go to ateyourhomework.com.
 - Updating a tool: see `_tools/README.md`.
 
 ---

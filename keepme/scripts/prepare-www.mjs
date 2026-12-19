@@ -11,6 +11,7 @@ const swap=(a,b)=>{ if(!html.includes(a)) throw new Error('index.html changed, n
 html=html.replace(/<link rel="preconnect"[^>]*>\s*<link rel="preconnect"[^>]*>\s*<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>/,'<link rel="stylesheet" href="fonts/fonts.css">');
 html=html.replace(/<link rel="manifest"[^>]*>\s*/,'');
 swap('<script src="/courses/assets/ayh-config.js"></script>','<script src="ayh-config.js"></script>');
+html=html.replace(/<script src="\/courses\/assets\/ayh-carry\.js"><\/script>\s*/,''); // website-only: hand-offs arriving from the apps
 swap('<script src="native.js"></script>','<script src="native.js"></script>\n<script src="fb.js"></script>');
 if(/fonts\.googleapis|gstatic|src="\//.test(html)) throw new Error('web-only reference left in index.html');
 fs.writeFileSync(path.join(www,'index.html'),html);
