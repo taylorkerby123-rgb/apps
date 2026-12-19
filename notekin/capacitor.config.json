@@ -1,0 +1,17 @@
+{
+  "appId": "com.ateyourhomework.notekin",
+  "appName": "Notekin",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#151F2C",
+    "scheme": "Notekin"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "backgroundColor": "#151F2C",
+      "showSpinner": false
+    }
+  }
+}

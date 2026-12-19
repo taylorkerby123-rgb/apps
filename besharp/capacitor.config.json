@@ -1,0 +1,17 @@
+{
+  "appId": "com.ateyourhomework.besharp",
+  "appName": "Be Sharp",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#151F2C",
+    "scheme": "BeSharp"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "backgroundColor": "#151F2C",
+      "showSpinner": false
+    }
+  }
+}

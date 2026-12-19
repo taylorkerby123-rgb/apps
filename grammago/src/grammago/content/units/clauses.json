@@ -1,0 +1,137 @@
+{
+  "title": "Clause Commas",
+  "strand": "Punctuation",
+  "mixed": false,
+  "prompt": "Which sentence uses commas correctly?",
+  "tip": "Put a comma after an opening clause or phrase (\"When the bell rang,\"). Put commas around extra information that could be removed, like \"my best friend\" or \"which lasted three hours.\" Do not use commas around information the sentence needs.",
+  "tools": [
+    "punct",
+    "erase"
+  ],
+  "punctuation": [
+    ","
+  ],
+  "wrongAnswerStyle": [
+    "commas",
+    "extra"
+  ],
+  "standards": [
+    {
+      "code": "L.5.2b",
+      "description": "Use a comma after an introductory element"
+    },
+    {
+      "code": "L.6.2a",
+      "description": "Use commas to set off nonrestrictive and parenthetical elements"
+    }
+  ],
+  "practice": [
+    {
+      "broken": "When the bell rang we packed up.",
+      "correct": "When the bell rang, we packed up.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "My oldest brother who lives in {city} plays {hobby}.",
+      "correct": "My oldest brother, who lives in {city}, plays {hobby}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{friend} my best friend loves {food}.",
+      "correct": "{friend}, my best friend, loves {food}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Because it was raining the game was canceled.",
+      "correct": "Because it was raining, the game was canceled.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Running to class I dropped my books.",
+      "correct": "Running to class, I dropped my books.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Students, who finish early, may read.",
+      "correct": "Students who finish early may read.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "When {n:NAME} arrived we cheered.",
+      "correct": "When {n:NAME} arrived, we cheered.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{n:NAME} our team captain scored twice.",
+      "correct": "{n:NAME}, our team captain, scored twice.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Although it rained we played {g:SPORT}.",
+      "correct": "Although it rained, we played {g:SPORT}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Laughing loudly {n:NAME} left the room.",
+      "correct": "Laughing loudly, {n:NAME} left the room.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Kids, who finish early, can read.",
+      "correct": "Kids who finish early can read.",
+      "alsoCorrect": []
+    }
+  ],
+  "storm": [
+    {
+      "broken": "If you study you will pass.",
+      "correct": "If you study, you will pass.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Mount Everest the tallest mountain is in Asia.",
+      "correct": "Mount Everest, the tallest mountain, is in Asia.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "After the game ended we went home.",
+      "correct": "After the game ended, we went home.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Our principal who loves music plays the drums.",
+      "correct": "Our principal, who loves music, plays the drums.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Smiling at the crowd the singer waved.",
+      "correct": "Smiling at the crowd, the singer waved.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "People, who exercise, sleep better.",
+      "correct": "People who exercise sleep better.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "If it snows we will stay home.",
+      "correct": "If it snows, we will stay home.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{c:CITY} a busy city has many parks.",
+      "correct": "{c:CITY}, a busy city, has many parks.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "While {n:NAME} cooked I set the table.",
+      "correct": "While {n:NAME} cooked, I set the table.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Students, who study, do better.",
+      "correct": "Students who study do better.",
+      "alsoCorrect": []
+    }
+  ]
+}

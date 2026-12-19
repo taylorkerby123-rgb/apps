@@ -1,0 +1,17 @@
+{
+  "appId": "com.ateyourhomework.notehop",
+  "appName": "Note Hop",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#151F2C",
+    "scheme": "NoteHop"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "backgroundColor": "#151F2C",
+      "showSpinner": false
+    }
+  }
+}

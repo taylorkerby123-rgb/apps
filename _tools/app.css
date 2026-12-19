@@ -1,0 +1,11 @@
+/* Teacher tool apps: fit the website's tool pages to an iPhone or iPad screen.
+   The site header and menu are removed by the build; this keeps content clear of the
+   notch, the status bar and the home indicator. */
+html.ayh-app.ayh-noheader body{padding-top:env(safe-area-inset-top)}
+html.ayh-app body{box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+html.ayh-app{-webkit-text-size-adjust:100%}
+/* Present mode (Calcupix, Kneebone, Be Sharp): keep the dock and the parts drawer clear of the notch and home indicator */
+html.ayh-app .dock{bottom:calc(14px + env(safe-area-inset-bottom))}
+html.ayh-app body.drawer .lib{top:calc(12px + env(safe-area-inset-top));bottom:calc(84px + env(safe-area-inset-bottom))}
+/* Strung's floating "About Strung" link goes to the website; the app doesn't need it */
+html.ayh-app .ayh-back{display:none}

@@ -1,0 +1,129 @@
+{
+  "title": "Tricky Agreement",
+  "strand": "Usage",
+  "mixed": false,
+  "prompt": "Which sentence has a subject and verb that agree?",
+  "tip": "Find the real subject. Ignore phrases like \"of the students\" that come between the subject and verb. Words like each, everyone, and one are singular. With \"neither... nor,\" match the verb to the closer subject.",
+  "tools": [
+    "swap"
+  ],
+  "punctuation": [],
+  "wrongAnswerStyle": [
+    "words"
+  ],
+  "standards": [
+    {
+      "code": "L.3.1f",
+      "description": "Ensure subject-verb and pronoun-antecedent agreement"
+    }
+  ],
+  "practice": [
+    {
+      "broken": "The box of crayons are on the table.",
+      "correct": "The box of crayons is on the table.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Each of the students have a book.",
+      "correct": "Each of the students has a book.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Neither the cat nor the dogs is hungry.",
+      "correct": "Neither the cat nor the dogs are hungry.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "My friends and I was at the {place}.",
+      "correct": "My friends and I were at the {place}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Everyone in the class want to go.",
+      "correct": "Everyone in the class wants to go.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "There is three cookies left.",
+      "correct": "There are three cookies left.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The bag of {a:THING} are heavy.",
+      "correct": "The bag of {a:THING} is heavy.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Each of the players have a number.",
+      "correct": "Each of the players has a number.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{n:NAME} and {m:NAME} was at the {p:PLACE}.",
+      "correct": "{n:NAME} and {m:NAME} were at the {p:PLACE}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Neither {n:NAME} nor the others is ready.",
+      "correct": "Neither {n:NAME} nor the others are ready.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Everybody want a turn.",
+      "correct": "Everybody wants a turn.",
+      "alsoCorrect": []
+    }
+  ],
+  "storm": [
+    {
+      "broken": "One of the books are missing.",
+      "correct": "One of the books is missing.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The dogs in the yard barks loudly.",
+      "correct": "The dogs in the yard bark loudly.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Either my mom or my dad pick me up.",
+      "correct": "Either my mom or my dad picks me up.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The list of chores were long.",
+      "correct": "The list of chores was long.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Somebody have left a jacket.",
+      "correct": "Somebody has left a jacket.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{friend} and {name} plays {hobby} after school.",
+      "correct": "{friend} and {name} play {hobby} after school.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The box of {a:THING} were empty.",
+      "correct": "The box of {a:THING} was empty.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "One of my friends have a {x:PET}.",
+      "correct": "One of my friends has a {x:PET}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{n:NAME} or {m:NAME} pick the game.",
+      "correct": "{n:NAME} or {m:NAME} picks the game.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The dogs in the park barks.",
+      "correct": "The dogs in the park bark.",
+      "alsoCorrect": []
+    }
+  ]
+}

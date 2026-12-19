@@ -1,0 +1,111 @@
+{
+  "_about": "One entry per teacher tool app. dir = the tool's folder on ateyourhomework.com (site/<dir>); everything the app needs is copied with its site path, so the tool's own links keep working. Paths outside 'local' open in an in-app Safari window. 'extra' lists other site files a tool loads (copied with the same path).",
+  "besharp": {
+    "name": "Be Sharp",
+    "store": "Be Sharp: Music Visuals",
+    "dir": "besharp",
+    "icon": "besharp",
+    "subtitle": "Staffs, symbols and theory art"
+  },
+  "calcupix": {
+    "name": "Calcupix",
+    "store": "Calcupix: Math Visuals",
+    "dir": "calcupix",
+    "icon": "calcupix",
+    "subtitle": "Build and present math figures"
+  },
+  "kneebone": {
+    "name": "Kneebone",
+    "store": "Kneebone: Anatomy Drawings",
+    "dir": "kneebone",
+    "icon": "kneebone",
+    "subtitle": "Anatomy diagrams from parts"
+  },
+  "notehop": {
+    "name": "Note Hop",
+    "store": "Note Hop: Read Music Notes",
+    "dir": "notehop",
+    "icon": "notehop",
+    "subtitle": "Learn the treble, bass and alto staff",
+    "replace": [
+      [
+        "location.origin+location.pathname",
+        "'https://ateyourhomework.com/notehop/'"
+      ]
+    ],
+    "extra": [
+      "/besharp/noto-music.woff2",
+      "/besharp/noto-music.woff"
+    ]
+  },
+  "strung": {
+    "name": "Strung",
+    "store": "Strung: String Trainer",
+    "dir": "chordflash",
+    "icon": "chordflash",
+    "subtitle": "Chords, notes and tuning by ear",
+    "plist": {
+      "NSMicrophoneUsageDescription": "Strung listens through the microphone to check the chords and notes you play.",
+      "NSCameraUsageDescription": "Strung uses the camera when you take a photo to add to a practice piece.",
+      "NSPhotoLibraryUsageDescription": "Strung uses your photos when you choose a picture to add to a practice piece."
+    },
+    "vendor": {
+      "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js": "jszip/dist/jszip.min.js"
+    }
+  },
+  "grammago": {
+    "name": "GrammaGo",
+    "store": "GrammaGo: Grammar Practice",
+    "dir": "grammago",
+    "icon": "grammago",
+    "subtitle": "Grammar mastery, then a game"
+  },
+  "iris": {
+    "name": "Iris",
+    "store": "Iris: Leveled Readers",
+    "dir": "iris",
+    "icon": "iris",
+    "subtitle": "French, German, Spanish, Mandarin",
+    "replace": [
+      [
+        "const baseURL = () => location.href.split('#')[0];",
+        "const baseURL = () => 'https://ateyourhomework.com/iris/';"
+      ],
+      [
+        "const AYH = ONSITE ? location.origin : 'https://ateyourhomework.com';",
+        "const AYH = 'https://ateyourhomework.com';"
+      ]
+    ]
+  },
+  "practiced": {
+    "name": "Practiced",
+    "store": "Practiced: Music Practice Log",
+    "dir": "practiced",
+    "icon": "practiced",
+    "subtitle": "Assign, log and sign home practice",
+    "replace": [
+      [
+        "const base=()=>location.origin+location.pathname;",
+        "const base=()=>'https://ateyourhomework.com/practiced/';"
+      ]
+    ]
+  },
+  "notekin": {
+    "name": "Notekin",
+    "store": "Notekin: Flashcards & Games",
+    "dir": "notekin",
+    "icon": "notekin",
+    "subtitle": "Cards from your documents",
+    "replace": [
+      [
+        "const shareURL=d=>location.origin+'/notekin/",
+        "const shareURL=d=>'https://ateyourhomework.com/notekin/"
+      ]
+    ],
+    "vendor": {
+      "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js": "jszip/dist/jszip.min.js",
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js": "pdfjs-dist/build/pdf.min.js",
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js": "pdfjs-dist/build/pdf.worker.min.js"
+    }
+  }
+}

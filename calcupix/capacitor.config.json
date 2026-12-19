@@ -1,0 +1,17 @@
+{
+  "appId": "com.ateyourhomework.calcupix",
+  "appName": "Calcupix",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#151F2C",
+    "scheme": "Calcupix"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "backgroundColor": "#151F2C",
+      "showSpinner": false
+    }
+  }
+}

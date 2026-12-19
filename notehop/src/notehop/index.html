@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Note Hop | Ate Your Homework</title>
+<meta name="description" content="Note Hop: a game that teaches children to read notes on the treble, bass, and alto staff, with hints, sounds, and a 60-second challenge.">
+<link rel="icon" type="image/svg+xml" href="/courses/assets/img/icons/notehop.svg?v=1">
+<link rel="apple-touch-icon" href="/notehop/icon-180.png">
+<meta name="theme-color" content="#1F5A4C">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/courses/assets/ayh-top.css?v=20261209a">
+<style>
+@font-face{font-family:'BeSharp Music';src:url('/besharp/noto-music.woff2') format('woff2'),url('/besharp/noto-music.woff') format('woff');font-display:block}
+:root{--ink:#15233f;--ink2:#46525F;--paper:#F3F1EA;--line:#E2DED2;--green:#1F5A4C;--green2:#2E7D5B;--gold:#F2C14E;--gold2:#C99A2E;--red:#C8473A;--sans:'IBM Plex Sans',Arial,sans-serif;--disp:'Bricolage Grotesque','IBM Plex Sans',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+.nh{max-width:1120px;margin:0 auto;padding:22px 20px 60px}
+.nh-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.nh-top img{width:52px;height:52px;border-radius:12px}
+.nh-top h1{font:800 clamp(26px,3vw,34px)/1 var(--disp);margin:0}
+.nh-top p{margin:4px 0 0;color:var(--ink2);font-size:15px}
+.nh-top .sp{flex:1}
+.nh-grid{display:grid;grid-template-columns:270px 1fr;gap:18px;align-items:start}
+@media(max-width:860px){.nh-grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.set h3{font:700 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin:14px 0 8px}
+.set h3:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-weight:600;font-size:14px;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.tog{display:flex;align-items:center;gap:8px;font-size:14px;margin:8px 0}
+.tog input{width:18px;height:18px;accent-color:var(--green)}
+.best{font-size:13px;color:var(--ink2);margin-top:12px;line-height:1.5}
+.share{margin-top:14px;width:100%;border:1.5px dashed var(--gold2);background:#FFF8E8;color:#7A5A12;border-radius:10px;padding:9px;font-weight:600;font-size:13px}
+.stage{position:relative;overflow:hidden}
+.hud{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.pill{background:var(--paper);border-radius:999px;padding:6px 12px;font-weight:700;font-size:15px}
+.pill b{color:var(--green)}
+.pill.timer b{color:var(--red)}
+.hud .sp{flex:1}
+.go{border:0;background:var(--green);color:#fff;border-radius:999px;padding:9px 18px;font-weight:700;font-size:15px}
+.go.alt{background:var(--gold);color:var(--ink)}
+.staffwrap{position:relative}
+#staff{width:100%;height:auto;display:block}
+.msg{min-height:58px;text-align:center;font-size:clamp(17px,2.2vw,21px);font-weight:600;padding:4px 8px 2px}
+.msg.ok{color:var(--green2)}.msg.no{color:var(--red)}
+.msg small{display:block;font-weight:500;font-size:15px;color:var(--ink2);margin-top:2px}
+.answers{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:6px}
+.answers button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px 0;font:800 clamp(22px,3vw,30px)/1 var(--disp);color:var(--ink);transition:transform .08s}
+.answers button:hover{border-color:var(--green)}
+.answers button:active{transform:scale(.96)}
+.answers button.right{background:var(--green2);border-color:var(--green2);color:#fff}
+.answers button.wrong{background:#FBE3DF;border-color:var(--red);color:var(--red)}
+.piano{position:relative;height:170px;margin-top:6px;user-select:none}
+.piano .w{position:absolute;top:0;height:100%;border:2px solid var(--ink);border-radius:0 0 10px 10px;background:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font:800 20px var(--disp);color:var(--ink)}
+.piano .w.right{background:#CDEBDB}.piano .w.wrong{background:#FBE3DF}
+.piano .b{position:absolute;top:0;height:60%;background:var(--ink);border-radius:0 0 6px 6px;z-index:2;pointer-events:none}
+.kbd{font-size:12.5px;color:var(--ink2);text-align:center;margin-top:10px}
+.frog{transition:transform .42s ease-in-out}.frog.hop .fbody{animation:hop .42s ease-in-out}@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
+.pop{position:absolute;pointer-events:none;font:800 22px var(--disp);color:var(--gold2);animation:pop 1s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:translateY(10px) scale(.6)}20%{opacity:1;transform:translateY(0) scale(1.15)}100%{opacity:0;transform:translateY(-50px) scale(1)}}
+.end{position:absolute;inset:0;background:rgba(255,255,255,.94);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;z-index:5}
+.end.on{display:flex}
+.end h2{font:800 34px var(--disp);margin:0 0 6px}
+.end p{font-size:18px;margin:4px 0}
+@media(prefers-reduced-motion:reduce){.frog{transition:none}.frog.hop .fbody{animation:none}.pop{animation:none;opacity:0}}
+</style>
+</head>
+<body>
+<header class="ayh-top"><div class="w">
+  <a class="bd" href="/"><img src="/courses/assets/img/ayh-logo-dog.png" alt="" width="77" height="66"><span><b>Ate Your Homework</b><small>Learn · Teach · Grow</small></span></a>
+  <span class="sp"></span>
+  <div class="ac"><a class="tb ln" href="/tools/notehop/">About Note Hop</a><a class="tb ln" href="/students/hub/">Join a class</a><a class="tb dk" href="/teachers/hub/">Sign in</a></div>
+</div></header>
+<nav class="ayh-nav" aria-label="Main"><div class="w"><a href="/learn/">Learn Something</a><a href="/teach/">Teach a Course</a><a href="/tools/" class="on" aria-current="page">Teacher Tools</a><a href="/teachers/hub/">Teacher Hub</a><a href="/teachersmarket/" class="mk">Teacher Marketplace</a><a href="/research">Let’s Check the Data</a><a href="/professional-prep/">Professional Prep</a><a href="/pricing/">Pricing and Plans</a></div></nav>
+<script src="/courses/assets/ayh-mobile.js?v=1"></script>
+
+<div class="nh">
+  <div class="nh-top">
+    <img src="/courses/assets/img/icons/notehop.svg?v=1" alt="">
+    <div><h1>Note Hop</h1><p>Name the note to help the frog hop. Treble, bass, and alto clef.</p></div>
+    <span class="sp"></span>
+    <button type="button" id="nhAssign" title="For teachers: add Note Hop to a Practiced home-practice log" style="font:600 14px/1 'IBM Plex Sans',Arial,sans-serif;padding:10px 14px;border-radius:999px;border:1px solid rgba(0,0,0,.18);background:#fff;color:#151F2C;cursor:pointer;white-space:nowrap">Assign as home practice</button>
+  </div>
+  <div class="nh-grid">
+    <aside class="card set" aria-label="Settings">
+      <h3>Clef</h3><div class="chips" data-set="clef"></div>
+      <h3>Notes</h3><div class="chips" data-set="level"></div>
+      <h3>Answer with</h3><div class="chips" data-set="input"></div>
+      <h3>Game</h3><div class="chips" data-set="mode"></div>
+      <label class="tog"><input type="checkbox" id="help"> Show helper letters</label>
+      <label class="tog"><input type="checkbox" id="snd" checked> Play the note's sound</label>
+      <div class="best" id="best"></div>
+      <button class="share" id="share" title="A link that opens Note Hop with these settings">Copy a link with these settings</button>
+    </aside>
+    <main class="card stage" aria-live="polite">
+      <div class="hud">
+        <span class="pill">Correct <b id="sc">0</b></span>
+        <span class="pill">Streak <b id="st">0</b></span>
+        <span class="pill">Stars <b id="stars">0</b></span>
+        <span class="pill timer" id="tpill" hidden>Time <b id="tm">60</b></span>
+        <span class="sp"></span>
+        <button class="go alt" id="again" hidden>Start the challenge</button>
+      </div>
+      <div class="staffwrap"><svg id="staff" viewBox="0 0 720 440" role="img" aria-label="A note on the staff"></svg></div>
+      <div class="msg" id="msg">What note is this?</div>
+      <div id="ans"></div>
+      <div class="kbd">Tip: type the letter on your keyboard, A to G.</div>
+      <div class="end" id="end"><h2>Time!</h2><p id="endtxt"></p><p id="endbest" style="color:var(--ink2);font-size:15px"></p><button class="go" id="endgo" style="margin-top:14px">Play again</button></div>
+    </main>
+  </div>
+</div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const LET='CDEFGAB';
+const CLEF={treble:{name:'Treble',bottom:30,glyph:'\u{1D11E}',lines:'E G B D F',linesTip:'Every Good Boy Does Fine',spaces:'F A C E',spacesTip:'FACE spells face'},
+  bass:{name:'Bass',bottom:18,glyph:'\u{1D122}',lines:'G B D F A',linesTip:'Good Boys Do Fine Always',spaces:'A C E G',spacesTip:'All Cows Eat Grass'},
+  alto:{name:'Alto',bottom:24,glyph:'\u{1D121}',lines:'F A C E G',linesTip:'Fat Alley Cats Eat Garbage',spaces:'G B D F',spacesTip:'Good Boys Do Fine'}};
+const LEVELS={lines:{name:'Lines',pos:[0,2,4,6,8]},spaces:{name:'Spaces',pos:[1,3,5,7]},staff:{name:'Whole staff',pos:[-1,0,1,2,3,4,5,6,7,8,9]},ledger:{name:'Ledger lines',pos:[-6,-5,-4,-3,-2,10,11,12,13,14]},all:{name:'Everything',pos:[-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,9,10,11,12]}};
+const OPTS={clef:[['treble','Treble'],['bass','Bass'],['alto','Alto'],['mix','Mix']],level:Object.entries(LEVELS).map(([k,v])=>[k,v.name]),input:[['letters','Letters'],['piano','Piano']],mode:[['practice','Practice'],['challenge','60 seconds']]};
+const qs=new URLSearchParams(location.search);
+const S=Object.assign({clef:'treble',level:'lines',input:'letters',mode:'practice'},JSON.parse(localStorage.getItem('notehop.v1')||'{}').s||{});
+['clef','level','input','mode'].forEach(k=>{if(qs.get(k)&&OPTS[k].some(o=>o[0]===qs.get(k)))S[k]=qs.get(k)});
+let best=(JSON.parse(localStorage.getItem('notehop.v1')||'{}').best)||{};
+const save=()=>{try{localStorage.setItem('notehop.v1',JSON.stringify({s:S,best}))}catch(e){}};
+let cur=null,last=null,score=0,streak=0,stars=0,frogPos=0,timer=null,tLeft=60,playing=true,locked=false;
+/* settings chips */
+function drawSet(){document.querySelectorAll('[data-set]').forEach(el=>{const k=el.dataset.set;el.innerHTML=OPTS[k].map(([v,l])=>`<button class="chip" data-v="${v}" aria-pressed="${S[k]===v}">${l}</button>`).join('');
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{S[k]=b.dataset.v;save();drawSet();if(k==='input')drawAns();if(k==='mode'||k==='clef'||k==='level')reset();})});
+  const key=S.clef+'|'+S.level;$('#best').innerHTML=best[key]?`Best 60-second score for ${S.clef==='mix'?'mixed clefs':CLEF[S.clef].name.toLowerCase()} clef, ${LEVELS[S.level].name.toLowerCase()}: <b>${best[key]}</b>`:'';}
+/* sound */
+let AC=null;function tone(midi){if(!$('#snd').checked)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain(),f=440*Math.pow(2,(midi-69)/12);o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+1.1);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+1.15)}catch(e){}}
+function buzz(){if(!$('#snd').checked)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=150;g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.25)}catch(e){}}
+const SEMI=[0,2,4,5,7,9,11];
+const midiOf=d=>(Math.floor(d/7)+1)*12+SEMI[d%7];
+/* drawing */
+const SP=30, TOP=130, X0=40, W=720;
+const yOf=p=>TOP+4*SP-p*SP/2;
+function frog(x,y){return `<g class="frog" id="frog" style="transform:translate(${x}px,${y}px)"><g class="fbody"><ellipse cx="0" cy="0" rx="22" ry="15" fill="#3FA06B" stroke="#1F5A4C" stroke-width="2.5"/><circle cx="-10" cy="-14" r="8" fill="#3FA06B" stroke="#1F5A4C" stroke-width="2.5"/><circle cx="10" cy="-14" r="8" fill="#3FA06B" stroke="#1F5A4C" stroke-width="2.5"/><circle cx="-10" cy="-15" r="3.5" fill="#15233f"/><circle cx="10" cy="-15" r="3.5" fill="#15233f"/><path d="M-9 2Q0 9 9 2" fill="none" stroke="#1F5A4C" stroke-width="2.5" stroke-linecap="round"/><path d="M-20 10l-8 7M20 10l8 7" stroke="#1F5A4C" stroke-width="3" stroke-linecap="round"/></g></g>`}
+function draw(state){
+  const c=CLEF[cur.clef],bot=TOP+4*SP;let s='';
+  for(let i=0;i<5;i++)s+=`<line x1="${X0}" x2="${W-30}" y1="${TOP+i*SP}" y2="${TOP+i*SP}" stroke="#15233f" stroke-width="2"/>`;
+  s+=`<line x1="${W-30}" x2="${W-30}" y1="${TOP}" y2="${bot}" stroke="#15233f" stroke-width="2"/>`;
+  const fs=SP*4, gx=X0+8;
+  s+=`<text x="${gx}" y="${bot-(cur.clef==='bass'?SP*.42:0)}" font-size="${fs}" font-family="'BeSharp Music'" fill="#15233f">${c.glyph}</text>`;
+  s+=`<text x="${gx+4}" y="${TOP-58}" font-size="15" font-weight="700" fill="#46525F" font-family="IBM Plex Sans, Arial">${c.name} clef</text>`;
+  if($('#help').checked){for(let p=-2;p<=10;p++){const d=c.bottom+p;s+=`<text x="${p%2?W-50:W-74}" y="${yOf(p)+6}" font-size="16" font-weight="700" fill="${p%2?'#C99A2E':'#2E7D5B'}" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke" font-family="IBM Plex Sans, Arial">${LET[((d%7)+7)%7]}</text>`}}
+  // the frog's lily pads along the staff
+  const nx=360, ny=yOf(cur.p);
+  for(let p=-2;p>=cur.p;p-=2)s+=`<line x1="${nx-28}" x2="${nx+28}" y1="${yOf(p)}" y2="${yOf(p)}" stroke="#15233f" stroke-width="2"/>`;
+  for(let p=10;p<=cur.p;p+=2)s+=`<line x1="${nx-28}" x2="${nx+28}" y1="${yOf(p)}" y2="${yOf(p)}" stroke="#15233f" stroke-width="2"/>`;
+  const col=state==='ok'?'#2E7D5B':state==='no'?'#C8473A':'#15233f';
+  s+=`<ellipse cx="${nx}" cy="${ny}" rx="${SP*.78}" ry="${SP*.54}" transform="rotate(-18 ${nx} ${ny})" fill="${state==='ok'?'#CDEBDB':'#fff'}" stroke="${col}" stroke-width="${SP*.2}"/><ellipse cx="${nx}" cy="${ny}" rx="${SP*.34}" ry="${SP*.44}" transform="rotate(45 ${nx} ${ny})" fill="${state==='ok'?'#CDEBDB':'#fff'}"/>`;
+  if(state==='ok'||state==='no'){const lx=nx+62;s+=`<g aria-hidden="true"><circle cx="${lx}" cy="${ny}" r="19" fill="#fff" stroke="${col}" stroke-width="3"/><text x="${lx}" y="${ny+8}" text-anchor="middle" font-size="22" font-weight="800" fill="${col}" font-family="Bricolage Grotesque, Arial">${cur.L}</text></g>`;}
+  // lily pad trail: the frog hops one pad per correct answer, ten pads to the flower
+  const PY=402, px=i=>84+i*55, k=frogPos===0?0:((frogPos-1)%10)+1;
+  s+=`<rect x="40" y="${PY-16}" width="${W-70}" height="34" rx="17" fill="#DCEFF3"/>`;
+  for(let i=0;i<=10;i++){const on=i<=k&&k>0&&i>0,goal=i===10;
+    s+=`<g transform="translate(${px(i)} ${PY})"><ellipse rx="22" ry="9" fill="${on?'#3E8A5E':'#8CC79F'}" stroke="#2E6B4A" stroke-width="1.5"/><path d="M0 0L14 -6L16 2Z" fill="#DCEFF3"/>${goal?'<g transform="translate(-4 -9)"><circle r="5" fill="#F29BB8"/><circle r="2.2" fill="#F7D35B"/></g>':''}${on&&!goal?'<circle cx="-9" cy="-2" r="2.2" fill="#F7D35B"/>':''}</g>`;}
+  s+=`<text x="${px(10)}" y="${PY+30}" text-anchor="middle" font-size="12" font-weight="700" fill="#46525F" font-family="IBM Plex Sans, Arial">${k}/10</text>`;
+  const fx=px(k), fy=PY-12;
+  s+=frog(window.__fx==null?fx:window.__fx,fy);
+  $('#staff').innerHTML=s;
+  const fg=$('#frog');
+  if(window.__fx!=null&&window.__fx!==fx&&fg){fg.getBoundingClientRect();fg.style.transform=`translate(${fx}px,${fy}px)`;fg.classList.add('hop');}
+  window.__fx=fx;
+}
+/* questions */
+function pick(){
+  const clefs=S.clef==='mix'?['treble','bass','alto']:[S.clef], pos=LEVELS[S.level].pos;
+  let q,g=0;do{const cl=clefs[Math.floor(Math.random()*clefs.length)],p=pos[Math.floor(Math.random()*pos.length)],d=CLEF[cl].bottom+p;q={clef:cl,p,d,L:LET[d%7],midi:midiOf(d)};g++}while(last&&q.clef===last.clef&&q.p===last.p&&g<20);
+  last=q;cur=q;locked=false;draw();$('#msg').className='msg';$('#msg').innerHTML='What note is this?';
+  document.querySelectorAll('.answers button,.piano .w').forEach(b=>b.classList.remove('right','wrong'));
+}
+function tipFor(q){const c=CLEF[q.clef];if(q.p>=0&&q.p<=8)return q.p%2===0?`${c.name} clef lines are ${c.lines}: "${c.linesTip}."`:`${c.name} clef spaces are ${c.spaces}: "${c.spacesTip}."`;return q.p<0?'Count down from the bottom line, one letter for each line and space.':'Count up from the top line, one letter for each line and space.'}
+function answer(L,btn){
+  if(!cur||locked||!playing)return;
+  if(L===cur.L){locked=true;score++;streak++;frogPos++;btn&&btn.classList.add('right');tone(cur.midi);
+    if(streak%5===0){stars++;burst('★ +1 star!')}else burst('+1');
+    $('#msg').className='msg ok';$('#msg').innerHTML=['Yes!','Great reading!','You got it!','Hop hop!','Nice!'][score%5]+` That's ${cur.L}.`;
+    draw('ok');upd();setTimeout(pick,S.mode==='challenge'?450:900);
+  }else{streak=0;btn&&btn.classList.add('wrong');buzz();
+    if(S.mode==='challenge'){locked=true;$('#msg').className='msg no';$('#msg').innerHTML=`That one was ${cur.L}.`;draw('no');upd();setTimeout(pick,800);return}
+    $('#msg').className='msg no';$('#msg').innerHTML=`Not quite. Try again!<small>${tipFor(cur)}</small>`;upd();}
+}
+function burst(t){const b=document.createElement('div');b.className='pop';b.textContent=t;const st=$('.staffwrap');b.style.left='48%';b.style.top='30%';st.appendChild(b);setTimeout(()=>b.remove(),1000)}
+function upd(){$('#sc').textContent=score;$('#st').textContent=streak;$('#stars').textContent=stars}
+/* answer area */
+function drawAns(){
+  if(S.input==='piano'){const order='CDEFGAB',ww=100/7;$('#ans').innerHTML=`<div class="piano">${[...order].map((L,i)=>`<button class="w" data-l="${L}" style="left:${i*ww}%;width:${ww}%">${L}</button>`).join('')}${[0,1,3,4,5].map(i=>`<span class="b" style="left:${(i+1)*ww-ww*.3}%;width:${ww*.6}%"></span>`).join('')}</div>`;}
+  else $('#ans').innerHTML=`<div class="answers">${[...'CDEFGAB'].map(L=>`<button data-l="${L}" aria-label="Answer ${L}">${L}</button>`).join('')}</div>`;
+  $('#ans').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>answer(b.dataset.l,b));
+}
+document.addEventListener('keydown',e=>{if(e.target.closest('textarea,input[type=text],input:not([type])')||e.ctrlKey||e.metaKey||e.altKey)return;const L=e.key.toUpperCase();if(/^[A-G]$/.test(L)){const b=document.querySelector(`#ans [data-l="${L}"]`);answer(L,b)}});
+/* game modes */
+function reset(){clearInterval(timer);score=0;streak=0;stars=0;frogPos=0;upd();$('#end').classList.remove('on');
+  if(S.mode==='challenge'){$('#tpill').hidden=false;$('#again').hidden=false;$('#again').textContent='Start the challenge';playing=false;tLeft=60;$('#tm').textContent=60;pick();$('#msg').innerHTML='Press <b>Start the challenge</b>, then name as many notes as you can in 60 seconds.'}
+  else{$('#tpill').hidden=true;$('#again').hidden=true;playing=true;pick()}
+  drawSet();}
+function startChallenge(){clearInterval(timer);score=0;streak=0;stars=0;frogPos=0;upd();playing=true;tLeft=60;$('#tm').textContent=60;$('#again').hidden=true;$('#end').classList.remove('on');pick();
+  timer=setInterval(()=>{tLeft--;$('#tm').textContent=tLeft;if(tLeft<=0){clearInterval(timer);playing=false;const key=S.clef+'|'+S.level,nb=!best[key]||score>best[key];if(nb){best[key]=score;save()}
+    $('#endtxt').innerHTML=`You named <b>${score}</b> note${score===1?'':'s'} in 60 seconds.`;$('#endbest').textContent=nb&&score?'That is your new best!':`Your best is ${best[key]}.`;$('#end').classList.add('on');drawSet();}},1000);}
+$('#again').onclick=startChallenge;$('#endgo').onclick=startChallenge;
+$('#help').onchange=()=>draw();
+$('#share').onclick=async()=>{const u=location.origin+location.pathname+`?clef=${S.clef}&level=${S.level}&input=${S.input}&mode=${S.mode}`;try{await navigator.clipboard.writeText(u);$('#share').textContent='Link copied. Share it with your class.'}catch(e){prompt('Copy this link:',u)}setTimeout(()=>$('#share').textContent='Copy a link with these settings',2500)};
+drawAns();
+(document.fonts&&document.fonts.load?document.fonts.load("88px 'BeSharp Music'","\u{1D11E}"):Promise.resolve()).finally(()=>reset());
+})();
+</script>
+<script>(function(){var b=document.getElementById('nhAssign');if(!b)return;b.onclick=function(){
+  var c=document.querySelector('[data-set="clef"] .on,[data-set="clef"] [aria-pressed="true"]'),clef=c?c.textContent:'';
+  try{localStorage.setItem('ayh.bridge.practiced',JSON.stringify({ts:Date.now(),from:'notehop',fromName:'Note Hop',title:'Note reading practice',items:'Note Hop'+(clef?' ('+clef.trim()+')':'')+' | Play 3 rounds of the 60-second challenge and try to beat your best score: ateyourhomework.com/notehop/\nNote Hop review | Turn hints off for one round and name every note without help'}));}catch(e){}
+  location.href='/practiced/';};})();</script>
+</body>
+</html>

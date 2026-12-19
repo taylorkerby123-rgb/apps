@@ -1,0 +1,134 @@
+{
+  "title": "Pronoun Power",
+  "strand": "Usage",
+  "mixed": false,
+  "prompt": "Which sentence uses pronouns correctly?",
+  "tip": "Use I, he, she, we, they, and who as subjects. Use me, him, her, us, them, and whom as objects. Trick: cover up the other person. \"{friend} and me went\" becomes \"me went,\" which sounds wrong.",
+  "tools": [
+    "swap"
+  ],
+  "punctuation": [],
+  "wrongAnswerStyle": [
+    "words"
+  ],
+  "standards": [
+    {
+      "code": "L.6.1a",
+      "description": "Use pronouns in the proper case (subjective, objective, possessive)"
+    }
+  ],
+  "practice": [
+    {
+      "broken": "{friend} and me went to the {place}.",
+      "correct": "{friend} and I went to the {place}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The teacher gave the books to {friend} and I.",
+      "correct": "The teacher gave the books to {friend} and me.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Him and his brother play {hobby}.",
+      "correct": "He and his brother play {hobby}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Us students need a break.",
+      "correct": "We students need a break.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Between you and I, the test was hard.",
+      "correct": "Between you and me, the test was hard.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Who did you call?",
+      "correct": "Whom did you call?",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{n:NAME} and me played {g:SPORT}.",
+      "correct": "{n:NAME} and I played {g:SPORT}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Coach gave the ball to {n:NAME} and I.",
+      "correct": "Coach gave the ball to {n:NAME} and me.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Her and {n:NAME} are cousins.",
+      "correct": "She and {n:NAME} are cousins.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The teacher thanked {n:NAME} and he.",
+      "correct": "The teacher thanked {n:NAME} and him.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Us kids want {f:FOOD}.",
+      "correct": "We kids want {f:FOOD}.",
+      "alsoCorrect": []
+    }
+  ],
+  "storm": [
+    {
+      "broken": "Her and I studied together.",
+      "correct": "She and I studied together.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Please send the photos to my sister and I.",
+      "correct": "Please send the photos to my sister and me.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Us and our parents went camping.",
+      "correct": "We and our parents went camping.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "To who should I give this?",
+      "correct": "To whom should I give this?",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Mom made lunch for my brother and I.",
+      "correct": "Mom made lunch for my brother and me.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{friend} and him are cousins.",
+      "correct": "{friend} and he are cousins.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{n:NAME} and me went home.",
+      "correct": "{n:NAME} and I went home.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Please sit with {n:NAME} and I.",
+      "correct": "Please sit with {n:NAME} and me.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Him and {n:NAME} won.",
+      "correct": "He and {n:NAME} won.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "They invited {n:NAME} and we.",
+      "correct": "They invited {n:NAME} and us.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Who did {n:NAME} choose?",
+      "correct": "Whom did {n:NAME} choose?",
+      "alsoCorrect": []
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "title": "Commonly Confused Words",
+  "strand": "Usage",
+  "mixed": false,
+  "prompt": "Which sentence uses the right word?",
+  "tip": "Affect is usually a verb and effect a noun. Accept means to receive; except means to leave out. Use fewer for things you can count and less for amounts. Write \"could have,\" never \"could of.\" You lie down yourself, but you lay an object down.",
+  "tools": [
+    "swap"
+  ],
+  "punctuation": [],
+  "wrongAnswerStyle": [
+    "words"
+  ],
+  "standards": [
+    {
+      "code": "L.4.1g",
+      "description": "Correctly use frequently confused words"
+    }
+  ],
+  "practice": [
+    {
+      "broken": "The weather will effect our plans.",
+      "correct": "The weather will affect our plans.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Everyone came accept {friend}.",
+      "correct": "Everyone came except {friend}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "There were less students today.",
+      "correct": "There were fewer students today.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "I could of helped you.",
+      "correct": "I could have helped you.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Please lay down and rest.",
+      "correct": "Please lie down and rest.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The principle called my parents.",
+      "correct": "The principal called my parents.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The noise did not effect {n:NAME}.",
+      "correct": "The noise did not affect {n:NAME}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "We should of brought {a:THING}.",
+      "correct": "We should have brought {a:THING}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{n:NAME} brought less {a:THING} today.",
+      "correct": "{n:NAME} brought fewer {a:THING} today.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Everyone left accept {n:NAME}.",
+      "correct": "Everyone left except {n:NAME}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "I will lay on the couch.",
+      "correct": "I will lie on the couch.",
+      "alsoCorrect": []
+    }
+  ],
+  "storm": [
+    {
+      "broken": "The new rule had a big affect on us.",
+      "correct": "The new rule had a big effect on us.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "We should of left earlier.",
+      "correct": "We should have left earlier.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Use less words in your essay.",
+      "correct": "Use fewer words in your essay.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The principal of fairness matters.",
+      "correct": "The principle of fairness matters.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "She gave me a nice complement on my essay.",
+      "correct": "She gave me a nice compliment on my essay.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Please except my apology.",
+      "correct": "Please accept my apology.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The prize was split between the five winners.",
+      "correct": "The prize was split among the five winners.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Music can effect your mood.",
+      "correct": "Music can affect your mood.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{n:NAME} could of won.",
+      "correct": "{n:NAME} could have won.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "I except your offer.",
+      "correct": "I accept your offer.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Split the {f:FOOD} between all six of us.",
+      "correct": "Split the {f:FOOD} among all six of us.",
+      "alsoCorrect": []
+    }
+  ]
+}

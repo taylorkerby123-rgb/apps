@@ -1,0 +1,176 @@
+{
+  "title": "Run-ons and Comma Splices",
+  "strand": "Punctuation",
+  "mixed": false,
+  "prompt": "Which sentence fixes the run-on correctly?",
+  "tip": "Two complete sentences cannot be joined with only a comma (a comma splice) or with nothing at all (a run-on). Fix them with a semicolon, or with a period and a capital letter. Words like however and therefore need a semicolon before them and a comma after.",
+  "tools": [
+    "punct",
+    "cap",
+    "low",
+    "erase"
+  ],
+  "punctuation": [
+    ".",
+    ";",
+    ","
+  ],
+  "wrongAnswerStyle": [
+    "punct",
+    "caps"
+  ],
+  "standards": [
+    {
+      "code": "L.4.1f",
+      "description": "Write complete sentences, correcting fragments and run-ons"
+    },
+    {
+      "code": "L.9-10.2a",
+      "description": "Use a semicolon, with or without a conjunctive adverb, to join related independent clauses"
+    }
+  ],
+  "practice": [
+    {
+      "broken": "It was late, we went home.",
+      "correct": "It was late; we went home.",
+      "alsoCorrect": [
+        "It was late. We went home."
+      ]
+    },
+    {
+      "broken": "I love {food} it is my favorite.",
+      "correct": "I love {food}; it is my favorite.",
+      "alsoCorrect": [
+        "I love {food}. It is my favorite."
+      ]
+    },
+    {
+      "broken": "The bus was late, we missed the first bell.",
+      "correct": "The bus was late; we missed the first bell.",
+      "alsoCorrect": [
+        "The bus was late. We missed the first bell."
+      ]
+    },
+    {
+      "broken": "We studied hard, however, the test was tricky.",
+      "correct": "We studied hard; however, the test was tricky.",
+      "alsoCorrect": [
+        "We studied hard. However, the test was tricky."
+      ]
+    },
+    {
+      "broken": "It started to rain we ran inside.",
+      "correct": "It started to rain; we ran inside.",
+      "alsoCorrect": [
+        "It started to rain. We ran inside."
+      ]
+    },
+    {
+      "broken": "{villain} laughed, the heroes ran.",
+      "correct": "{villain} laughed; the heroes ran.",
+      "alsoCorrect": [
+        "{villain} laughed. The heroes ran."
+      ]
+    },
+    {
+      "broken": "The {p:PLACE} was closed, we went home.",
+      "correct": "The {p:PLACE} was closed; we went home.",
+      "alsoCorrect": [
+        "The {p:PLACE} was closed. We went home."
+      ]
+    },
+    {
+      "broken": "I love {g:SPORT} it is fun.",
+      "correct": "I love {g:SPORT}; it is fun.",
+      "alsoCorrect": [
+        "I love {g:SPORT}. It is fun."
+      ]
+    },
+    {
+      "broken": "{n:NAME} studied, therefore, the test was easy.",
+      "correct": "{n:NAME} studied; therefore, the test was easy.",
+      "alsoCorrect": [
+        "{n:NAME} studied. Therefore, the test was easy."
+      ]
+    },
+    {
+      "broken": "The {x:PET} was loud we woke up.",
+      "correct": "The {x:PET} was loud; we woke up.",
+      "alsoCorrect": [
+        "The {x:PET} was loud. We woke up."
+      ]
+    }
+  ],
+  "storm": [
+    {
+      "broken": "The game ended, everyone cheered.",
+      "correct": "The game ended; everyone cheered.",
+      "alsoCorrect": [
+        "The game ended. Everyone cheered."
+      ]
+    },
+    {
+      "broken": "I forgot my lunch my friend shared hers.",
+      "correct": "I forgot my lunch; my friend shared hers.",
+      "alsoCorrect": [
+        "I forgot my lunch. My friend shared hers."
+      ]
+    },
+    {
+      "broken": "{friend} studied hard, therefore, the quiz was easy.",
+      "correct": "{friend} studied hard; therefore, the quiz was easy.",
+      "alsoCorrect": [
+        "{friend} studied hard. Therefore, the quiz was easy."
+      ]
+    },
+    {
+      "broken": "The power went out we lit candles.",
+      "correct": "The power went out; we lit candles.",
+      "alsoCorrect": [
+        "The power went out. We lit candles."
+      ]
+    },
+    {
+      "broken": "The {place} was crowded, we left early.",
+      "correct": "The {place} was crowded; we left early.",
+      "alsoCorrect": [
+        "The {place} was crowded. We left early."
+      ]
+    },
+    {
+      "broken": "Our team practiced, as a result, we won.",
+      "correct": "Our team practiced; as a result, we won.",
+      "alsoCorrect": [
+        "Our team practiced. As a result, we won."
+      ]
+    },
+    {
+      "broken": "It got dark, we turned on the lights.",
+      "correct": "It got dark; we turned on the lights.",
+      "alsoCorrect": [
+        "It got dark. We turned on the lights."
+      ]
+    },
+    {
+      "broken": "{n:NAME} called we talked for hours.",
+      "correct": "{n:NAME} called; we talked for hours.",
+      "alsoCorrect": [
+        "{n:NAME} called. We talked for hours."
+      ]
+    },
+    {
+      "broken": "We were hungry, as a result, we ordered {f:FOOD}.",
+      "correct": "We were hungry; as a result, we ordered {f:FOOD}.",
+      "alsoCorrect": [
+        "We were hungry. As a result, we ordered {f:FOOD}."
+      ]
+    },
+    {
+      "broken": "The movie ended everyone clapped.",
+      "correct": "The movie ended; everyone clapped.",
+      "alsoCorrect": [
+        "The movie ended. Everyone clapped."
+      ]
+    }
+  ]
+}

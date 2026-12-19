@@ -1,0 +1,121 @@
+{
+  "title": "Parallel Structure",
+  "strand": "Sentence craft",
+  "mixed": false,
+  "prompt": "Which sentence keeps its list parallel?",
+  "tip": "Items in a list or a pair should match in form: hiking, swimming, and biking, not hiking, swimming, and to bike. Remove the extra word and change the odd item so every part has the same shape.",
+  "tools": [
+    "swap",
+    "erase"
+  ],
+  "punctuation": [],
+  "wrongAnswerStyle": [
+    "words",
+    "extra"
+  ],
+  "standards": [
+    {
+      "code": "L.9-10.1a",
+      "description": "Use parallel structure"
+    }
+  ],
+  "practice": [
+    {
+      "broken": "She likes hiking, swimming, and to bike.",
+      "correct": "She likes hiking, swimming, and biking.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The coach told us to stretch, drink water, and resting.",
+      "correct": "The coach told us to stretch, drink water, and rest.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "We cleaned the room, washed the dishes, and were walking the dog.",
+      "correct": "We cleaned the room, washed the dishes, and walked the dog.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Reading is fun, but to write is harder.",
+      "correct": "Reading is fun, but writing is harder.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "My goals are to read more and practicing piano.",
+      "correct": "My goals are to read more and practice piano.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "She sings well and is dancing gracefully.",
+      "correct": "She sings well and dances gracefully.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{n:NAME} likes reading, drawing, and to swim.",
+      "correct": "{n:NAME} likes reading, drawing, and swimming.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "We walked the dog and were making dinner.",
+      "correct": "We walked the dog and made dinner.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The coach said to run, jump, and resting.",
+      "correct": "The coach said to run, jump, and rest.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{n:NAME} enjoys biking, hiking, and to garden.",
+      "correct": "{n:NAME} enjoys biking, hiking, and gardening.",
+      "alsoCorrect": []
+    }
+  ],
+  "storm": [
+    {
+      "broken": "I like baking, painting, and to garden.",
+      "correct": "I like baking, painting, and gardening.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "He wants to travel, learn, and making friends.",
+      "correct": "He wants to travel, learn, and make friends.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "We hiked the trail, ate lunch, and were swimming in the lake.",
+      "correct": "We hiked the trail, ate lunch, and swam in the lake.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The class was fun, useful, and it was interesting.",
+      "correct": "The class was fun, useful, and interesting.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "She jogs daily and is lifting weights.",
+      "correct": "She jogs daily and lifts weights.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "To win is great, but losing teaches more.",
+      "correct": "Winning is great, but losing teaches more.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{n:NAME} wants to read, write, and practicing.",
+      "correct": "{n:NAME} wants to read, write, and practice.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "We cleaned up and were walking home.",
+      "correct": "We cleaned up and walked home.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "To win is fun, but resting is nice.",
+      "correct": "Winning is fun, but resting is nice.",
+      "alsoCorrect": []
+    }
+  ]
+}

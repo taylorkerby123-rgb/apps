@@ -1,0 +1,143 @@
+{
+  "title": "Capital Ideas",
+  "strand": "Capitalization",
+  "mixed": false,
+  "prompt": "Which sentence uses capital letters correctly?",
+  "tip": "Capitalize the first word of a sentence, the word I, and names of people, places, days, and months. Shrink any word that is capitalized for no reason.",
+  "tools": [
+    "cap",
+    "low"
+  ],
+  "punctuation": [],
+  "wrongAnswerStyle": [
+    "caps"
+  ],
+  "standards": [
+    {
+      "code": "L.K.2a",
+      "description": "Capitalize the first word in a sentence and the pronoun I"
+    },
+    {
+      "code": "L.1.2a",
+      "description": "Capitalize dates and names of people"
+    },
+    {
+      "code": "L.2.2a",
+      "description": "Capitalize holidays, product names, and geographic names"
+    }
+  ],
+  "practice": [
+    {
+      "broken": "my {animal} {pet.lc} likes to run.",
+      "correct": "My {animal} {pet} likes to run.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "we went to {city.lc} in june.",
+      "correct": "We went to {city} in June.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "on monday, i read a Book.",
+      "correct": "On Monday, I read a book.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "my friend {friend.lc} lives in Texas.",
+      "correct": "My friend {friend} lives in Texas.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The Cat slept under the Table.",
+      "correct": "The cat slept under the table.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{a:NAME.lc} and i went to {c:CITY.lc} on {d:DAY.lc}.",
+      "correct": "{a:NAME} and I went to {c:CITY} on {d:DAY}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "my cousin {a:NAME.lc} lives in {s:STATE.lc}.",
+      "correct": "My cousin {a:NAME} lives in {s:STATE}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "on {d:DAY.lc}, we visit {a:NAME.lc}.",
+      "correct": "On {d:DAY}, we visit {a:NAME}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The Bus comes at noon.",
+      "correct": "The bus comes at noon.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "in {m:MONTH.lc}, my Dog turns two.",
+      "correct": "In {m:MONTH}, my dog turns two.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{a:NAME.lc} and {b:NAME.lc} play {g:SPORT} on {d:DAY.lc}.",
+      "correct": "{a:NAME} and {b:NAME} play {g:SPORT} on {d:DAY}.",
+      "alsoCorrect": []
+    }
+  ],
+  "storm": [
+    {
+      "broken": "{friend.lc} visited {city.lc} in july.",
+      "correct": "{friend} visited {city} in July.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "on friday, i played {hobby}.",
+      "correct": "On Friday, I played {hobby}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The {animal} named {pet.lc} sleeps a lot.",
+      "correct": "The {animal} named {pet} sleeps a lot.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "my Mom bakes bread on sundays.",
+      "correct": "My mom bakes bread on Sundays.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "we read a Book about texas.",
+      "correct": "We read a book about Texas.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{name.lc} and i like the {place}.",
+      "correct": "{name} and I like the {place}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{a:NAME.lc} has a Cat named {b:NAME.lc}.",
+      "correct": "{a:NAME} has a cat named {b:NAME}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "we moved to {c:CITY.lc} last {m:MONTH.lc}.",
+      "correct": "We moved to {c:CITY} last {m:MONTH}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "did {a:NAME.lc} call you on {d:DAY.lc}?",
+      "correct": "Did {a:NAME} call you on {d:DAY}?",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "My Teacher is from {s:STATE.lc}.",
+      "correct": "My teacher is from {s:STATE}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "i saw {a:NAME.lc} at the {p:PLACE} in {c:CITY.lc}.",
+      "correct": "I saw {a:NAME} at the {p:PLACE} in {c:CITY}.",
+      "alsoCorrect": []
+    }
+  ]
+}

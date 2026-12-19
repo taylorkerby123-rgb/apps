@@ -1,0 +1,17 @@
+{
+  "appId": "com.ateyourhomework.practiced",
+  "appName": "Practiced",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#151F2C",
+    "scheme": "Practiced"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "backgroundColor": "#151F2C",
+      "showSpinner": false
+    }
+  }
+}

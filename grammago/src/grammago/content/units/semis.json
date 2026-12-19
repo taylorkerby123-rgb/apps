@@ -1,0 +1,134 @@
+{
+  "title": "Semicolons and Colons",
+  "strand": "Punctuation",
+  "mixed": false,
+  "prompt": "Which sentence uses semicolons and colons correctly?",
+  "tip": "A colon introduces a list or explanation, but only after a complete sentence (never right after a verb like \"are\"). A semicolon joins two complete sentences, or separates list items that already contain commas.",
+  "tools": [
+    "punct",
+    "erase"
+  ],
+  "punctuation": [
+    ":",
+    ";",
+    ","
+  ],
+  "wrongAnswerStyle": [
+    "punct",
+    "extra"
+  ],
+  "standards": [
+    {
+      "code": "L.9-10.2a",
+      "description": "Use a semicolon to join related independent clauses"
+    },
+    {
+      "code": "L.9-10.2b",
+      "description": "Use a colon to introduce a list or quotation"
+    }
+  ],
+  "practice": [
+    {
+      "broken": "You need three things a pencil, paper, and an eraser.",
+      "correct": "You need three things: a pencil, paper, and an eraser.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "My favorite foods are: {food}, apples, and soup.",
+      "correct": "My favorite foods are {food}, apples, and soup.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "We visited Phoenix, Arizona, Denver, Colorado, and Austin, Texas.",
+      "correct": "We visited Phoenix, Arizona; Denver, Colorado; and Austin, Texas.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "I have one goal to finish strong.",
+      "correct": "I have one goal: to finish strong.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The store was closed, we went home.",
+      "correct": "The store was closed; we went home.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Bring the following water, snacks, and a hat.",
+      "correct": "Bring the following: water, snacks, and a hat.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Bring three things {a:THING}, {b:THING}, and {c:THING}.",
+      "correct": "Bring three things: {a:THING}, {b:THING}, and {c:THING}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "My list includes: {a:THING}, {b:THING}, and {c:THING}.",
+      "correct": "My list includes {a:THING}, {b:THING}, and {c:THING}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{n:NAME} has one goal to win.",
+      "correct": "{n:NAME} has one goal: to win.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "It was late, the store was closed.",
+      "correct": "It was late; the store was closed.",
+      "alsoCorrect": []
+    }
+  ],
+  "storm": [
+    {
+      "broken": "Pack these items sunscreen, towels, and snacks.",
+      "correct": "Pack these items: sunscreen, towels, and snacks.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The recipe needs: flour, sugar, and eggs.",
+      "correct": "The recipe needs flour, sugar, and eggs.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{hero} has one weakness {food}.",
+      "correct": "{hero} has one weakness: {food}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The team includes Ana, our captain, Leo, our coach, and Mia, our manager.",
+      "correct": "The team includes Ana, our captain; Leo, our coach; and Mia, our manager.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "We wanted to swim, the pool was closed.",
+      "correct": "We wanted to swim; the pool was closed.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Remember this rule always check your work.",
+      "correct": "Remember this rule: always check your work.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "You will need these tools a hammer, nails, and glue.",
+      "correct": "You will need these tools: a hammer, nails, and glue.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The menu has: {f:FOOD}, {e:FOOD}, and fruit.",
+      "correct": "The menu has {f:FOOD}, {e:FOOD}, and fruit.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{n:NAME} wanted to stay, the bus was leaving.",
+      "correct": "{n:NAME} wanted to stay; the bus was leaving.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Remember one thing always try your best.",
+      "correct": "Remember one thing: always try your best.",
+      "alsoCorrect": []
+    }
+  ]
+}

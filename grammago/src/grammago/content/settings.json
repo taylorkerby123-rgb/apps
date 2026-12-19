@@ -1,0 +1,488 @@
+{
+  "strands": [
+    {
+      "name": "Capitalization",
+      "units": [
+        "caps",
+        "caps2"
+      ]
+    },
+    {
+      "name": "Punctuation",
+      "units": [
+        "ends",
+        "commas",
+        "clauses",
+        "runons",
+        "semis"
+      ]
+    },
+    {
+      "name": "Usage",
+      "units": [
+        "words",
+        "agree",
+        "pronouns",
+        "possess",
+        "confused"
+      ]
+    },
+    {
+      "name": "Sentence craft",
+      "units": [
+        "extra",
+        "parallel"
+      ]
+    },
+    {
+      "name": "Editing",
+      "units": [
+        "mixed",
+        "mixed2"
+      ]
+    }
+  ],
+  "placementOrder": [
+    "caps",
+    "ends",
+    "commas",
+    "words",
+    "extra",
+    "possess",
+    "caps2",
+    "agree",
+    "mixed",
+    "clauses",
+    "pronouns",
+    "confused",
+    "runons",
+    "semis",
+    "parallel",
+    "mixed2"
+  ],
+  "wordGroups": [
+    "their, there, they're",
+    "its, it's, its'",
+    "your, you're",
+    "to, too, two",
+    "then, than",
+    "is, are",
+    "was, were",
+    "has, have",
+    "a, an",
+    "don't, doesn't",
+    "whose, who's",
+    "lose, loose",
+    "i, me",
+    "he, him",
+    "she, her",
+    "we, us",
+    "they, them",
+    "who, whom",
+    "affect, effect",
+    "accept, except",
+    "fewer, less",
+    "of, have",
+    "lie, lay",
+    "among, between",
+    "principal, principle",
+    "compliment, complement",
+    "want, wants",
+    "bark, barks",
+    "pick, picks",
+    "play, plays",
+    "dogs, dog's, dogs'",
+    "girls, girl's, girls'",
+    "teachers, teacher's, teachers'",
+    "childrens, children's",
+    "cats, cat's, cats'",
+    "players, player's, players'",
+    "students, student's, students'",
+    "womens, women's",
+    "teams, team's, teams'",
+    "bike, biking",
+    "rest, resting",
+    "walked, walking",
+    "write, writing",
+    "practice, practicing",
+    "dances, dancing",
+    "garden, gardening",
+    "make, making, made",
+    "swim, swimming, swam",
+    "lifts, lifting",
+    "win, winning"
+  ],
+  "lookalikes": [
+    "who, whom, whose, who's",
+    "affect, effect, affects, effects",
+    "accept, except, expect",
+    "principal, principle, principle's",
+    "lie, lay, laid",
+    "he, him, his",
+    "is, are, be",
+    "fewer, less, lesser",
+    "its, it's, its'",
+    "you're, your, youre",
+    "were, where, we're",
+    "was, were, where"
+  ],
+  "banks": [
+    {
+      "key": "NAME",
+      "words": [
+        "Ava",
+        "Leo",
+        "Maya",
+        "Omar",
+        "Priya",
+        "Diego",
+        "Zoe",
+        "Malik",
+        "Grace",
+        "Ken",
+        "Lucia",
+        "Nora",
+        "Eli",
+        "Jada",
+        "Ravi",
+        "Sofia",
+        "Mateo",
+        "Hana",
+        "Isaac",
+        "Amara"
+      ]
+    },
+    {
+      "key": "CITY",
+      "words": [
+        "Denver",
+        "Chicago",
+        "Boston",
+        "Seattle",
+        "Miami",
+        "Austin",
+        "Tucson",
+        "Portland",
+        "Atlanta",
+        "Detroit",
+        "Phoenix",
+        "Omaha"
+      ]
+    },
+    {
+      "key": "STATE",
+      "words": [
+        "Texas",
+        "Ohio",
+        "Oregon",
+        "Florida",
+        "Arizona",
+        "Maine",
+        "Utah",
+        "Iowa",
+        "Georgia",
+        "Nevada"
+      ]
+    },
+    {
+      "key": "DAY",
+      "words": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ]
+    },
+    {
+      "key": "MONTH",
+      "words": [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December"
+      ]
+    },
+    {
+      "key": "HOLIDAY",
+      "words": [
+        "Halloween",
+        "Thanksgiving",
+        "Labor Day",
+        "Earth Day",
+        "Memorial Day",
+        "Flag Day"
+      ]
+    },
+    {
+      "key": "LANG",
+      "words": [
+        "Spanish",
+        "French",
+        "Chinese",
+        "Arabic",
+        "German",
+        "Japanese",
+        "Korean",
+        "Italian"
+      ]
+    },
+    {
+      "key": "BOOK",
+      "words": [
+        "Treasure Island",
+        "Little Women",
+        "Peter Pan",
+        "Black Beauty",
+        "The Secret Garden",
+        "Heidi",
+        "The Jungle Book",
+        "Anne of Green Gables"
+      ]
+    },
+    {
+      "key": "STREET",
+      "words": [
+        "Oak Street",
+        "Main Street",
+        "Pine Avenue",
+        "Lake Road",
+        "Elm Street",
+        "Cedar Lane"
+      ]
+    },
+    {
+      "key": "WATER",
+      "words": [
+        "Pacific Ocean",
+        "Atlantic Ocean",
+        "Colorado River",
+        "Hudson River",
+        "Mississippi River",
+        "Indian Ocean"
+      ]
+    },
+    {
+      "key": "PLACE",
+      "words": [
+        "park",
+        "zoo",
+        "library",
+        "museum",
+        "beach",
+        "gym",
+        "pool",
+        "market",
+        "theater"
+      ]
+    },
+    {
+      "key": "FOOD",
+      "words": [
+        "pizza",
+        "soup",
+        "rice",
+        "pasta",
+        "salad",
+        "cereal",
+        "oatmeal",
+        "chili",
+        "noodles"
+      ]
+    },
+    {
+      "key": "THING",
+      "words": [
+        "apples",
+        "markers",
+        "crayons",
+        "blankets",
+        "snacks",
+        "socks",
+        "maps",
+        "stickers",
+        "pencils",
+        "batteries",
+        "towels",
+        "napkins"
+      ]
+    },
+    {
+      "key": "PET",
+      "words": [
+        "dog",
+        "cat",
+        "hamster",
+        "turtle",
+        "bunny",
+        "parrot"
+      ]
+    },
+    {
+      "key": "SPORT",
+      "words": [
+        "soccer",
+        "chess",
+        "tennis",
+        "baseball",
+        "hockey",
+        "volleyball",
+        "golf"
+      ]
+    }
+  ],
+  "sampleAnswers": [
+    {
+      "key": "name",
+      "value": "Sam"
+    },
+    {
+      "key": "friend",
+      "value": "Ana"
+    },
+    {
+      "key": "pet",
+      "value": "Max"
+    },
+    {
+      "key": "city",
+      "value": "Phoenix"
+    },
+    {
+      "key": "food",
+      "value": "tacos"
+    },
+    {
+      "key": "hobby",
+      "value": "soccer"
+    },
+    {
+      "key": "animal",
+      "value": "dog"
+    },
+    {
+      "key": "place",
+      "value": "park"
+    },
+    {
+      "key": "hero",
+      "value": "Sherlock Holmes"
+    },
+    {
+      "key": "villain",
+      "value": "Captain Gloom"
+    }
+  ],
+  "fillIns": [
+    {
+      "key": "name",
+      "before": "My name is",
+      "after": ".",
+      "placeholder": "first name",
+      "required": true
+    },
+    {
+      "key": "friend",
+      "before": "My best friend is",
+      "after": ".",
+      "placeholder": "a name",
+      "required": false
+    },
+    {
+      "key": "pet",
+      "before": "My pet's name would be",
+      "after": ".",
+      "placeholder": "a name",
+      "required": false
+    },
+    {
+      "key": "city",
+      "before": "I live in",
+      "after": ".",
+      "placeholder": "city or town",
+      "required": false
+    },
+    {
+      "key": "hero",
+      "before": "My favorite character from a book, movie, or game is",
+      "after": ".",
+      "placeholder": "a character",
+      "required": false
+    },
+    {
+      "key": "villain",
+      "before": "If I wrote a story, the villain would be named",
+      "after": ".",
+      "placeholder": "a villain",
+      "required": false
+    }
+  ],
+  "picks": [
+    {
+      "key": "animal",
+      "question": "Pick a pet",
+      "options": [
+        "dog",
+        "cat",
+        "bunny",
+        "hamster",
+        "horse",
+        "turtle",
+        "parrot",
+        "dragon"
+      ]
+    },
+    {
+      "key": "food",
+      "question": "Pick a food",
+      "options": [
+        "pizza",
+        "tacos",
+        "pancakes",
+        "burgers",
+        "sushi",
+        "spaghetti",
+        "popcorn",
+        "ice cream"
+      ]
+    },
+    {
+      "key": "hobby",
+      "question": "Pick a game or sport",
+      "options": [
+        "soccer",
+        "basketball",
+        "baseball",
+        "volleyball",
+        "tag",
+        "chess",
+        "hockey",
+        "tennis"
+      ]
+    },
+    {
+      "key": "place",
+      "question": "Pick a place to visit",
+      "options": [
+        "park",
+        "beach",
+        "zoo",
+        "library",
+        "museum",
+        "lake",
+        "aquarium",
+        "mall"
+      ]
+    }
+  ]
+}

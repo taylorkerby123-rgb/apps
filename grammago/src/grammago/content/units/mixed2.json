@@ -1,0 +1,167 @@
+{
+  "title": "Editing Challenge",
+  "strand": "Editing",
+  "mixed": true,
+  "prompt": "Which sentence is written correctly?",
+  "tip": "This is real editing: each sentence mixes capitalization, agreement, pronouns, apostrophes, commas, and run-ons. Read slowly and fix one thing at a time.",
+  "tools": [
+    "cap",
+    "low",
+    "erase",
+    "swap",
+    "punct"
+  ],
+  "punctuation": [
+    ".",
+    ",",
+    "?",
+    "!",
+    ";",
+    ":"
+  ],
+  "wrongAnswerStyle": [
+    "caps",
+    "punct",
+    "words",
+    "extra"
+  ],
+  "standards": [
+    {
+      "code": "L.9-10.1",
+      "description": "Command of grammar and usage when writing"
+    },
+    {
+      "code": "L.9-10.2",
+      "description": "Command of capitalization, punctuation, and spelling"
+    },
+    {
+      "code": "W.9-10.5",
+      "description": "Strengthen writing by editing and revising"
+    }
+  ],
+  "practice": [
+    {
+      "broken": "the students essays were due on monday, however, many were late.",
+      "correct": "The students' essays were due on Monday; however, many were late.",
+      "alsoCorrect": [
+        "The students' essays were due on Monday. However, many were late."
+      ]
+    },
+    {
+      "broken": "{friend} and me could of won the game.",
+      "correct": "{friend} and I could have won the game.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Because the bus was late we missed the first bell, the teacher understood.",
+      "correct": "Because the bus was late, we missed the first bell; the teacher understood.",
+      "alsoCorrect": [
+        "Because the bus was late, we missed the first bell. The teacher understood."
+      ]
+    },
+    {
+      "broken": "You will need three things a calculator, a ruler, and a pencil",
+      "correct": "You will need three things: a calculator, a ruler, and a pencil.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The box of old photos were in the attic, my mom found them.",
+      "correct": "The box of old photos was in the attic; my mom found them.",
+      "alsoCorrect": [
+        "The box of old photos was in the attic. My mom found them."
+      ]
+    },
+    {
+      "broken": "{hero} and {villain} was enemies for years",
+      "correct": "{hero} and {villain} were enemies for years.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{n:NAME.lc} and me should of left early, the bus was gone.",
+      "correct": "{n:NAME} and I should have left early; the bus was gone.",
+      "alsoCorrect": [
+        "{n:NAME} and I should have left early. The bus was gone."
+      ]
+    },
+    {
+      "broken": "the players uniforms was dirty after the game",
+      "correct": "The players' uniforms were dirty after the game.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "we read {b:BOOK.lc} it was great",
+      "correct": "We read {b:BOOK}; it was great.",
+      "alsoCorrect": [
+        "We read {b:BOOK}. It was great."
+      ]
+    }
+  ],
+  "storm": [
+    {
+      "broken": "the weather could effect our trip to the {place}.",
+      "correct": "The weather could affect our trip to the {place}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Her and I finished the project, we were proud.",
+      "correct": "She and I finished the project; we were proud.",
+      "alsoCorrect": [
+        "She and I finished the project. We were proud."
+      ]
+    },
+    {
+      "broken": "Neither the teacher nor the students was ready.",
+      "correct": "Neither the teacher nor the students were ready.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "We need the following pencils, paper, and glue.",
+      "correct": "We need the following: pencils, paper, and glue.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The childrens museum, which opened in june is free.",
+      "correct": "The children's museum, which opened in June, is free.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "I would of called but my phone died.",
+      "correct": "I would have called, but my phone died.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "If you finish early you may read quietly",
+      "correct": "If you finish early, you may read quietly.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "There going to the game on friday, it starts at seven.",
+      "correct": "They're going to the game on Friday; it starts at seven.",
+      "alsoCorrect": [
+        "They're going to the game on Friday. It starts at seven."
+      ]
+    },
+    {
+      "broken": "The dogs owner, who lives next door is kind.",
+      "correct": "The dog's owner, who lives next door, is kind.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{n:NAME} brought less {a:THING} then {m:NAME}.",
+      "correct": "{n:NAME} brought fewer {a:THING} than {m:NAME}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "when the bell rang we left, it was {d:DAY.lc}.",
+      "correct": "When the bell rang, we left; it was {d:DAY}.",
+      "alsoCorrect": [
+        "When the bell rang, we left. It was {d:DAY}."
+      ]
+    },
+    {
+      "broken": "Her and {n:NAME} visited the {w:WATER.lc}",
+      "correct": "She and {n:NAME} visited the {w:WATER}.",
+      "alsoCorrect": []
+    }
+  ]
+}

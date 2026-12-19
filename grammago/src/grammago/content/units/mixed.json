@@ -1,0 +1,196 @@
+{
+  "title": "Mix It Up",
+  "strand": "Editing",
+  "mixed": true,
+  "prompt": "Which sentence is written correctly?",
+  "tip": "Each sentence has more than one kind of mistake. Check capitals, end marks, commas, word choice, and anything extra.",
+  "tools": [
+    "cap",
+    "low",
+    "erase",
+    "swap",
+    "punct"
+  ],
+  "punctuation": [
+    ".",
+    ",",
+    "?",
+    "!"
+  ],
+  "wrongAnswerStyle": [
+    "caps",
+    "ends",
+    "commas",
+    "words",
+    "extra"
+  ],
+  "standards": [
+    {
+      "code": "L.3.1",
+      "description": "Command of grammar and usage when writing"
+    },
+    {
+      "code": "L.3.2",
+      "description": "Command of capitalization, punctuation, and spelling"
+    }
+  ],
+  "practice": [
+    {
+      "broken": "{name.lc} and i went to the zoo in {city.lc} on saturday",
+      "correct": "{name} and I went to the zoo in {city} on Saturday.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "their bringing chips salsa and cookies.",
+      "correct": "They're bringing chips, salsa, and cookies.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "did you see the the game last night.",
+      "correct": "Did you see the game last night?",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{friend.lc} can you hand me my Pencil?",
+      "correct": "{friend}, can you hand me my pencil?",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The cat licked it's paws and, fell asleep",
+      "correct": "The cat licked its paws and fell asleep.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{n:NAME.lc} and i bought {a:THING} {b:THING} and {c:THING}",
+      "correct": "{n:NAME} and I bought {a:THING}, {b:THING}, and {c:THING}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "there going to {c:CITY.lc} on {d:DAY.lc}",
+      "correct": "They're going to {c:CITY} on {d:DAY}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "can you help me {n:NAME.lc}.",
+      "correct": "Can you help me, {n:NAME}?",
+      "alsoCorrect": []
+    }
+  ],
+  "storm": [
+    {
+      "broken": "our trip to the {place} in {city.lc} was fun.",
+      "correct": "Our trip to the {place} in {city} was fun.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Where did you put the keys",
+      "correct": "Where did you put the keys?",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "We have a dog a cat and a fish.",
+      "correct": "We have a dog, a cat, and a fish.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Its raining outside.",
+      "correct": "It's raining outside.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{friend.lc} and i love {food}.",
+      "correct": "{friend} and I love {food}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "They was happy to win.",
+      "correct": "They were happy to win.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "I ate a apple at lunch.",
+      "correct": "I ate an apple at lunch.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Look at that rainbow",
+      "correct": "Look at that rainbow!",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The bird built it's nest in the Tree.",
+      "correct": "The bird built its nest in the tree.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "After dinner we watched a movie",
+      "correct": "After dinner, we watched a movie.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Your going to love this book.",
+      "correct": "You're going to love this book.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "can i have more more juice?",
+      "correct": "Can I have more juice?",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "He is taller then his brother.",
+      "correct": "He is taller than his brother.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{name} do you want to play {hobby}?",
+      "correct": "{name}, do you want to play {hobby}?",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Our class went to the the library on friday.",
+      "correct": "Our class went to the library on Friday.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The kids played until it got dark",
+      "correct": "The kids played until it got dark.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{pet} chased it's tail all day",
+      "correct": "{pet} chased its tail all day.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "I like to swim but I don't like cold water.",
+      "correct": "I like to swim, but I don't like cold water.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "She don't want to leave yet.",
+      "correct": "She doesn't want to leave yet.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "we cheered when our team won!",
+      "correct": "We cheered when our team won!",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "did {n:NAME.lc} bring a apple",
+      "correct": "Did {n:NAME} bring an apple?",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "my {x:PET} chased it's tail on {d:DAY.lc}",
+      "correct": "My {x:PET} chased its tail on {d:DAY}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "we was late so we ran",
+      "correct": "We were late, so we ran.",
+      "alsoCorrect": []
+    }
+  ]
+}

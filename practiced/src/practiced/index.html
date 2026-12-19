@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practiced | Ate Your Homework</title>
+<meta name="description" content="Practiced: music teachers assign what to practice at home, students log their minutes, a parent or guardian signs, and the log comes back to the teacher.">
+<link rel="icon" type="image/svg+xml" href="/courses/assets/img/icons/practiced.svg?v=3">
+<meta name="theme-color" content="#7A3B2E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/courses/assets/ayh-top.css?v=20261209a">
+<style>
+:root{--ink:#15233f;--ink2:#5b6573;--paper:#F3F1EA;--line:#E2DED2;--brand:#7A3B2E;--gold:#F2C14E;--green:#2E7D5B;--sans:'IBM Plex Sans',Arial,sans-serif;--disp:'Bricolage Grotesque','IBM Plex Sans',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.pr{max-width:1120px;margin:0 auto;padding:22px 20px 70px}
+.pr-top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.pr-top img{width:52px;height:52px;border-radius:12px}
+.pr-top h1{font:800 clamp(26px,3vw,34px)/1 var(--disp);margin:0}
+.pr-top p{margin:4px 0 0;color:var(--ink2);font-size:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;align-items:start}
+@media(max-width:880px){.grid{grid-template-columns:1fr}}
+h2{font:800 22px var(--disp);margin:0 0 4px}
+.sub{color:var(--ink2);font-size:14px;margin:0 0 14px}
+label.f{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+input.t,textarea.t,select.t{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:inherit}
+textarea.t{min-height:130px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:560px){.row{grid-template-columns:1fr 1fr}}
+.help{font-size:13px;color:var(--ink2);margin:6px 0 0}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:10px 16px;font:600 15px var(--sans);cursor:pointer;text-decoration:none}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.prev{background:var(--paper);border-radius:14px;padding:16px}
+.prev .from{font-size:13px;color:var(--ink2);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.prev h3{font:800 20px var(--disp);margin:4px 0 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:12px 18px;font-weight:600;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.done{text-align:center;padding:30px 20px}
+.done h2{font-size:28px}
+.inbox{margin-top:18px}
+.inbox .in{display:flex;gap:8px}.inbox .in input{flex:1}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.steps3 div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+.steps3 b{display:block;font:800 16px var(--disp);margin-bottom:2px}
+@media(max-width:700px){.steps3{grid-template-columns:1fr}}
+@media print{.ayh-top,.ayh-nav,.no-print{display:none!important}body{background:#fff}.card{border:0;padding:0}}
+</style>
+</head>
+<body>
+<header class="ayh-top"><div class="w">
+  <a class="bd" href="/"><img src="/courses/assets/img/ayh-logo-dog.png" alt="" width="77" height="66"><span><b>Ate Your Homework</b><small>Learn · Teach · Grow</small></span></a>
+  <span class="sp"></span>
+  <div class="ac"><a class="tb ln" href="/tools/practiced/">About Practiced</a><a class="tb ln" href="/students/hub/">Join a class</a><a class="tb dk" href="/teachers/hub/">Sign in</a></div>
+</div></header>
+<nav class="ayh-nav" aria-label="Main"><div class="w"><a href="/learn/">Learn Something</a><a href="/teach/">Teach a Course</a><a href="/tools/" class="on" aria-current="page">Teacher Tools</a><a href="/teachers/hub/">Teacher Hub</a><a href="/teachersmarket/" class="mk">Teacher Marketplace</a><a href="/research">Let’s Check the Data</a><a href="/professional-prep/">Professional Prep</a><a href="/pricing/">Pricing and Plans</a></div></nav>
+<script src="/courses/assets/ayh-mobile.js?v=1"></script>
+
+<div class="pr">
+  <div class="pr-top no-print">
+    <img src="/courses/assets/img/icons/practiced.svg?v=3" alt="">
+    <div><h1>Practiced</h1><p>Assign home practice. Students log it, a parent signs, and it comes back to you.</p></div>
+  </div>
+  <div id="app"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/hub/assets/practiced.js?v=20261125zh"></script>
+<script>
+(()=>{
+const P=Practiced, esc=P.esc, $=s=>document.querySelector(s), app=$('#app');
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600);};
+const LS='practiced.teacher.v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(LS)||'null');}catch(e){return null;}};
+const base=()=>location.origin+location.pathname;
+async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'Copied');}catch(e){prompt('Copy this:',t);}}
+
+/* ---------- teacher: build a plan ---------- */
+function teacher(){
+  let fromTool=null; try{ const k='ayh.bridge.practiced', h=JSON.parse(localStorage.getItem(k)||'null'); if(h&&h.items&&Date.now()-h.ts<864e5){ fromTool=h; localStorage.removeItem(k); } }catch(e){}
+  const s0=load();
+  const s=s0||{title:'This week\'s practice',teacher:'',email:'',items:'Warm-up | Long tones or scales, 5 minutes\nLesson piece | Slowly with a metronome, then up to tempo\nTricky spot | Play it 5 times in a row without a mistake',goalMin:120,days:5,due:'',needSig:true};
+  if(fromTool){ s.items=fromTool.items+(s0&&s.items?'\n'+s.items:''); if(fromTool.title&&!s0) s.title=fromTool.title; setTimeout(()=>toast((fromTool.fromName||'Another tool')+' added practice items. Check them, then make the link.'),300); }
+  app.innerHTML=`<div class="grid"><div class="card no-print">
+    <h2>What should they practice?</h2><p class="sub">Build the plan, then share it with your students.</p>
+    <label class="f" for="ti">Title</label><input class="t" id="ti" value="${esc(s.title)}">
+    <div class="row" style="grid-template-columns:1fr 1fr"><div><label class="f" for="tn">Your name</label><input class="t" id="tn" value="${esc(s.teacher)}" placeholder="Ms. Rivera"></div><div><label class="f" for="te">Your email (optional)</label><input class="t" id="te" type="email" value="${esc(s.email)}" placeholder="So students can send it back"></div></div>
+    <label class="f" for="it">Practice items: one per line, item | details</label><textarea class="t" id="it">${esc(s.items)}</textarea>
+    <div class="row"><div><label class="f" for="gm">Minutes goal</label><input class="t" id="gm" type="number" min="0" value="${esc(s.goalMin)}"></div><div><label class="f" for="gd">Days goal</label><input class="t" id="gd" type="number" min="0" max="31" value="${esc(s.days)}"></div><div><label class="f" for="du">Due</label><input class="t" id="du" type="date" value="${esc(s.due)}"></div></div>
+    <label class="f"><input type="checkbox" id="ns" ${s.needSig!==false?'checked':''}> A parent or guardian must sign</label>
+    <div class="btns"><button class="btn gold" id="share">Copy the student link</button><button class="btn dark" id="hub">Post to a class in the Teacher Hub</button><button class="btn" id="paper">Print a paper log</button></div>
+    <p class="help">The student link works for anyone, with no accounts. When a family finishes, they send you a link to the signed log. Posting through the Teacher Hub puts the signed logs in your gradebook instead.</p>
+    <div class="inbox"><label class="f" for="rl">Got a signed log back? Paste its link to open it.</label><div class="in"><input class="t" id="rl" placeholder="https://ateyourhomework.com/practiced/#r=..."><button class="btn" id="ropen">Open</button></div></div>
+  </div>
+  <div><div class="prev" id="pv"></div>
+    <div class="steps3"><div><b>1. You assign</b>Pick the items, a minutes goal, and a due date.</div><div><b>2. They practice</b>Students log each day: how long and on what.</div><div><b>3. A parent signs</b>The signed log comes back to you.</div></div></div></div>`;
+  const plan=()=>({id:(load()||{}).id||Math.random().toString(36).slice(2,10),title:$('#ti').value.trim()||'Practice log',teacher:$('#tn').value.trim(),email:$('#te').value.trim(),items:P.parseItems($('#it').value),goalMin:Number($('#gm').value)||0,days:Number($('#gd').value)||0,due:$('#du').value,needSig:$('#ns').checked});
+  const save=()=>{const p=plan();try{localStorage.setItem(LS,JSON.stringify({id:p.id,title:p.title,teacher:p.teacher,email:p.email,items:$('#it').value,goalMin:p.goalMin,days:p.days,due:p.due,needSig:p.needSig}));}catch(e){}return p;};
+  const prev=()=>{const p=save();$('#pv').innerHTML=`<div class="from">What students see${p.teacher?' · from '+esc(p.teacher):''}</div><h3>${esc(p.title)}</h3><div class="pq">${P.planHTML(p)}</div>`;};
+  app.querySelectorAll('input,textarea').forEach(e=>e.addEventListener('input',prev));$('#ns').onchange=prev;prev();
+  $('#share').onclick=async()=>{const p=save();if(!p.items.length)return toast('Add at least one item');await copy(base()+'#p='+await P.encode(p),'Student link copied. Paste it in an email, text, or your class page.');};
+  $('#hub').onclick=()=>{const p=save();if(!p.items.length)return toast('Add at least one item');
+    try{localStorage.setItem('ayh.practiced.handoff',JSON.stringify({title:p.title,items:p.items,goalMin:p.goalMin,days:p.days,needSig:p.needSig,instructions:'Practice at home and log each day you practice. Before you turn it in, ask a parent or guardian to check it and sign.'}));}catch(e){}
+    location.href='/teachers/hub/#/builder?type=practice';};
+  $('#paper').onclick=()=>paper(save());
+  $('#ropen').onclick=()=>{const v=$('#rl').value.trim();const m=v.match(/#r=([\w-]+)/)||v.match(/^([zj][\w-]+)$/);if(!m)return toast('That does not look like a Practiced link');location.hash='r='+m[1];};
+}
+function paper(p){
+  const w=window.open('','_blank');if(!w)return toast('Allow pop-ups to print');
+  const rows=Array.from({length:Math.max(7,p.days||0)},()=>'<tr><td></td><td></td><td></td><td></td></tr>').join('');
+  w.document.write(`<!doctype html><title>${esc(p.title)}</title><style>body{font-family:Arial,sans-serif;max-width:760px;margin:28px auto;padding:0 20px;color:#15233f}h1{margin:0}table{width:100%;border-collapse:collapse;margin-top:14px}td,th{border:1px solid #999;padding:10px;text-align:left;font-size:14px}td{height:30px}.sig{margin-top:30px;display:flex;gap:30px}.sig div{flex:1;border-top:1px solid #333;padding-top:4px;font-size:13px}li{margin:4px 0}</style>
+    <h1>${esc(p.title)}</h1><p>${p.teacher?'From '+esc(p.teacher)+'. ':''}${p.goalMin?`Goal: ${p.goalMin} minutes`:''}${p.goalMin&&p.days?' over ':''}${p.days?p.days+' days':''}${p.due?'. Due '+esc(P.fmtDay(p.due)):''}</p>
+    <p>Student name: ______________________________</p><b>Practice these</b><ul>${p.items.map(i=>`<li><b>${esc(i.name)}</b>${i.detail?': '+esc(i.detail):''}</li>`).join('')}</ul>
+    <table><thead><tr><th style="width:22%">Day</th><th style="width:14%">Minutes</th><th>What I practiced</th><th style="width:28%">Notes</th></tr></thead><tbody>${rows}</tbody></table>
+    <p style="margin-top:18px">Total minutes: ________</p><p style="font-size:14px">Parent or guardian: I saw or heard this practice, and these times are right.</p><div class="sig"><div>Parent or guardian signature</div><div>Date</div></div>`);
+  w.document.close();setTimeout(()=>w.print(),300);
+}
+
+/* ---------- student and parent ---------- */
+async function student(code){
+  const plan=await P.decode(code);if(!plan||!plan.items)return bad();
+  app.innerHTML=`<div class="card" style="max-width:860px;margin:0 auto"><div class="from" style="font-size:13px;color:var(--ink2);text-transform:uppercase;letter-spacing:.08em;font-weight:700">${plan.teacher?'From '+esc(plan.teacher):'Practice log'}</div><h2 style="font-size:28px">${esc(plan.title)}</h2><div id="f"></div></div>`;
+  P.logForm($('#f'),{plan,askName:true,draftKey:'practiced.draft.'+plan.id,toast,submitLabel:'Sign and send to my teacher',onSubmit:async r=>{
+    const sub={studentName:r.studentName,log:r.log,parent:r.parent};
+    const link=base()+'#r='+await P.encode({plan:{title:plan.title,teacher:plan.teacher,goalMin:plan.goalMin,days:plan.days,items:plan.items,due:plan.due},sub,at:Date.now()});
+    sent(plan,sub,link);}});
+}
+function sent(plan,sub,link){
+  const t=P.totals(sub.log,plan);
+  const body=P.plainText(sub,plan)+'\n\nOpen the signed log:\n'+link;
+  app.innerHTML=`<div class="card done" style="max-width:720px;margin:0 auto"><h2>Signed and ready to send</h2><p class="sub" style="font-size:16px">${t.min} minutes on ${t.days} day${t.days===1?'':'s'}. Send it to ${plan.teacher?esc(plan.teacher):'your teacher'} one of these ways.</p>
+    <div class="btns" style="justify-content:center"><a class="btn gold" href="mailto:${esc(plan.email||'')}?subject=${encodeURIComponent('Practice log: '+(sub.studentName||'')+', '+plan.title)}&body=${encodeURIComponent(body)}">Email it${plan.email?' to '+esc(plan.teacher||'my teacher'):''}</a><button class="btn" id="cl">Copy the link</button><button class="btn" id="pr">Print it</button></div>
+    <p class="help" style="margin-top:16px">The link opens the signed log for your teacher. Keep it until your teacher has it.</p></div>`;
+  $('#cl').onclick=()=>copy(link,'Link copied. Paste it in a message to your teacher.');
+  $('#pr').onclick=()=>{location.hash='r='+link.split('#r=')[1];setTimeout(()=>window.print(),600);};
+}
+
+/* ---------- teacher: open a signed log ---------- */
+async function returned(code){
+  const r=await P.decode(code);if(!r||!r.sub)return bad();
+  app.innerHTML=`<div class="card" style="max-width:860px;margin:0 auto"><div style="font-size:13px;color:var(--ink2);text-transform:uppercase;letter-spacing:.08em;font-weight:700">Signed practice log${r.at?' · sent '+esc(P.fmtWhen(r.at)):''}</div>
+    <h2 style="font-size:28px">${esc(r.sub.studentName||'Student')}</h2><p class="sub">${esc(r.plan.title||'')}${r.plan.teacher?' · '+esc(r.plan.teacher):''}</p>${P.view(r.sub,r.plan)}
+    <div class="btns no-print"><button class="btn gold" id="pr">Print or save as PDF</button><a class="btn" href="${base()}">Build a new plan</a></div></div>`;
+  $('#pr').onclick=()=>window.print();
+}
+function bad(){app.innerHTML=`<div class="card" style="max-width:640px;margin:0 auto"><h2>This link didn't open</h2><p class="sub">It may have been cut off when it was copied. Ask for the link again, or copy the whole thing.</p><a class="btn" href="${base()}">Go to Practiced</a></div>`;}
+
+function route(){P.css();const h=location.hash.slice(1);if(h.startsWith('p='))return student(h.slice(2));if(h.startsWith('r='))return returned(h.slice(2));teacher();}
+window.addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>

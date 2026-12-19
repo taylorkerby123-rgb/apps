@@ -1,0 +1,152 @@
+{
+  "title": "Word Swap",
+  "strand": "Usage",
+  "mixed": false,
+  "prompt": "Which sentence uses the right words?",
+  "tip": "Some words sound alike but mean different things. Some verbs must match their subject. The Swapper trades a wrong word for the right one.",
+  "tools": [
+    "swap"
+  ],
+  "punctuation": [],
+  "wrongAnswerStyle": [
+    "words"
+  ],
+  "standards": [
+    {
+      "code": "L.4.1g",
+      "description": "Correctly use frequently confused words"
+    },
+    {
+      "code": "L.3.1f",
+      "description": "Ensure subject-verb agreement"
+    },
+    {
+      "code": "L.1.1h",
+      "description": "Use determiners such as articles"
+    }
+  ],
+  "practice": [
+    {
+      "broken": "Their going to the park.",
+      "correct": "They're going to the park.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{pet} licked it's paw.",
+      "correct": "{pet} licked its paw.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Your my best friend.",
+      "correct": "You're my best friend.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{friend} have two cats.",
+      "correct": "{friend} has two cats.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "I want to come to.",
+      "correct": "I want to come too.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "We was late for class.",
+      "correct": "We were late for class.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "This is a easy test.",
+      "correct": "This is an easy test.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{n:NAME} said there bikes are new.",
+      "correct": "{n:NAME} said their bikes are new.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Your late for {g:SPORT}.",
+      "correct": "You're late for {g:SPORT}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The {x:PET} chased it's ball.",
+      "correct": "The {x:PET} chased its ball.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "I have to apples.",
+      "correct": "I have two apples.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{n:NAME} is taller then {m:NAME}.",
+      "correct": "{n:NAME} is taller than {m:NAME}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "We was at the {p:PLACE}.",
+      "correct": "We were at the {p:PLACE}.",
+      "alsoCorrect": []
+    }
+  ],
+  "storm": [
+    {
+      "broken": "There backpacks are heavy.",
+      "correct": "Their backpacks are heavy.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Its time for {hobby} practice.",
+      "correct": "It's time for {hobby} practice.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The kids was ready to go.",
+      "correct": "The kids were ready to go.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "My {animal} is bigger then yours.",
+      "correct": "My {animal} is bigger than yours.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "I saw a owl at the {place}.",
+      "correct": "I saw an owl at the {place}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "He don't like rain.",
+      "correct": "He doesn't like rain.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "There going to the {p:PLACE}.",
+      "correct": "They're going to the {p:PLACE}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Its cold in {c:CITY}.",
+      "correct": "It's cold in {c:CITY}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "I ate a orange.",
+      "correct": "I ate an orange.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{n:NAME} don't like {f:FOOD}.",
+      "correct": "{n:NAME} doesn't like {f:FOOD}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The {x:PET} want to go out.",
+      "correct": "The {x:PET} wants to go out.",
+      "alsoCorrect": []
+    }
+  ]
+}

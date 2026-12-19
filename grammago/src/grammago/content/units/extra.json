@@ -1,0 +1,133 @@
+{
+  "title": "Clean Sweep",
+  "strand": "Sentence craft",
+  "mixed": false,
+  "prompt": "Which sentence has nothing extra in it?",
+  "tip": "Sometimes a sentence has something extra: a repeated word, a pronoun it does not need, or punctuation that does not belong. Erase it.",
+  "tools": [
+    "erase"
+  ],
+  "punctuation": [],
+  "wrongAnswerStyle": [
+    "extra"
+  ],
+  "standards": [
+    {
+      "code": "L.7.3a",
+      "description": "Choose precise, concise language and eliminate redundancy"
+    },
+    {
+      "code": "W.3.5",
+      "description": "Strengthen writing by revising and editing"
+    }
+  ],
+  "practice": [
+    {
+      "broken": "We went to to the store.",
+      "correct": "We went to the store.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "My friend {friend} she loves {hobby}.",
+      "correct": "My friend {friend} loves {hobby}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The puppy was very, tired.",
+      "correct": "The puppy was very tired.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Can you pass the salt?.",
+      "correct": "Can you pass the salt?",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "He ran fast, and, won the race.",
+      "correct": "He ran fast and won the race.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The {x:PET} {x:PET} is sleeping.",
+      "correct": "The {x:PET} is sleeping.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{n:NAME} she likes {f:FOOD}.",
+      "correct": "{n:NAME} likes {f:FOOD}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "We went to the, {p:PLACE}.",
+      "correct": "We went to the {p:PLACE}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "I like like {g:SPORT}.",
+      "correct": "I like {g:SPORT}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Can we go to the {p:PLACE}?.",
+      "correct": "Can we go to the {p:PLACE}?",
+      "alsoCorrect": []
+    }
+  ],
+  "storm": [
+    {
+      "broken": "The bus was was late today.",
+      "correct": "The bus was late today.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "My brother he likes {food}.",
+      "correct": "My brother likes {food}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "We went, to the {place}.",
+      "correct": "We went to the {place}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Where is my my jacket?",
+      "correct": "Where is my jacket?",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "I finished my homework!.",
+      "correct": "I finished my homework!",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Our class, read a story.",
+      "correct": "Our class read a story.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "My my friend {n:NAME} is here.",
+      "correct": "My friend {n:NAME} is here.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The game, was fun.",
+      "correct": "The game was fun.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{n:NAME} and {m:NAME} they ran home.",
+      "correct": "{n:NAME} and {m:NAME} ran home.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Is it time to go?.",
+      "correct": "Is it time to go?",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "We read read a book about {c:CITY}.",
+      "correct": "We read a book about {c:CITY}.",
+      "alsoCorrect": []
+    }
+  ]
+}

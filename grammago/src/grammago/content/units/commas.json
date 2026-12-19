@@ -1,0 +1,148 @@
+{
+  "title": "Comma Camp",
+  "strand": "Punctuation",
+  "mixed": false,
+  "prompt": "Which sentence uses commas correctly?",
+  "tip": "Use commas between items in a list, after an opening word or phrase, when talking to someone by name, and before and, but, or so when they join two sentences.",
+  "tools": [
+    "punct"
+  ],
+  "punctuation": [
+    ","
+  ],
+  "wrongAnswerStyle": [
+    "commas"
+  ],
+  "standards": [
+    {
+      "code": "L.5.2a",
+      "description": "Use punctuation to separate items in a series"
+    },
+    {
+      "code": "L.5.2b",
+      "description": "Use a comma after an introductory element"
+    },
+    {
+      "code": "L.5.2c",
+      "description": "Use commas with yes and no and direct address"
+    },
+    {
+      "code": "L.4.2c",
+      "description": "Use a comma before a conjunction in a compound sentence"
+    }
+  ],
+  "practice": [
+    {
+      "broken": "We packed {food} apples and grapes.",
+      "correct": "We packed {food}, apples, and grapes.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "After school we played soccer.",
+      "correct": "After school, we played soccer.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Yes I finished my homework.",
+      "correct": "Yes, I finished my homework.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{friend} can you help me?",
+      "correct": "{friend}, can you help me?",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "I was tired so I went to bed.",
+      "correct": "I was tired, so I went to bed.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "We bought {a:THING} {b:THING} and {c:THING}.",
+      "correct": "We bought {a:THING}, {b:THING}, and {c:THING}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{n:NAME} please close the door.",
+      "correct": "{n:NAME}, please close the door.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Yes we can go to the {p:PLACE}.",
+      "correct": "Yes, we can go to the {p:PLACE}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "It was cold so we stayed in.",
+      "correct": "It was cold, so we stayed in.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "After {g:SPORT} we ate {f:FOOD}.",
+      "correct": "After {g:SPORT}, we ate {f:FOOD}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{n:NAME} can you pass the {a:THING}?",
+      "correct": "{n:NAME}, can you pass the {a:THING}?",
+      "alsoCorrect": []
+    }
+  ],
+  "storm": [
+    {
+      "broken": "We saw lions bears and tigers.",
+      "correct": "We saw lions, bears, and tigers.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "After lunch we played {hobby}.",
+      "correct": "After lunch, we played {hobby}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "No I have not finished yet.",
+      "correct": "No, I have not finished yet.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{pet} come here!",
+      "correct": "{pet}, come here!",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "It rained so we stayed inside.",
+      "correct": "It rained, so we stayed inside.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Well I think we should go.",
+      "correct": "Well, I think we should go.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "I packed {a:THING} {b:THING} and {c:THING}.",
+      "correct": "I packed {a:THING}, {b:THING}, and {c:THING}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{n:NAME} can you hear me?",
+      "correct": "{n:NAME}, can you hear me?",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "No I did not see it.",
+      "correct": "No, I did not see it.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "We ran fast but we lost.",
+      "correct": "We ran fast, but we lost.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Before {g:SPORT} we stretched.",
+      "correct": "Before {g:SPORT}, we stretched.",
+      "alsoCorrect": []
+    }
+  ]
+}

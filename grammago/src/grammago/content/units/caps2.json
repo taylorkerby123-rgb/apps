@@ -1,0 +1,144 @@
+{
+  "title": "Titles and Proper Nouns",
+  "strand": "Capitalization",
+  "mixed": false,
+  "prompt": "Which sentence uses capital letters correctly?",
+  "tip": "Capitalize the important words in titles, languages and nationalities, holidays, and specific places like streets and oceans. Do not capitalize seasons, school subjects (except languages), or directions like north.",
+  "tools": [
+    "cap",
+    "low"
+  ],
+  "punctuation": [],
+  "wrongAnswerStyle": [
+    "caps"
+  ],
+  "standards": [
+    {
+      "code": "L.3.2a",
+      "description": "Capitalize appropriate words in titles"
+    },
+    {
+      "code": "L.2.2a",
+      "description": "Capitalize holidays, product names, and geographic names"
+    }
+  ],
+  "practice": [
+    {
+      "broken": "we read the giver in english class.",
+      "correct": "We read The Giver in English class.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "My family visits the mountains every Summer.",
+      "correct": "My family visits the mountains every summer.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "she speaks spanish and french.",
+      "correct": "She speaks Spanish and French.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "We drove North to visit my grandma.",
+      "correct": "We drove north to visit my grandma.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "my favorite holiday is thanksgiving.",
+      "correct": "My favorite holiday is Thanksgiving.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{hero.lc} is my favorite character.",
+      "correct": "{hero} is my favorite character.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "we read {b:BOOK.lc} in class.",
+      "correct": "We read {b:BOOK} in class.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{n:NAME} speaks {l:LANG.lc} at home.",
+      "correct": "{n:NAME} speaks {l:LANG} at home.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "We celebrate {h:HOLIDAY.lc} with Family.",
+      "correct": "We celebrate {h:HOLIDAY} with family.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "My {l:LANG} class meets in the Morning.",
+      "correct": "My {l:LANG} class meets in the morning.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "They live on {t:STREET.lc}.",
+      "correct": "They live on {t:STREET}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "We swam in the {w:WATER.lc}.",
+      "correct": "We swam in the {w:WATER}.",
+      "alsoCorrect": []
+    }
+  ],
+  "storm": [
+    {
+      "broken": "we celebrate independence day in july.",
+      "correct": "We celebrate Independence Day in July.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "My Science teacher loves chemistry.",
+      "correct": "My science teacher loves chemistry.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "they moved to the south last Winter.",
+      "correct": "They moved to the South last winter.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "have you read the hobbit?",
+      "correct": "Have you read The Hobbit?",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Our school is on main street.",
+      "correct": "Our school is on Main Street.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "the pacific ocean is huge.",
+      "correct": "The Pacific Ocean is huge.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{villain.lc} hides in the Mountains.",
+      "correct": "{villain} hides in the mountains.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "have you read {b:BOOK.lc}?",
+      "correct": "Have you read {b:BOOK}?",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Our School is on {t:STREET.lc}.",
+      "correct": "Our school is on {t:STREET}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "the {w:WATER.lc} is wide.",
+      "correct": "The {w:WATER} is wide.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{n:NAME} is learning {l:LANG.lc} this Spring.",
+      "correct": "{n:NAME} is learning {l:LANG} this spring.",
+      "alsoCorrect": []
+    }
+  ]
+}

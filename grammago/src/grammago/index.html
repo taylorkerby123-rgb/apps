@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>GrammaGo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f2ee;--bg2:#ebe8e2;--panel:#ffffff;--line:#d9d4cb;--ink:#2b2a28;--muted:#77726a;--good:#4f8a5b;--bad:#b5473a;--accent:#a87d2a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif}
+h1,h2,h3,p,li{text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+.screen{display:none;min-height:100dvh;flex-direction:column}
+.screen.on{display:flex}
+
+/* home */
+#home{padding:20px 16px 32px;max-width:720px;margin:0 auto;width:100%}
+.hero{padding:10px 4px 18px}
+.badge{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#ffffff;background:#a87d2a;border-radius:999px;padding:4px 10px;font-weight:800}
+.hero h1{font-size:32px;line-height:1.1;margin:12px 0 8px}
+.hero p{color:var(--muted);margin:0;font-size:16px;line-height:1.4}
+.road{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.road .row{display:flex;justify-content:space-between;font-weight:800;font-size:15px}
+.road .row span:last-child{color:#a87d2a}
+.track{position:relative;height:16px;border-radius:9px;background:var(--bg);margin:10px 0 8px;overflow:hidden;border:2px solid var(--line)}
+.track i{display:block;height:100%;border-radius:7px;background:var(--accent);transition:width .6s ease}
+.road p{margin:0;color:var(--muted);font-size:14px}
+.mini{height:6px;background:var(--bg);position:relative}
+.mini i{display:block;height:100%;background:var(--accent);transition:width .5s}
+.mini span{position:absolute;right:14px;top:9px;font-size:11px;font-weight:800;color:var(--muted)}
+.storm.locked{background:var(--panel);border:2px dashed var(--line);box-shadow:none;color:var(--muted)}
+.linkish{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;display:block;margin:10px auto 0}
+.who{display:grid;gap:8px;margin:12px 0;text-align:left}
+.who label{font-size:13px;font-weight:800;color:var(--muted)}
+.who input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.send{display:grid;gap:8px;margin:14px 0;text-align:left}
+.send h3{margin:8px 0 0;font-size:15px}
+.sbtn{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--bg2);border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:700;font-size:15px}
+.sbtn b{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--c);color:#ffffff}
+.sbtn small{display:block;color:var(--muted);font-weight:600;font-size:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2b2a28;color:#ffffff;font-weight:700;padding:10px 16px;border-radius:12px;z-index:50;max-width:92vw;text-align:center;box-shadow:0 8px 30px #0008}
+.unit .body{flex:1;min-width:0}
+.unit{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px}
+.unit:active{transform:scale(.98)}
+.unit .num{flex:none;width:38px;height:38px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-weight:900;color:var(--muted)}
+.unit .body{flex:1;min-width:0}
+.unit .t{font-weight:800;font-size:17px}
+.unit .chips{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:800;padding:2px 7px;border-radius:7px;border:1.5px solid var(--c);color:var(--c)}
+.unit .stars{flex:none;color:#a87d2a;font-size:15px;letter-spacing:1px}
+.storm{margin-top:16px;width:100%;border:0;border-radius:18px;padding:18px;text-align:left;background:#2f2e2b;color:#fff;box-shadow:0 6px 20px #0000001f}
+.storm .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;opacity:.85}
+.storm .t{font-size:24px;font-weight:900;margin:4px 0}
+.storm p{margin:0;opacity:.95;line-height:1.35}
+.foot{color:var(--muted);font-size:13px;text-align:center;margin-top:22px}
+
+/* bars */
+.bar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg2);border-bottom:2px solid var(--line)}
+.bar .ttl{flex:1;font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.back{background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:700;font-size:14px}
+.dots{display:flex;gap:5px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.d{background:var(--good)}
+.dots i.c{background:#a87d2a}
+
+/* practice */
+.wrap{flex:1;padding:26px 14px 14px;max-width:720px;width:100%;margin:0 auto}
+.tip{background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:12px}
+.tip summary{font-weight:800;color:#a87d2a;cursor:pointer}
+.tip p{margin:8px 0 2px;color:var(--muted);line-height:1.45}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:16px 12px 14px}
+.left{font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;text-align:center;margin-bottom:12px}
+.sentence{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 4px;min-height:90px}
+.tok{background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 10px;font-size:20px;font-weight:700;min-width:30px}
+.tok.p{padding:8px 7px;color:#8a5a83;min-width:24px}
+.tok:disabled{cursor:default;border-color:var(--good);color:var(--good)}
+.tok.pop{animation:pop .45s ease}
+.tok.shake{animation:shake .4s ease;border-color:var(--bad)}
+.gap{width:14px;height:40px;border:0;border-radius:6px;background:repeating-linear-gradient(to bottom,#8a5a83 0 4px,transparent 4px 8px);opacity:.55;padding:0}
+.gap:hover,.gap:active{opacity:1;background:#8a5a83}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.q{font-size:19px;font-weight:800;text-align:center;margin:0 4px 14px;text-wrap:balance}
+.opts{display:grid;gap:9px}
+.opt{text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:13px 14px;font-size:18px;font-weight:600;line-height:1.35}
+.opt.right{border-color:var(--good);background:#e3efe5}
+.opt.wrong{border-color:var(--bad);background:#f6e1dd}
+.opt:disabled{cursor:default}
+.fix{text-align:center;font-size:17px;line-height:1.5;margin-top:6px}
+.fix mark{background:#4f8a5b22;color:var(--good);border-radius:5px;padding:0 3px;font-weight:800}
+.report{display:grid;gap:10px;text-align:left;margin:14px 0}
+.skill .row{display:flex;justify-content:space-between;font-weight:800;font-size:15px}
+.skill .meter{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:5px}
+.skill .meter i{display:block;height:100%;border-radius:6px}
+.skill small{color:var(--muted)}
+.briefing{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;text-align:left;align-items:center;margin:12px 0;font-size:14px;color:var(--muted)}
+.briefing b{font-size:18px;text-align:center;border:2px solid var(--c);color:var(--c);border-radius:8px;padding:0 8px}
+.fb{min-height:24px;text-align:center;font-weight:800;margin-top:12px}
+.fb.good{color:var(--good)} .fb.bad{color:var(--bad)}
+.hint{color:var(--muted);text-align:center;font-size:14px;margin:12px 6px}
+.primary{display:block;margin:10px auto 0;background:#2b2a28;color:#ffffff;border:0;border-radius:14px;padding:13px 26px;font-weight:900;font-size:17px}
+
+/* toolbar */
+.toolbar{background:var(--bg2);border-top:2px solid var(--line);padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:720px;margin:0 auto}
+.tool{--c:#fff;background:var(--bg);border:2px solid var(--c);color:var(--c);border-radius:12px;padding:6px 10px;min-width:62px;display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.tool b{font-size:20px}
+.tool small{font-size:11px;font-weight:700;opacity:.9}
+.tool.sel{background:var(--c);color:#ffffff;box-shadow:0 0 14px var(--c)}
+.ammo{display:flex;align-items:center;gap:5px;border:2px dashed #8a5a8366;border-radius:14px;padding:4px 6px}
+.ammo .lbl{font-size:11px;font-weight:800;color:#8a5a83;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.05em}
+.ammo .tool{min-width:40px;padding:6px 6px}
+.ammo .tool b{font-size:24px;line-height:.9}
+
+/* modal */
+.modal{position:fixed;inset:0;background:#2b2a2866;display:grid;place-items:center;padding:20px;z-index:10}
+.modal[hidden]{display:none}
+.mcard{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:22px;max-width:380px;width:100%;text-align:center}
+.mcard h2{margin:0 0 6px}
+.mcard .big{font-size:40px;color:#a87d2a;letter-spacing:4px}
+.mcard p{color:var(--muted)}
+.ghost{display:block;margin:10px auto 0;background:none;border:2px solid var(--line);border-radius:14px;padding:11px 22px;font-weight:800}
+
+/* arcade */
+#arcade{height:100dvh}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#060914}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+[hidden]{display:none!important}
+.overlay{position:absolute;inset:0;background:#f4f2eef7;display:flex;align-items:flex-start;justify-content:center;padding:18px;overflow:auto}
+.overlay[hidden]{display:none}
+.ocard{max-width:420px;width:100%;text-align:center;margin:auto 0}
+.ocard h2{font-size:30px;margin:0 0 10px}
+.ocard ul{text-align:left;color:var(--muted);line-height:1.5;padding-left:20px}
+.ocard .score{font-size:44px;font-weight:900;color:#a87d2a}
+.review{text-align:left;max-height:34vh;overflow:auto;background:var(--bg2);border-radius:12px;padding:8px 12px;margin:12px 0;font-size:14px}
+.review div{padding:6px 0;border-bottom:1px solid var(--line)}
+.review .o{color:var(--muted);text-decoration:line-through;text-decoration-color:#b5473a88}
+.kbd{font-size:12px;color:var(--muted)}
+
+/* clean look: white page, open layout, hairlines instead of boxes */
+:root{--bg:#ffffff;--bg2:#f4f4f1;--panel:#ffffff;--line:#e7e5e0;--ink:#1f1e1c;--muted:#76726b;--accent:#a87d2a}
+html,body{font-family:"Figtree",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.unit,.road,.card,.mcard,.tip,.opt,.tok,.back,.sbtn,.who input,.track,.ghost,.tool,.ammo,.chip,.storm,.review{border:0;box-shadow:none}
+#home{padding:28px 22px 40px}
+.badge{background:none;color:var(--accent);padding:0;letter-spacing:.06em;font-weight:700}
+.hero h1{font-size:clamp(32px,8vw,44px);letter-spacing:-.02em;font-weight:800;margin:8px 0 10px}
+.hero p{font-size:17px}
+.road{background:none;padding:0;margin:4px 0 26px}
+.road .row{font-size:14px;font-weight:700}
+.road .row span:first-child{color:var(--muted);text-transform:none}
+.track{height:4px;background:var(--line);border-radius:999px;margin:10px 0}
+.track i{background:var(--ink);border-radius:999px}
+.road p{font-size:14px}
+.units{gap:0;background:none;border-radius:0;box-shadow:none;border-top:1px solid var(--line)}
+.unit{background:none;border-radius:0;padding:16px 2px;border-bottom:1px solid var(--line)}
+.unit+.unit{box-shadow:none}
+.unit .num{width:auto;height:auto;background:none;color:var(--muted);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;width:22px}
+.unit .t{font-size:18px;font-weight:700}
+.unit .chips{margin-top:2px}
+.chip{background:none;padding:0;color:var(--muted)!important;font-weight:500;font-size:14px}
+.unit .stars{color:var(--accent);font-size:14px}
+.unit:active{transform:none;opacity:.6}
+.storm{margin-top:34px;background:none;color:var(--ink);padding:0;border-radius:0;box-shadow:none;display:block}
+.storm .k{color:var(--accent);opacity:1;letter-spacing:.06em}
+.storm .t{font-size:28px;letter-spacing:-.01em;margin:6px 0 6px}
+.storm p{color:var(--muted);font-size:16px;max-width:52ch}
+.storm::after{content:"Start the Storm  →";display:inline-block;margin-top:16px;background:var(--ink);color:#fff;font-weight:700;font-size:16px;padding:12px 22px;border-radius:999px}
+.storm.locked{background:none;color:var(--ink);border:0}
+.storm.locked::after{content:"Locked until practice is done";background:var(--bg2);color:var(--muted)}
+.linkish{margin:14px 0 0;text-align:left}
+.foot{text-align:left;margin-top:30px}
+.bar{background:#ffffffee;backdrop-filter:blur(8px);border-bottom:0;padding:12px 18px;position:sticky;top:0;z-index:5}
+.bar .ttl{font-size:16px}
+.back{background:none;padding:6px 0;font-weight:600;color:var(--muted)}
+.dots i{width:7px;height:7px;background:var(--line)}
+.dots i.d{background:var(--ink)}
+.dots i.c{background:var(--accent)}
+.mini{margin:0 18px;height:3px;background:var(--line);box-shadow:none;border-radius:999px}
+.mini i{background:var(--ink)}
+.mini span{top:8px;right:0;font-weight:600}
+.wrap{padding:34px 22px 20px}
+.tip{background:none;padding:0;margin-bottom:26px}
+.tip summary{color:var(--accent);font-weight:700;font-size:14px;list-style:none}
+.tip summary::-webkit-details-marker{display:none}
+.tip p{font-size:16px}
+.card{background:none;border-radius:0;padding:0}
+.left{text-align:left;font-size:12px;letter-spacing:.06em;margin-bottom:8px}
+.q{text-align:left;font-size:22px;letter-spacing:-.01em;margin:0 0 18px}
+.opts{gap:0;border-top:1px solid var(--line)}
+.opt{background:none;border-radius:0;padding:16px 4px 16px 38px;border-bottom:1px solid var(--line);position:relative;font-weight:500}
+.opt::before{content:"";position:absolute;left:4px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #c9c5bd}
+.opt:hover:not(:disabled){background:linear-gradient(90deg,var(--bg2),transparent)}
+.opt.right,.opt.wrong{background:none;box-shadow:none}
+.opt.right{color:var(--good)}.opt.right::before{box-shadow:none;background:var(--good)}
+.opt.wrong{color:var(--bad)}.opt.wrong::before{box-shadow:none;background:var(--bad)}
+.fb{text-align:left;margin-top:20px}
+.fix{text-align:left}
+.fix mark{background:none;color:var(--good);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;padding:0}
+.primary{margin:26px 0 0;border-radius:999px;background:var(--ink)}
+.ghost{background:none;border-radius:999px;color:var(--muted)}
+.toolbar{background:#ffffff;border-top:1px solid var(--line);border-radius:0;box-shadow:none}
+.tool{background:none;border-radius:999px;padding:8px 12px;color:var(--c)}
+.tool small{color:var(--muted)}
+.tool.sel{background:var(--c);color:#fff;box-shadow:none}
+.tool.sel small{color:#ffffffd9}
+.ammo{background:none;padding:0 0 0 8px;border-left:1px solid var(--line);border-radius:0}
+.ammo .lbl{color:var(--muted)}
+.ammo .tool{border-radius:50%;width:42px;height:42px;min-width:0;padding:0;justify-content:center}
+.modal{background:#1f1e1c55}
+.mcard{border-radius:24px;box-shadow:0 20px 60px #0000002e;text-align:left}
+.mcard .big{color:var(--accent)}
+.overlay{background:#ffffff}
+.ocard{text-align:left}
+.ocard h2{font-size:28px;letter-spacing:-.01em}
+.ocard .score{color:var(--ink);font-size:48px;letter-spacing:-.02em}
+.skill .meter{height:4px;background:var(--line)}
+.review{background:none;border-radius:0;padding:0;border-top:1px solid var(--line);max-height:none}
+.review div{box-shadow:none;border-bottom:1px solid var(--line);padding:10px 0}
+.send{gap:0;border-top:1px solid var(--line);margin-top:22px}
+.send h3{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:18px 0 4px}
+.sbtn{background:none;border-radius:0;padding:12px 0;border-bottom:1px solid var(--line)}
+.sbtn b{border-radius:50%;width:32px;height:32px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.briefing b{border:0;background:none;padding:0}
+.who input{background:var(--bg2);border-radius:12px}
+.who input:focus{outline:2px solid var(--ink);outline-offset:1px}
+.toast{border-radius:999px;background:var(--ink)}
+#meModal{align-items:start;overflow:auto}
+#meModal .mcard{margin:auto 0;max-height:none}
+.who .sec{margin:14px 0 0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.who .opt-note{font-weight:500;color:var(--muted)}
+.err{color:var(--bad);font-weight:600;margin:4px 0 0}
+.pickq{margin:16px 0 0}
+.pickq h4{margin:0 0 8px;font-size:15px}
+.picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+@media(max-width:480px){.picks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pick{border:0;background:var(--bg2);border-radius:999px;padding:9px 8px;text-align:center;font-size:15px;font-weight:600;color:var(--ink);min-height:40px}
+.pick.on{background:var(--ink);color:#fff}
+.blanks{display:grid;gap:12px;margin:14px 0 4px}
+.blank{font-size:18px;font-weight:600;line-height:1.6}
+.blank input{font:inherit;color:var(--accent);border:0;border-bottom:2px solid var(--line);background:none;width:9.5em;max-width:100%;padding:0 2px;border-radius:0}
+.blank input:focus{outline:0;border-bottom-color:var(--ink)}
+.blank .req{color:var(--bad)}
+.who label.blank{font-size:18px;color:var(--ink);font-weight:600}
+.who .blank input{width:9em;padding:2px 2px;font-size:18px;background:none;border-radius:0}
+.teach{display:flex;gap:10px;margin-top:6px}
+.teach input{flex:1;min-width:0}
+
+/* professional pass: photo hero, photo storm band, centered reading column */
+#home{padding:0;max-width:none;margin:0}
+#home>*:not(.hero):not(.band){max-width:720px;margin-left:auto;margin-right:auto;padding-left:22px;padding-right:22px;box-sizing:border-box;width:100%}
+.hero{position:relative;padding:0;margin:0 0 30px;min-height:min(62vh,560px);display:flex;align-items:flex-end;overflow:hidden;color:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 30%,#0000008c 72%,#000000c4)}
+.hero-in{position:relative;z-index:1;width:100%;max-width:720px;margin:0 auto;padding:0 22px 30px}
+.hero .badge{color:#f1d9a6}
+.hero h1{color:#fff;font-size:clamp(36px,9vw,56px);line-height:1.02;margin:10px 0 12px;text-wrap:balance}
+.hero p{color:#ffffffd9;max-width:34ch;font-size:18px}
+.road{margin-top:0}
+.band{margin:48px 0 0;height:clamp(220px,38vw,420px);overflow:hidden}
+#home>.band{max-width:none;padding:0}
+.band img{width:100%;height:100%;object-fit:cover;object-position:12% center;display:block}
+.storm{margin-top:26px;min-height:0}
+.storm .t{font-size:clamp(30px,7vw,42px);letter-spacing:-.02em;line-height:1.05}
+.storm p span{display:block;max-width:40ch}
+.storm.locked::after,.storm::after{margin-top:18px}
+#preview,#meEdit,.foot{max-width:720px}
+.foot{padding-bottom:30px}
+.mcard.has-img{padding-top:0;overflow:hidden}
+.mimg{display:block;width:calc(100% + 44px);margin:0 -22px 18px;height:150px;object-fit:cover;object-position:center 30%}
+@media(min-width:900px){.hero-in{padding-bottom:48px}.hero p{font-size:20px}}
+
+/* mastery bar */
+.storm::after,.storm.locked::after{content:none}
+.mastery{padding:4px 18px 0;max-width:720px;margin:0 auto;width:100%;box-sizing:border-box}
+.mrow{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:700;color:var(--muted)}
+.mrow #mPct{color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
+.delta{font-size:13px;margin-right:8px;opacity:0;transition:opacity .2s}
+.delta.up{color:var(--good);opacity:1}.delta.down{color:var(--bad);opacity:1}
+.mtrack{position:relative;height:10px;border-radius:999px;background:var(--line);margin-top:6px;overflow:hidden}
+.mtrack i{display:block;height:100%;border-radius:999px;background:var(--ink);transition:width .5s cubic-bezier(.3,1.3,.5,1),background .3s}
+.mtrack.up i{background:var(--good)}.mtrack.down i{background:var(--bad)}
+.mtrack.full i{background:var(--accent)}
+.tally{font-size:14px;font-weight:700;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tally .g{color:var(--good)}.tally .r{color:var(--bad);margin-left:8px}
+.stormgo{display:block;margin:12px 0 0;background:var(--bg2);color:var(--ink)}
+.ustat{flex:none;text-align:right;font-size:13px;font-weight:700;color:var(--muted);min-width:86px}
+.ustat .ub{display:block;height:4px;border-radius:999px;background:var(--line);margin-top:6px;overflow:hidden}
+.ustat .ub i{display:block;height:100%;background:var(--ink);border-radius:999px}
+.ustat.ok{color:var(--good)}.ustat.ready{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.mtrack i{transition:none}}
+.lvl{display:flex;justify-content:space-between;align-items:baseline;padding:26px 2px 10px;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;color:var(--muted)}
+.lvl span:first-child{font-size:20px;color:var(--ink);letter-spacing:-.01em}
+.units{border-top:0}
+.lvl:first-child{padding-top:6px}
+/* game screen: dark sci-fi chrome */
+#arcade{background:#060914;color:#e8eefc}
+#arcade .bar{background:#060914;border-bottom:1px solid #1a2550}
+#arcade .back{color:#9fb3d9}
+#arcade .bar .ttl{color:#e8eefc}
+#arcade .toolbar{background:#0b1024;border-top:1px solid #1a2550}
+#arcade .tool small{color:#9fb3d9}
+#arcade .tool.sel{color:#0b1024;box-shadow:0 0 18px color-mix(in srgb,var(--c) 60%,transparent)}
+#arcade .tool.sel small{color:#0b1024cc}
+#arcade .ammo{border-left-color:#1a2550}
+#arcade .ammo .lbl{color:#9fb3d9}
+/* home actions, placement, report */
+.homeacts{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 auto 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.act{border:0;background:none;text-align:left;padding:16px 4px;display:flex;flex-direction:column;gap:3px}
+.act+.act{border-left:1px solid var(--line);padding-left:16px}
+.act b{font-size:16px}.act span{font-size:13px;color:var(--muted);line-height:1.35}
+@media(max-width:480px){.homeacts{grid-template-columns:1fr}.act+.act{border-left:0;border-top:1px solid var(--line);padding-left:4px}}
+.unit.start .num{color:#fff;background:var(--accent);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:13px}
+.startTag{color:var(--accent);font-weight:700}
+.std{font-size:12px;color:var(--muted);margin-top:10px;letter-spacing:.02em}
+.plres{border-top:1px solid var(--line);margin:18px 0}
+.plres div{display:flex;justify-content:space-between;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.plres .y{color:var(--good);font-weight:700}.plres .n{color:var(--bad);font-weight:700}.plres .s{color:var(--muted)}
+.rep h2{font-size:28px;letter-spacing:-.01em;margin:0 0 4px}
+.rep h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin:30px 0 8px}
+.rep .meta{color:var(--muted);margin:0 0 6px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 4px}
+.kpis div{border-top:2px solid var(--ink);padding-top:8px}
+.kpis b{display:block;font-size:30px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpis span{font-size:13px;color:var(--muted)}
+.rtable{width:100%;border-collapse:collapse;font-size:14px}
+.rtable th{text-align:left;font-size:12px;color:var(--muted);font-weight:700;padding:6px 6px 6px 0;border-bottom:1px solid var(--ink)}
+.rtable td{padding:9px 6px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.rtable td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rtable .strand td{font-weight:800;padding-top:16px;border-bottom:0;font-size:13px;color:var(--accent)}
+.rtable small{display:block;color:var(--muted);font-size:12px}
+.pill{font-size:12px;font-weight:700;white-space:nowrap}.pill.m{color:var(--good)}.pill.p{color:var(--accent)}.pill.x{color:var(--muted)}
+.rep ul{padding-left:20px;line-height:1.55}
+.rep .note{font-size:13px;color:var(--muted);margin-top:24px}
+@media(max-width:600px){.rtable .hide{display:none}}
+
+/* ===== FLAGSHIP LOOK (home, pop-up, placement, report) ===== */
+:root{--navy:#15233f;--gold:#c59d3f;--cream:#efe2bf;--ink:#15233f;--accent:#a07a26}
+h1,h2,.lvl span:first-child,.storm .t,.rep h2,.q.serif{font-family:Georgia,"Times New Roman",serif}
+.topbar{height:76px;background:var(--navy);border-bottom:3px solid var(--gold);display:flex;align-items:stretch;padding:0 32px;gap:28px;position:sticky;top:0;z-index:20;color:#fff}
+.brand{display:flex;align-items:stretch;gap:14px;color:#fff;text-decoration:none}
+.brand .mark{height:66px;width:auto;display:block;align-self:flex-end;margin-bottom:-3px}
+.brand .wm{display:flex;flex-direction:column;justify-content:center;padding-left:14px;border-left:1px solid rgba(255,255,255,.22);margin:16px 0;line-height:1.1}
+.brand .wm1{font-family:Georgia,"Times New Roman",serif;font-size:21px;font-weight:700;white-space:nowrap}
+.brand .wm2{font-size:13px;font-weight:600;color:var(--cream);margin-top:4px;white-space:nowrap}
+.topnav{margin-left:auto;display:flex;align-items:stretch;gap:4px}
+.topnav a{display:flex;align-items:center;text-decoration:none;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-3px;color:#c9d2e3;padding:0 16px;font-weight:600;font-size:14.5px}
+.topnav a:hover{color:#fff;border-bottom-color:rgba(255,255,255,.35)}
+.topnav .on{color:#fff;border-bottom-color:#fff}
+@media (max-width:700px){.topbar{padding:0 14px;gap:12px}.brand .wm1{font-size:17px}.topnav a{padding:0 8px;font-size:13px}}
+@media (max-width:420px){.topnav a:not(.on){display:none}}
+#home>.topbar{max-width:none;padding-left:32px;padding-right:32px}
+@media (max-width:700px){#home>.topbar{padding-left:14px;padding-right:14px}}
+.hero::after{background:linear-gradient(180deg,#15233f00 25%,#15233fa6 65%,#15233fe6)}
+.hero .badge{color:var(--cream);letter-spacing:.08em}
+.hero h1{font-weight:700;letter-spacing:-.01em}
+.herobtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:6px;padding:12px 20px;font-weight:700;font-size:15px;text-decoration:none;border:0}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffffb3}
+.primary{background:var(--navy);border-radius:6px}
+.ghost{border-radius:6px}
+.track i{background:var(--gold)}
+.lvl span:first-child{font-weight:700}
+.unit.start .num{background:var(--gold);color:var(--navy)}
+.startTag{color:var(--accent)}
+.storm .k,.rep h3,.left{color:var(--accent)}
+.storm::after{background:var(--navy)}
+.sitefoot{margin-top:40px;background:var(--navy);color:#c9d2e3;border-top:3px solid var(--gold);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:26px 32px 34px!important;max-width:none!important}
+.sitefoot div{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.sitefoot .fw{font-family:Georgia,serif;color:#fff;font-size:18px;font-weight:700}
+.sitefoot .fl{flex-direction:row;gap:18px;align-items:center}
+.sitefoot a{color:#c9d2e3;text-decoration:none;font-weight:600}.sitefoot a:hover{color:#fff}
+#home>.sitefoot{width:100%}
+.mcard h2{font-family:Georgia,serif}
+.pick.on{background:var(--navy)}
+.who input:focus{outline-color:var(--navy)}
+.kpis div{border-top-color:var(--navy)}
+.rtable th{border-bottom-color:var(--navy)}
+#place .bar,#report .bar{background:var(--navy);border-bottom:3px solid var(--gold);position:sticky;top:0}
+#place .bar .ttl,#report .bar .ttl{color:#fff;font-family:Georgia,serif}
+#place .back,#report .back{color:#c9d2e3}
+#place .tally{color:#c9d2e3}
+#place .mtrack i{background:var(--gold)}
+
+/* ===== RETRO SCI-FI (inside a unit: practice + Storm) ===== */
+.px{font-family:"Press Start 2P",ui-monospace,monospace;letter-spacing:.02em;font-weight:400}
+#practice{background:#070b1a;color:#e8eefc;position:relative}
+#practice::before,#arcade::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 3px)}
+#practice{background-image:linear-gradient(#59f3d00d 1px,transparent 1px),linear-gradient(90deg,#59f3d00d 1px,transparent 1px);background-size:32px 32px}
+#practice .bar{background:#070b1aee;border-bottom:2px solid #1d2b52}
+#practice .bar .ttl{font-family:"Press Start 2P",monospace;font-size:11px;color:#ffd166;text-transform:uppercase;line-height:1.4;white-space:normal}
+#practice .back{color:#9fb3d9}
+#practice .tally{font-family:"Press Start 2P",monospace;font-size:10px}
+#practice .tally .g{color:#6ef3a5}#practice .tally .r{color:#ff6b81}
+#practice .mrow{color:#9fb3d9}
+#practice .mrow .px{font-size:10px;color:#59f3d0}
+#practice #mPct{color:#ffd166;font-family:"Press Start 2P",monospace;font-size:11px}
+#practice .delta{font-family:"Press Start 2P",monospace;font-size:10px}
+#practice .delta.up{color:#6ef3a5}#practice .delta.down{color:#ff6b81}
+/* mastery bar as a glowing centipede: ten segments light up, the head leads */
+#practice .mtrack{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;height:16px;background:none;border-radius:0;overflow:visible;margin-top:8px}
+#practice .mtrack b{background:#1d2b52;transition:background .25s,box-shadow .25s}
+#practice .mtrack b.on{background:#59f3d0;box-shadow:0 0 8px #59f3d088}
+#practice .mtrack b.head{background:#ffd166;box-shadow:0 0 12px #ffd166;clip-path:polygon(20% 0,80% 0,100% 30%,100% 70%,80% 100%,20% 100%,0 70%,0 30%)}
+#practice .mtrack.up b.on:not(.head){background:#6ef3a5;box-shadow:0 0 10px #6ef3a5}
+#practice .mtrack.down b.on:not(.head){background:#ff6b81;box-shadow:0 0 10px #ff6b81}
+#practice .mtrack.full b{background:#ffd166;box-shadow:0 0 10px #ffd166}
+#practice .tip summary{font-family:"Press Start 2P",monospace;font-size:10px;color:#59f3d0}
+#practice .tip summary::before{content:"> "}
+#practice .tip p{color:#b8c6e6}
+#practice .std{color:#7f8fb8}
+#practice .left{font-family:"Press Start 2P",monospace;font-size:10px;color:#d68cff}
+#practice .q{color:#fff}
+#practice .opts{border-top:1px solid #1d2b52}
+#practice .opt{color:#e8eefc;border-bottom:1px solid #1d2b52}
+#practice .opt::before{border-radius:0;box-shadow:inset 0 0 0 2px #59f3d0;width:14px;height:14px;margin-top:-7px}
+#practice .opt:hover:not(:disabled){background:linear-gradient(90deg,#59f3d014,transparent)}
+#practice .opt.right{color:#6ef3a5}#practice .opt.right::before{background:#6ef3a5;box-shadow:0 0 10px #6ef3a5}
+#practice .opt.wrong{color:#ff6b81}#practice .opt.wrong::before{background:#ff6b81;box-shadow:0 0 10px #ff6b81}
+#practice .fb{font-family:"Press Start 2P",monospace;font-size:11px;line-height:1.6}
+#practice .fb.good{color:#6ef3a5}#practice .fb.bad{color:#ff6b81}
+#practice .fix{color:#e8eefc}#practice .fix mark{color:#6ef3a5;text-decoration-color:#6ef3a5}
+#practice .primary,#arcade .primary{font-family:"Press Start 2P",monospace;font-size:12px;text-transform:uppercase;background:#ffd166;color:#070b1a;border-radius:0;padding:14px 20px;box-shadow:4px 4px 0 #b8860b}
+#practice .primary:active,#arcade .primary:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #b8860b}
+#practice .ghost,#arcade .ghost{font-family:"Press Start 2P",monospace;font-size:10px;text-transform:uppercase;background:none;color:#9fb3d9;border-radius:0;box-shadow:inset 0 0 0 2px #1d2b52}
+#practice .stormgo{color:#59f3d0;box-shadow:inset 0 0 0 2px #59f3d0}
+#practice .modal{background:#000a}
+#practice .mcard{background:#0b1024;color:#e8eefc;border-radius:0;box-shadow:0 0 0 2px #59f3d0,0 0 30px #59f3d055}
+#practice .mcard h2{font-family:"Press Start 2P",monospace;font-size:15px;color:#ffd166;line-height:1.5}
+#practice .mcard p{color:#b8c6e6}
+/* Storm overlays: arcade cabinet style */
+#arcade .overlay{background:#070b1af7;color:#e8eefc}
+#arcade .ocard h2{font-family:"Press Start 2P",monospace;font-size:20px;color:#ffd166;line-height:1.4;text-shadow:0 0 12px #ffd16677}
+#arcade .ocard ul{color:#b8c6e6}
+#arcade .ocard .kbd{color:#7f8fb8!important}
+#arcade .ocard p.kbd[style]{color:#e8eefc!important}
+#arcade .ocard p[style*="accent"]{color:#d68cff!important;font-family:"Press Start 2P",monospace;font-size:10px}
+#arcade .briefing{color:#b8c6e6}
+#arcade .ocard .score{color:#6ef3a5;font-family:"Press Start 2P",monospace;font-size:30px}
+#arcade .skill .row{color:#e8eefc}#arcade .skill small{color:#7f8fb8}#arcade .skill .meter{background:#1d2b52}
+#arcade .review{border-top-color:#1d2b52;color:#e8eefc}#arcade .review div{border-bottom-color:#1d2b52}#arcade .review .o{color:#7f8fb8}
+#arcade .send{border-top-color:#1d2b52}#arcade .send h3{color:#59f3d0;font-family:"Press Start 2P",monospace;font-size:10px}
+#arcade .sbtn{color:#e8eefc;border-bottom-color:#1d2b52}#arcade .sbtn small{color:#7f8fb8}
+#arcade .ocard>p{color:#9fb3d9}
+/* centered, equal-width buttons in pop-up cards and game cards */
+.mcard .primary,.mcard .ghost,#arcade .ocard .primary,#arcade .ocard .ghost{display:block;width:min(100%,300px);margin-left:auto;margin-right:auto;text-align:center}
+.mcard .ghost,#arcade .ocard .ghost{margin-top:12px}
+</style>
+</head>
+<body>
+
+<section id="home" class="screen on">
+  <header class="topbar">
+    <a class="brand" href="/"><img class="mark" src="/courses/assets/img/ayh-logo-dog.png" alt="Ate Your Homework" width="77" height="66" onerror="this.remove()"><span class="wm"><span class="wm1">Ate Your Homework</span><span class="wm2">GrammaGo</span></span></a>
+    <nav class="topnav"><a class="on" href="#skills">Skills</a><a href="#" id="navPlace">Placement</a><a href="#" id="navReport">Report</a><a href="/tools/grammago/">About</a></nav>
+  </header>
+  <header class="hero">
+    <img src="img/classroom.jpg" alt="Students working on writing at a classroom table">
+    <div class="hero-in">
+      <span class="badge">Grammar for every learner</span>
+      <h1>GrammaGo</h1>
+      <p>Find your level, practice one skill at a time, master it, then prove it in the Sentence Storm.</p>
+      <div class="herobtns"><button class="btn gold" id="heroPlace">Take the placement check</button><a class="btn line" href="#skills">See the skills</a></div>
+    </div>
+  </header>
+  <div class="road" id="skills"><div class="row"><span>Skills mastered</span><span id="roadPct">0 of 6</span></div><div class="track"><i id="roadBar" style="width:0"></i></div><p id="roadMsg"></p></div>
+  <div class="homeacts">
+    <button class="act" id="placeBtn"><b>Placement check</b><span id="placeSub">Find the right starting point in about 10 minutes</span></button>
+    <button class="act" id="reportBtn"><b>Progress report</b><span>For teachers and parents: skills, standards, and next steps</span></button>
+  </div>
+  <div id="units" class="units"></div>
+  <figure class="band"><img src="img/storm-band.jpg" alt="The Sentence Storm: a sentence of glowing word pods drifts over a starfield toward a starfighter"></figure>
+  <div id="stormBtn" class="storm">
+    <div class="k">How it works</div>
+    <div class="t">Master it, then storm it</div>
+    <p><span>Each unit has a mastery bar. Right answers push it up and misses pull it back down. Fill it to unlock that unit's Sentence Storm, a quick game that checks the skill and sends a report to your teacher.</span></p>
+  </div>
+  <button class="linkish" id="meEdit">Edit my info</button>
+  <button class="linkish" id="preview">Teacher preview: unlock every Storm</button>
+  <p class="foot">Progress saves on this device.</p>
+  <footer class="sitefoot"><div><span class="fw">Ate Your Homework</span><span>GrammaGo · Grammar practice and assessment</span></div><div class="fl"><a href="#" id="footPlace">Placement check</a><a href="#" id="footReport">Progress report</a><a href="#" id="footInfo">Edit my info</a><a href="#" id="footCheck">Content check</a></div></footer>
+</section>
+
+<div id="meModal" class="modal" hidden><div class="mcard has-img"><img class="mimg" src="img/storm-band.jpg" alt="">
+  <h2 id="meTitle">Before you start</h2><p>Fill in the blanks and tap your favorites. Your answers show up inside the sentences you fix.</p>
+  <div class="who" id="meForm"></div>
+  <p id="meErr" class="err" hidden>Please fill in your name.</p>
+  <button class="primary" id="meSave">Let's go</button><button class="ghost" id="meCancel">Cancel</button>
+</div></div>
+
+<section id="place" class="screen">
+  <div class="bar"><button class="back" id="plBack">‹ Home</button><div class="ttl">Placement check</div><div id="plCount" class="tally"></div></div>
+  <div class="mastery"><div class="mtrack"><i id="plBar"></i></div></div>
+  <div class="wrap" id="plBody"></div>
+</section>
+
+<section id="report" class="screen">
+  <div class="bar"><button class="back" id="rpBack">‹ Home</button><div class="ttl">Progress report</div><div></div></div>
+  <div class="wrap rep" id="rpBody"></div>
+</section>
+
+<section id="practice" class="screen">
+  <div class="bar"><button class="back" id="pBack">‹ Units</button><div class="ttl" id="pTitle"></div><div id="pTally" class="tally"></div></div>
+  <div class="mastery"><div class="mrow"><span class="px">MASTERY</span><span><b id="mDelta" class="delta"></b><span id="mPct">0%</span></span></div><div class="mtrack"><i id="mBar"></i><em class="goal"></em></div></div>
+  <div class="wrap">
+    <details class="tip" open><summary>Skill tip</summary><p id="pTip"></p></details>
+    <div class="card">
+      <div id="pLeft" class="left"></div>
+      <div id="pQ" class="q"></div>
+      <div id="pOpts" class="opts"></div>
+      <div id="pFb" class="fb"></div>
+      <div id="pFix" class="fix"></div>
+    </div>
+    <button id="pNext" class="primary" hidden>Next</button>
+    <button id="pStorm" class="ghost stormgo" hidden>Play this unit's Storm</button>
+  </div>
+  <div id="pDone" class="modal" hidden><div class="mcard">
+    <h2 id="dTitle">Skill mastered!</h2>
+    <p id="dMsg"></p>
+    <button class="primary" id="dNext">Play the Storm</button>
+    <button class="ghost" id="dKeep">Keep practicing</button>
+    <button class="ghost" id="dHome">Back to units</button>
+  </div></div>
+</section>
+
+<section id="arcade" class="screen">
+  <div class="bar"><button class="back" id="aBack">‹ Units</button><div class="ttl" id="aTitle">Sentence Storm</div><button class="back" id="aPause">Pause</button></div>
+  <div id="stage" class="stage"><canvas id="cv"></canvas><div id="aOverlay" class="overlay"></div></div>
+  <div id="aTools" class="toolbar"></div>
+</section>
+
+<script>
+/* ================= core grammar engine ================= */
+
+const isP=t=>/^[.,!?;:]$/.test(t);
+const tok=s=>s.match(/[A-Za-z0-9']+|[.,!?;:]/g)||[];
+const join=t=>t.reduce((s,w,i)=>s+(i&&!isP(w)?' ':'')+w,'');
+function lev(a,b){let prev=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=a.length;i++){const cur=[i];for(let j=1;j<=b.length;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur}return prev[b.length]}
+const rep=(a,i,w)=>{const c=a.slice();c[i]=w;return c};
+const upFirst=w=>w[0].toUpperCase()+w.slice(1);
+// pos = token index (or insert position for punct)
+function candidates(tokens,tool,pos,ammo,hitIdx){
+  const t=tokens[pos];
+  switch(tool){
+    case'cap':return t&&!isP(t)&&/^[a-z]/.test(t)?[rep(tokens,pos,upFirst(t))]:[];
+    case'low':return t&&!isP(t)&&/^[A-Z]/.test(t)?[rep(tokens,pos,t[0].toLowerCase()+t.slice(1))]:[];
+    case'erase':return t!=null?[tokens.filter((_,k)=>k!==pos)]:[];
+    case'swap':{if(!t||isP(t))return[];const g=GROUPS.find(g=>g.includes(t.toLowerCase()));if(!g)return[];
+      const out=[];g.filter(w=>w!==t.toLowerCase()).forEach(w=>{out.push(rep(tokens,pos,w));out.push(rep(tokens,pos,upFirst(w)))});return out}
+    case'punct':{const out=[];
+      // a sentence-ending mark capitalizes the next word; a joining mark can lowercase it
+      const recase=(arr,i)=>{const w=arr[i];if(!w||isP(w))return null;const end='.?!'.includes(ammo);
+        if(end&&/^[a-z]/.test(w))return rep(arr,i,upFirst(w));if(!end&&/^[A-Z][a-z]/.test(w)&&w!=='I')return rep(arr,i,w[0].toLowerCase()+w.slice(1));return null};
+      const a=tokens.slice();a.splice(pos,0,ammo);out.push(a);const a2=recase(a,pos+1);if(a2)out.push(a2);
+      if(hitIdx!=null&&hitIdx>=0&&isP(tokens[hitIdx])&&tokens[hitIdx]!==ammo){const r=rep(tokens,hitIdx,ammo);out.push(r);const r2=recase(r,hitIdx+1);if(r2)out.push(r2)}
+      return out}
+  }return[];
+}
+// a shot only "lands" if it moves the sentence closer to correct
+// target may be one token list or a list of acceptable versions (e.g. a run-on fixed with ";" or with ". " + capital)
+const dists=(t,target)=>Array.isArray(target[0])?target.map(x=>lev(t,x)):[lev(t,target)];
+const distMin=(t,target)=>Math.min(...dists(t,target));
+function shoot(tokens,target,tool,pos,ammo,hitIdx){
+  const before=dists(tokens,target),c=candidates(tokens,tool,pos,ammo,hitIdx);
+  if(!c.length)return{ok:false,reason:'none'};
+  let best=null,bm=1e9;
+  const m0=Math.min(...before);
+  for(const x of c){const mn=Math.min(...dists(x,target));if(mn<m0&&mn<bm){bm=mn;best=x}}
+  return best?{ok:true,tokens:best,dist:bm}:{ok:false,reason:'wrong'};
+}
+
+const TOOLS={
+  cap:{name:'Capitalizer',glyph:'A',color:'#a87d2a',hint:'Capitalizer: tap a word that needs a capital letter.',none:'The Capitalizer only works on words that start lowercase.'},
+  low:{name:'Shrinker',glyph:'a',color:'#3f7a99',hint:'Shrinker: tap a word that should not be capitalized.',none:'The Shrinker only works on words that start with a capital.'},
+  erase:{name:'Eraser',glyph:'✕',color:'#b5473a',hint:'Eraser: tap a word or mark that does not belong.',none:'Nothing to erase there.'},
+  swap:{name:'Swapper',glyph:'⇄',color:'#4f8a5b',hint:'Swapper: tap a word that is the wrong word.',none:'The Swapper has no trade for that word.'},
+  punct:{name:'Punctuator',glyph:'.',color:'#8a5a83',hint:'Punctuator: drop a mark after a word or swap a wrong mark. A period, question mark, or exclamation point capitalizes the next word for you.',none:'Try a different spot.'}
+};
+const alts=c=>c.split('|');
+const PRAISE=['Nice shot!','Sharp eye!','Got it!','Clean fix!','Yes!','Boom!'];
+const praise=()=>PRAISE[Math.floor(Math.random()*PRAISE.length)];
+
+/* ================= content ================= */
+
+// fresh sentences for each unit's Storm (not used in practice)
+// skill strands (no grade levels) and the order skills build on each other
+
+
+// Common Core State Standards, Language and Writing strands (paraphrased). Arizona uses the same standards with codes written 4.L.1g.
+
+const stdCodes=id=>(STD[id]||[]).map(x=>x[0]).join(' · ');
+
+
+
+/* ================= personalization ================= */
+
+// tap-to-pick questions (one choice each); answers are lowercase so they fit inside sentences
+
+// fill-in-the-blank lines: [key, before, after, placeholder, required]
+
+const PROPER={name:1,friend:1,pet:1,city:1,hero:1,villain:1};
+const SMALL=new Set(['of','the','and','a','an','in','on','at','to','for','or','von','van','de']);
+function cleanVal(v){return (v||'').replace(/-/g,' ').replace(/[^A-Za-z' ]/g,'').replace(/\s+/g,' ').trim().slice(0,32)}
+function meVal(k){let me={};try{me=JSON.parse(localStorage.getItem('ggm_me')||'{}')}catch(e){}
+  const def=ME_FIELDS.find(f=>f[0]===k)[2];let v=cleanVal(me[k])||def;
+  v=PROPER[k]?v.split(' ').map((w,i)=>i>0&&SMALL.has(w.toLowerCase())?w.toLowerCase():w[0].toUpperCase()+w.slice(1).toLowerCase()).join(' '):v.toLowerCase();return v}
+// {name} = proper case, {name.lc} = lowercase (used in "broken" sentences for capital-letter practice)
+const pers=str=>str.replace(/\{(\w+)(\.lc)?\}/g,(_,k,lc)=>{const v=meVal(k);return lc?v.toLowerCase():v});
+const isPersonal=()=>{try{return Object.values(JSON.parse(localStorage.getItem('ggm_me')||'{}')).some(v=>cleanVal(v))}catch(e){return false}};
+
+
+
+/* ================= content (edited in TinaCMS: content/settings.json and content/units/*.json) ================= */
+let GROUPS=[],DGROUPS=[],UNITS=[],STRANDS=[],PLACE_ORDER=[],STD={},STORM_U={},STORM=[],ME_FIELDS=[],ME_PICKS=[],ME_BLANKS=[],BANK={};
+let GG_ISSUES=[],GG_COUNT=0;
+// content/ sits next to index.html (works at /grammago/ on the site and in the preview)
+const CONTENT_BASE=new URL('content/',/\/$|\.html?$/.test(location.pathname)?location.href:location.href+'/').href;
+async function loadContent(){
+  const get=path=>fetch(CONTENT_BASE+path,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(path+' ('+r.status+')');return r.json()});
+  const st=await get('settings.json');const ids=st.strands.flatMap(x=>x.units);
+  const units=(await Promise.all(ids.map(id=>get('units/'+id+'.json').then(u=>({...u,id})).catch(e=>{GG_ISSUES.push({unit:id,msg:'Unit file could not be loaded: '+e.message});return null})))).filter(Boolean);
+  const grp=list=>(list||[]).map(x=>x.split(',').map(w=>w.trim().toLowerCase()).filter(Boolean)).filter(g=>g.length>1);
+  GROUPS=grp(st.wordGroups);DGROUPS=grp(st.lookalikes);
+  BANK=Object.fromEntries((st.banks||[]).map(b=>[String(b.key).toUpperCase(),(b.words||[]).filter(Boolean)]));
+  ME_FIELDS=(st.sampleAnswers||[]).map(a=>[a.key,'',a.value]);
+  ME_BLANKS=(st.fillIns||[]).map(f=>[f.key,f.before,f.after||'.',f.placeholder||'',f.required?1:0]);
+  ME_PICKS=(st.picks||[]).map(x=>[x.key,x.question,x.options||[]]);
+  const have=new Set(units.map(u=>u.id));
+  STRANDS=st.strands.map(x=>[x.name,x.units.filter(id=>have.has(id))]).filter(x=>x[1].length);
+  PLACE_ORDER=(st.placementOrder||ids).filter(id=>have.has(id));
+  const pairs=list=>(list||[]).filter(x=>x&&x.broken&&x.correct).map(x=>[x.broken.trim(),[x.correct,...(x.alsoCorrect||[])].map(t=>t.trim()).filter(Boolean).join('|')]);
+  UNITS=units.map(u=>({id:u.id,title:u.title,mixed:!!u.mixed,prompt:u.prompt,tip:u.tip||'',tools:u.tools||[],ammo:(u.punctuation&&u.punctuation.length)?u.punctuation:undefined,fam:u.wrongAnswerStyle,items:pairs(u.practice)}));
+  STORM_U=Object.fromEntries(units.map(u=>[u.id,pairs(u.storm)]));
+  STD=Object.fromEntries(units.map(u=>[u.id,(u.standards||[]).map(x=>[x.code,x.description])]));
+  STORM=STORM_U.mixed||[];
+}
+// every sentence is checked when the app loads; anything an edit broke is set aside and listed in the content check
+function solvableWith(b,cAll,u){const tg=alts(cAll).map(tok);let cur=tok(b);const tools=u.tools,ammo=u.ammo||['.',',','?','!'];
+  for(let k=0;k<25&&distMin(cur,tg)>0;k++){let f=null;
+    o:for(const t of tools)for(const a of (t==='punct'?ammo:['x']))for(let p=0;p<=cur.length;p++)for(const h of t==='punct'?[p-1,p]:[null]){const r=shoot(cur,tg,t,p,a,h);if(r.ok){f=r.tokens;break o}}
+    if(!f)return false;cur=f}return distMin(cur,tg)===0}
+function validateContent(){GG_COUNT=0;const toolNames={cap:'Capitalizer',low:'Shrinker',erase:'Eraser',swap:'Swapper',punct:'Punctuator'};
+  UNITS.forEach(u=>{[['practice',u.items],['storm',STORM_U[u.id]]].forEach(([mode,list])=>{
+    const keep=list.filter(t=>{GG_COUNT++;const flag=msg=>{GG_ISSUES.push({unit:u.title,mode,sentence:t[0],msg});return false};
+      const miss=[...(t[0]+t[1]).matchAll(/\{(\w+):([A-Za-z]+)(\.lc)?\}/g)].map(m=>m[2].toUpperCase()).filter(k=>!BANK[k]||!BANK[k].length);
+      if(miss.length)return flag('Uses a word bank that does not exist: '+[...new Set(miss)].join(', '));
+      for(let r=0;r<3;r++){const g=genItem(t);const b=pers(g[0]),c=pers(g[1]);
+        if(distMin(tok(b),alts(c).map(tok))===0)return flag('The broken and correct versions are the same, so there is nothing to fix.');
+        if(!solvableWith(b,c,u))return flag('This cannot be fixed with this unit\'s tools ('+u.tools.map(x=>toolNames[x]).join(', ')+'). Check spelling, or add the word pair to Word groups.')}
+      return true});
+    if(mode==='practice')u.items=keep;else STORM_U[u.id]=keep;
+    if(!keep.length)GG_ISSUES.push({unit:u.title,mode,sentence:'',msg:'No usable '+mode+' sentences left. This unit is hidden until one is fixed.'})})});
+  const bad=new Set(UNITS.filter(u=>!u.items.length||!STORM_U[u.id].length).map(u=>u.id));
+  UNITS=UNITS.filter(u=>!bad.has(u.id));STRANDS=STRANDS.map(([n,ids])=>[n,ids.filter(id=>!bad.has(id))]).filter(x=>x[1].length);PLACE_ORDER=PLACE_ORDER.filter(id=>!bad.has(id))}
+function showContentCheck(){
+  $('#rpBody').innerHTML=`<p class="left">For editors</p><h2>Content check</h2>
+    <p class="meta">${GG_COUNT} sentences checked when the app loaded. ${GG_ISSUES.length?GG_ISSUES.length+' need attention and are hidden from students until fixed in TinaCMS.':'Everything works.'}</p>
+    ${GG_ISSUES.length?`<table class="rtable"><thead><tr><th>Unit</th><th>Problem</th></tr></thead><tbody>${GG_ISSUES.map(x=>`<tr><td>${esc(x.unit)}<small>${esc(x.mode||'')}</small></td><td>${x.sentence?'<b>'+esc(x.sentence)+'</b><small>':'<small>'}${esc(x.msg)}</small></td></tr>`).join('')}</tbody></table>`:''}
+    <p class="note">How sentences work: write the broken version and the correct version. Use {name}, {friend}, {pet}, {city}, {food}, {hobby}, {animal}, {place}, {hero}, or {villain} for the student's own answers, or a slot like {a:NAME} to pull a random word from a word bank (the same letter gives the same word in both versions). Add .lc for lowercase, as in {a:NAME.lc}, when the broken version should show the word without its capital.</p>`;
+  show('report')}
+
+/* ================= sentence templates ================= */
+// {k:BANK} fills a slot from a word bank (same k = same word in both versions); {k:BANK.lc} gives it in lowercase
+
+function genItem(tpl){const vals={},used={};
+  const fill=str=>str.replace(/\{(\w+):([A-Z]+)(\.lc)?\}/g,(_,k,bank,lc)=>{if(!(k in vals)){const u=used[bank]||(used[bank]=[]);const pool=BANK[bank].filter(v=>!u.includes(v));const v=pool[Math.floor(Math.random()*pool.length)];vals[k]=v;u.push(v)}return lc?vals[k].toLowerCase():vals[k]});
+  return [fill(tpl[0]),fill(tpl[1])]}
+// more templates per unit: P = practice, S = Storm (kept separate so the Storm checks the skill on new sentences)
+
+
+// recently seen sentences are skipped so students rarely meet a repeat
+function freshItem(list,key){const seen=store.get('ggm_seen',{});const recent=seen[key]||[];let pick=null;
+  for(let n=0;n<14;n++){const t=list[Math.floor(Math.random()*list.length)];const g=genItem(t);const sig=pers(g[0]);if(!recent.includes(sig)){pick=g;break}pick=g}
+  recent.push(pers(pick[0]));seen[key]=recent.slice(-60);store.set('ggm_seen',seen);return pick}
+
+/* ================= storage ================= */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ================= shared UI ================= */
+const $=s=>document.querySelector(s);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));A.active=id==='arcade';if(A.active){resize();A.last=performance.now();requestAnimationFrame(loop)}if(id==='home')renderHome()}
+function toolbar(el,tools,ammo,sel,onChange,pal){const col=t=>(pal||{})[t]||TOOLS[t].color;
+  el.innerHTML='';const row=document.createElement('div');row.className='tools';
+  const mk=(glyph,name,c)=>{const b=document.createElement('button');b.className='tool';b.style.setProperty('--c',c);b.innerHTML='<b>'+glyph+'</b>'+(name?'<small>'+name+'</small>':'');return b};
+  tools.filter(t=>t!=='punct').forEach(t=>{const b=mk(TOOLS[t].glyph,TOOLS[t].name,col(t));b.dataset.tool=t;b.onclick=()=>{sel.tool=t;upd();onChange()};row.appendChild(b)});
+  if(tools.includes('punct')){const g=document.createElement('div');g.className='ammo';g.innerHTML='<span class="lbl">PUNCT</span>';
+    ammo.forEach(a=>{const b=mk(a,'',col('punct'));b.dataset.ammo=a;b.title='Punctuator: '+a;b.onclick=()=>{sel.tool='punct';sel.ammo=a;upd();onChange()};g.appendChild(b)});row.appendChild(g)}
+  el.appendChild(row);
+  function upd(){el.querySelectorAll('.tool').forEach(b=>b.classList.toggle('sel',b.dataset.tool?sel.tool===b.dataset.tool:(sel.tool==='punct'&&sel.ammo===b.dataset.ammo)))}
+  upd();return upd;
+}
+
+/* ================= home ================= */
+function stars(n){return '★'.repeat(n)+'☆'.repeat(3-n)}
+// progress state: mastery per unit (0-100, moves both ways), whether its Storm is unlocked, and its best Storm result
+const MAST_UP=20,MAST_DOWN=10;
+const getM=()=>store.get('ggm_mastery',{}),getU=()=>store.get('ggm_unlocked',{}),getS=()=>store.get('ggm_storm',{});
+function renderHome(){
+  const m=getM(),un=getU(),st=getS();const mastered=UNITS.filter(u=>un[u.id]).length;
+  $('#roadPct').textContent=`${mastered} of ${UNITS.length}`;requestAnimationFrame(()=>$('#roadBar').style.width=Math.round(mastered/UNITS.length*100)+'%');
+  $('#roadMsg').textContent=mastered===UNITS.length?'Every skill mastered. Nice work!':'Fill a unit\'s mastery bar to unlock its Sentence Storm.';
+  const el=$('#units');el.innerHTML='';
+  const pl=store.get('ggm_place',null);const start=pl&&pl.start;let n=0;
+  $('#placeSub').textContent=pl?(start?`Done. Recommended start: ${(UNITS.find(u=>u.id===start)||{}).title}. Tap to retake.`:'Done. Every skill looked strong. Tap to retake.'):'Find the right starting point in about 10 minutes';
+  STRANDS.forEach(([name,ids])=>{const h=document.createElement('div');h.className='lvl';h.innerHTML=`<span>${name}</span><span>${ids.filter(id=>un[id]).length} of ${ids.length} mastered</span>`;el.appendChild(h);
+    ids.forEach(id=>{const i=UNITS.findIndex(u=>u.id===id),u=UNITS[i];n++;
+      const b=document.createElement('button');b.className='unit'+(id===start&&!un[id]?' start':'');const pct=m[u.id]||0,res=st[u.id];
+      let stat;
+      if(res)stat=`<div class="ustat ${res.best>=Math.ceil(res.total*.8)?'ok':''}">Storm ${res.best}/${res.total}</div>`;
+      else if(un[u.id])stat=`<div class="ustat ready">Storm ready</div>`;
+      else stat=`<div class="ustat">${pct}%<span class="ub"><i style="width:${pct}%"></i></span></div>`;
+      const tried=(store.get('ggm_attempts',{})[id]||{right:0,wrong:0});const label=id===start&&!un[id]?'<span class="startTag">Start here</span>':un[u.id]?'Mastered':(pl&&pl.res[id]===true&&!(tried.right+tried.wrong))?'Strong on placement':pct?'In progress':'Not started';
+      b.innerHTML=`<div class="num">${n}</div><div class="body"><div class="t">${u.title}</div><div class="chips"><span class="chip">${label} · ${stdCodes(id).split(' · ')[0]}</span></div></div>${stat}`;
+      b.onclick=()=>needMe(()=>startUnit(i));el.appendChild(b)})});
+}
+$('#preview').onclick=()=>{const un={};UNITS.forEach(u=>un[u.id]=true);store.set('ggm_unlocked',un);renderHome();toast('Every Storm is unlocked for this preview.')};
+// "Before you start" pop-up: shows the first time a student opens anything, and before the Storm if still missing
+const profileDone=()=>{try{return !!cleanVal(JSON.parse(localStorage.getItem('ggm_me')||'{}').name)}catch(e){return false}};
+let meThen=null;
+function openMe(then,first){meThen=then||null;let me={};try{me=JSON.parse(localStorage.getItem('ggm_me')||'{}')}catch(e){}
+  const blanks=ME_BLANKS.map(([k,pre,post,ph,req])=>`<label class="blank" for="me_${k}">${pre} <input id="me_${k}" autocomplete="off" maxlength="32" placeholder="${ph}" value="${esc(me[k]||'')}">${post}${req?' <span class="req">*</span>':''}</label>`).join('');
+  const picks=ME_PICKS.map(([k,q,opts])=>`<div class="pickq" data-k="${k}"><h4>${q}</h4><div class="picks">${opts.map(o=>`<button type="button" class="pick${me[k]===o?' on':''}" data-v="${o}">${o}</button>`).join('')}</div></div>`).join('');
+  $('#meForm').innerHTML=`<div class="blanks">${blanks}</div>${picks}
+    <div class="sec">For your teacher</div><div class="teach"><input id="me_last" autocomplete="off" maxlength="24" placeholder="Last name" value="${esc(me.last||'')}"><input id="me_cls" autocomplete="off" maxlength="12" placeholder="Class code" value="${esc(store.get('ggm_class',''))}"></div>`;
+  $('#meForm').querySelectorAll('.pickq').forEach(q=>q.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{const was=b.classList.contains('on');q.querySelectorAll('.pick').forEach(x=>x.classList.remove('on'));if(!was)b.classList.add('on')}));
+  $('#meTitle').textContent=first?'Before you start':'Your info';$('#meSave').textContent=first?"Let's go":'Save';
+  $('#meCancel').hidden=!!first;$('#meErr').hidden=true;$('#meModal').hidden=false;setTimeout(()=>$('#me_name').focus(),50)}
+function needMe(then){if(profileDone())then();else openMe(then,true)}
+$('#meEdit').onclick=()=>openMe(null,false);
+$('#meCancel').onclick=()=>$('#meModal').hidden=true;
+$('#meSave').onclick=()=>{const first=cleanVal($('#me_name').value);if(!first){$('#meErr').hidden=false;$('#me_name').focus();return}
+  const me={name:first,last:cleanVal($('#me_last').value)};ME_BLANKS.slice(1).forEach(([k])=>me[k]=cleanVal($('#me_'+k).value));
+  $('#meForm').querySelectorAll('.pickq').forEach(q=>{const on=q.querySelector('.pick.on');me[q.dataset.k]=on?on.dataset.v:''});
+  store.set('ggm_me',me);store.set('ggm_class',$('#me_cls').value.replace(/[^A-Za-z0-9-]/g,'').toUpperCase());
+  $('#meModal').hidden=true;renderHome();const t=meThen;meThen=null;if(t)t();else if(!store.get('ggm_place',null)&&!store.get('ggm_offered',false)){store.set('ggm_offered',true);startPlacement()}else toast('Saved.')};
+const fullName=()=>{let me={};try{me=JSON.parse(localStorage.getItem('ggm_me')||'{}')}catch(e){}const last=cleanVal(me.last).split(' ').filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');return [meVal('name'),last].filter(Boolean).join(' ')};
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2800)}
+
+/* ================= practice (normal questions) ================= */
+const PROMPT=u=>u.prompt||'Which sentence is written correctly?';
+
+const ALL=['cap','low','erase','swap','punct'],AMMO=['.',',','?','!',';',':'];
+// walk broken -> correct one fix at a time (used for distractors and for assessment scoring)
+function fixPath(tokens,target){const path=[];let cur=tokens;
+  for(let n=0;n<25&&lev(cur,target)>0;n++){let found=null;
+    outer:for(const t of ALL)for(const a of (t==='punct'?AMMO:['x']))for(let p=0;p<=cur.length;p++){
+      for(const h of t==='punct'?[p-1,p]:[null]){const r=shoot(cur,target,t,p,a,h);if(r.ok){found={tokens:r.tokens,tool:t,ammo:a};break outer}}}
+    if(!found)break;path.push(found);cur=found.tokens}
+  return path}
+// look-alike misspellings used only as wrong answers
+
+// wrong answers stay inside the unit's skill so every option tests the same thing
+const FAM={caps:['caps'],ends:['ends'],commas:['commas'],words:['words'],extra:['extra'],mixed:['caps','ends','commas','words','extra']};
+function mutations(c,u){const t=tok(c),out=[],ends=['.','?','!'];const fam=u.fam||FAM[u.id]||['caps','ends','commas','words','extra'];
+  const want=k=>fam.includes(k);const add=(x,i)=>out.push({s:join(x),i});
+  if(want('caps')){
+    if(/^[A-Z]/.test(t[0]))add(rep(t,0,t[0][0].toLowerCase()+t[0].slice(1)),0);
+    t.forEach((w,i)=>{if(i>0&&/^[A-Z]/.test(w)&&w!=='I')add(rep(t,i,w[0].toLowerCase()+w.slice(1)),i)});
+    t.forEach((w,i)=>{if(i>0&&/^[a-z]{4,}/.test(w))add(rep(t,i,upFirst(w)),i)})}
+  if(want('ends')){const last=t[t.length-1];
+    if(ends.includes(last)){add(t.slice(0,-1),t.length-1);ends.filter(e=>e!==last&&!(last==='.'&&e==='!')&&!(last==='!'&&e==='.')).forEach(e=>add(rep(t,t.length-1,e),t.length-1))}}
+  if(want('commas')){t.forEach((w,i)=>{if(w===','&&!/^(and|or)$/i.test(t[i+1]||''))add(t.filter((_,k)=>k!==i),i)});
+    [2,3,4].forEach(i=>{if(i<t.length-1&&!isP(t[i])&&!isP(t[i+1])){const x=t.slice();x.splice(i+1,0,',');add(x,i+1)}})}
+  if(want('punct')){const am=(u.ammo||[]).filter(a=>!ends.includes(a)||a==='.');
+    t.forEach((w,i)=>{if(!isP(w)||i===t.length-1)return;
+      if(!(w===','&&/^(and|or)$/i.test(t[i+1]||'')))add(t.filter((_,k)=>k!==i),i);
+      am.filter(a=>a!==w&&a!=='.'&&!(w===':'&&a===',')).forEach(a=>add(rep(t,i,a),i))});
+    am.filter(a=>a!=='.').forEach(a=>[2,3].forEach(i=>{if(i<t.length-1&&!isP(t[i])&&!isP(t[i+1])){const x=t.slice();x.splice(i+1,0,a);add(x,i+1)}}))}
+  if(want('words'))t.forEach((w,i)=>{const g=[...DGROUPS,...GROUPS].find(g=>g.includes(w.toLowerCase()));if(g)g.filter(x=>x!==w.toLowerCase()).forEach(alt=>add(rep(t,i,/^[A-Z]/.test(w)?upFirst(alt):alt),i))});
+  if(want('extra')){[1,2,3].forEach(i=>{if(i<t.length-1&&!isP(t[i])){const x=t.slice();x.splice(i,0,t[i]);add(x,i)}});
+    [1,3].forEach(i=>{if(i<t.length-1&&!isP(t[i])&&!isP(t[i+1])){const x=t.slice();x.splice(i+1,0,',');add(x,i+1)}})}
+  return out}
+// positions in the correct sentence that the broken one gets wrong
+function errorSites(c,b){const ct=tok(c),bt=tok(b),m=ct.length,n=bt.length,L=Array.from({length:m+1},()=>Array(n+1).fill(0));
+  for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)L[i][j]=ct[i]===bt[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const keep=new Set();let i=0,j=0;while(i<m&&j<n){if(ct[i]===bt[j]){keep.add(i);i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+  return new Set(ct.map((_,k)=>k).filter(k=>!keep.has(k)))}
+function buildOptions(b,cAll,u){const all=alts(cAll),c=all[0];const path=fixPath(tok(b),tok(c));
+  const ct=tok(c),alsoOk=new Set(all);
+  alsoOk.add(join(ct.filter((w,i)=>!(w===','&&/^(and|or)$/i.test(ct[i+1]||'')))));
+  const last=ct[ct.length-1];if(last==='.'||last==='!')alsoOk.add(join(rep(ct,ct.length-1,last==='.'?'!':'.')));
+  const sites=errorSites(c,b),near=i=>[...sites].some(k=>Math.abs(k-i)<=1);
+  const muts=shuffle(mutations(c,u));const first=muts.filter(m=>near(m.i)).map(m=>m.s),rest=muts.filter(m=>!near(m.i)).map(m=>m.s);
+  const pool=[b,...shuffle(path.slice(0,-1).map(st=>join(st.tokens))),...first,...rest];
+  const pick=[...new Set(pool)].filter(o=>!alsoOk.has(o)).slice(0,3);
+  return shuffle([c,...pick])}
+function diffHTML(c,b){const ct=tok(c),bt=tok(b);
+  // mark words in the correct sentence that are not matched in the broken one (LCS)
+  const m=ct.length,n=bt.length,L=Array.from({length:m+1},()=>Array(n+1).fill(0));
+  for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)L[i][j]=ct[i]===bt[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const keep=new Set();let i=0,j=0;while(i<m&&j<n){if(ct[i]===bt[j]){keep.add(i);i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+  return ct.map((w,k)=>{const h=keep.has(k)?esc(w):'<mark>'+esc(w)+'</mark>';return (k&&!isP(w)?' ':'')+h}).join('')}
+
+let P={};
+function startUnit(ui){const u=UNITS[ui];P={ui,u,right:0,wrong:0,order:[],last:-1};
+  $('#pTitle').textContent=u.title;$('#pTip').innerHTML=esc(pers(u.tip))+`<span class="std" style="display:block">Standards: ${stdCodes(u.id)}</span>`;$('#pDone').hidden=true;show('practice');
+  setMastery(getM()[u.id]||0,0);tally();stormBtn();loadItem()}
+function nextIndex(){if(!P.order.length){P.order=shuffle(P.u.items.map((_,k)=>k));if(P.order[P.order.length-1]===P.last&&P.order.length>1)P.order.unshift(P.order.pop())}const k=P.order.pop();P.last=k;return k}
+function loadItem(){const g=freshItem(P.u.items,'p:'+P.u.id);const b=pers(g[0]),cAll=pers(g[1]),c=alts(cAll)[0];P.b=b;P.c=c;
+  $('#pLeft').textContent=`Question ${P.right+P.wrong+1}`;$('#pQ').textContent=PROMPT(P.u);
+  $('#pFb').textContent='';$('#pFb').className='fb';$('#pFix').innerHTML='';$('#pNext').hidden=true;
+  const box=$('#pOpts');box.innerHTML='';
+  buildOptions(b,cAll,P.u).forEach(o=>{const btn=document.createElement('button');btn.className='opt';btn.textContent=o;btn.onclick=()=>answer(btn,o);box.appendChild(btn)});
+  window.scrollTo({top:0,behavior:'smooth'})}
+function setMastery(pct,delta){const t=$('#practice .mtrack'),d=$('#mDelta');const lit=Math.round(pct/10);
+  t.innerHTML=Array.from({length:10},(_,k)=>`<b class="${k<lit?'on':''}${k===lit-1?' head':''}"></b>`).join('');$('#mPct').textContent=pct+'%';
+  t.classList.remove('up','down');d.className='delta';
+  if(delta){void t.offsetWidth;t.classList.add(delta>0?'up':'down');d.classList.add(delta>0?'up':'down');d.textContent=(delta>0?'+':'−')+Math.abs(delta);
+    clearTimeout(P.mt);P.mt=setTimeout(()=>{t.classList.remove('up','down');d.className='delta'},1100)}
+  t.classList.toggle('full',pct>=100)}
+function tally(){$('#pTally').innerHTML=`<span class="g">✓ ${P.right}</span><span class="r">✗ ${P.wrong}</span>`}
+function stormBtn(){$('#pStorm').hidden=!getU()[P.u.id]}
+function answer(btn,o){const ok=o===P.c;
+  document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent===P.c)x.classList.add('right')});
+  if(!ok)btn.classList.add('wrong');
+  ok?P.right++:P.wrong++;tally();
+  const m=getM(),before=m[P.u.id]||0,after=Math.max(0,Math.min(100,before+(ok?MAST_UP:-MAST_DOWN)));m[P.u.id]=after;store.set('ggm_mastery',m);
+  setMastery(after,after-before);
+  const att=store.get('ggm_attempts',{});const a=att[P.u.id]||{right:0,wrong:0};ok?a.right++:a.wrong++;att[P.u.id]=a;store.set('ggm_attempts',att);
+  $('#pFb').className='fb '+(ok?'good':'bad');$('#pFb').textContent=ok?praise():'Not quite. Here is the fix:';
+  $('#pFix').innerHTML=diffHTML(P.c,P.b);
+  $('#pNext').textContent='Next question';$('#pNext').hidden=false;
+  const un=getU();
+  if(after>=100&&!un[P.u.id]){un[P.u.id]=true;store.set('ggm_unlocked',un);stormBtn();
+    setTimeout(()=>{$('#dMsg').textContent=`You filled the ${P.u.title} mastery bar. Its Sentence Storm is unlocked: ${stormRounds(P.u.id)} sentences, and your skill report goes to your teacher.`;$('#pDone').hidden=false},700)}}
+$('#pNext').onclick=()=>loadItem();
+$('#pStorm').onclick=()=>startArcade(P.ui);
+$('#dNext').onclick=()=>{$('#pDone').hidden=true;startArcade(P.ui)};
+$('#dKeep').onclick=()=>{$('#pDone').hidden=true;loadItem()};
+$('#dHome').onclick=()=>show('home');
+$('#pBack').onclick=()=>show('home');
+
+/* ================= placement check ================= */
+let PL=null;
+function startPlacement(){PL={i:0,res:{},streak:0,qs:PLACE_ORDER.map(id=>{const u=UNITS.find(x=>x.id===id),it=genItem(u.items[Math.floor(Math.random()*u.items.length)]);return{u,b:pers(it[0]),cAll:pers(it[1])}})};
+  show('place');plIntro()}
+function plProgress(){const n=PLACE_ORDER.length;$('#plBar').style.width=Math.round(PL.i/n*100)+'%';$('#plCount').textContent=PL.i<n?`${PL.i+1} of ${n}`:''}
+function plIntro(){plProgress();$('#plCount').textContent='';
+  $('#plBody').innerHTML=`<p class="left">Placement check</p><h2 class="q" style="font-size:26px">Let's find your starting point</h2>
+    <p style="color:var(--muted);line-height:1.5">One question for each grammar skill, starting easy and getting harder. There are no hints and no score, so just pick the sentence that looks right. If a few in a row feel too hard, the check ends early.</p>
+    <button class="primary" id="plGo">Start the check</button><button class="ghost" id="plSkip">Skip for now</button>`;
+  $('#plGo').onclick=plQuestion;$('#plSkip').onclick=()=>show('home')}
+function plQuestion(){const q=PL.qs[PL.i];plProgress();const c=alts(q.cAll)[0];
+  $('#plBody').innerHTML=`<p class="left">Question ${PL.i+1}</p><div class="q">${esc(PROMPT(q.u))}</div><div class="opts" id="plOpts"></div>`;
+  buildOptions(q.b,q.cAll,q.u).forEach(o=>{const btn=document.createElement('button');btn.className='opt';btn.textContent=o;
+    btn.onclick=()=>{document.querySelectorAll('#plOpts .opt').forEach(x=>x.disabled=true);btn.style.fontWeight='700';
+      const ok=o===c;PL.res[q.u.id]=ok;PL.streak=ok?0:PL.streak+1;PL.i++;
+      const stop=PL.streak>=3&&PL.i>=5;setTimeout(()=>{if(stop||PL.i>=PL.qs.length)plDone(stop);else plQuestion()},350)};
+    $('#plOpts').appendChild(btn)})}
+function plDone(stopped){PL.i=PLACE_ORDER.length;plProgress();
+  PLACE_ORDER.forEach(id=>{if(!(id in PL.res))PL.res[id]=null});
+  const start=PLACE_ORDER.find(id=>PL.res[id]!==true)||null;
+  // a right answer gives a head start on that skill's mastery bar
+  const m=getM();PLACE_ORDER.forEach(id=>{if(PL.res[id]===true)m[id]=Math.max(m[id]||0,60)});store.set('ggm_mastery',m);
+  store.set('ggm_place',{at:Date.now(),res:PL.res,start,stopped});
+  const right=Object.values(PL.res).filter(v=>v===true).length;const su=start&&UNITS.find(u=>u.id===start);
+  $('#plBody').innerHTML=`<p class="left">Placement results</p><h2 class="q" style="font-size:26px">${su?`Start with ${esc(su.title)}`:'Every skill looks strong'}</h2>
+    <p style="color:var(--muted);line-height:1.5">${right} of ${PLACE_ORDER.length} skills answered correctly${stopped?'. The check ended early once the questions got hard, which is exactly how it is supposed to work':''}. Skills you got right start with their mastery bar partly filled.</p>
+    <div class="plres">${PLACE_ORDER.map(id=>{const u=UNITS.find(x=>x.id===id),v=PL.res[id];return`<div><span>${esc(u.title)}</span><span class="${v===true?'y':v===false?'n':'s'}">${v===true?'Strong':v===false?'Practice':'Not reached'}</span></div>`}).join('')}</div>
+    ${su?`<button class="primary" id="plStart">Start ${esc(su.title)}</button>`:''}<button class="ghost" id="plHome">Back to home</button>`;
+  if(su)$('#plStart').onclick=()=>startUnit(UNITS.indexOf(su));$('#plHome').onclick=()=>show('home')}
+$('#plBack').onclick=()=>show('home');
+$('#placeBtn').onclick=()=>needMe(startPlacement);
+
+/* ================= progress report for adults ================= */
+function progressData(){const m=getM(),un=getU(),st=getS(),att=store.get('ggm_attempts',{}),pl=store.get('ggm_place',null);
+  const units=STRANDS.flatMap(([strand,ids])=>ids.map(id=>{const u=UNITS.find(x=>x.id===id),a=att[id]||{right:0,wrong:0},r=st[id]||null;
+    const status=r&&r.best>=Math.ceil(r.total*.8)?'Demonstrated':un[id]?'Mastered in practice':(a.right+a.wrong)?'In progress':(pl&&pl.res[id]===true)?'Strong on placement':m[id]?'In progress':'Not started';
+    return{id,strand,title:u.title,mastery:m[id]||0,right:a.right,wrong:a.wrong,acc:a.right+a.wrong?Math.round(a.right/(a.right+a.wrong)*100):null,storm:r,status,std:STD[id]||[],placed:pl?pl.res[id]:undefined}}));
+  return{name:fullName(),cls:store.get('ggm_class',''),pl,units}}
+function nextSteps(d){const out=[];const start=d.pl&&d.pl.start&&d.units.find(u=>u.id===d.pl.start);
+  const inprog=d.units.filter(u=>u.status==='In progress').sort((a,b)=>a.mastery-b.mastery);
+  const stormWeak=d.units.filter(u=>u.storm&&u.status!=='Demonstrated');
+  const ready=d.units.filter(u=>u.status==='Mastered in practice'&&!u.storm);
+  if(!d.pl)out.push('Take the placement check to find the best starting skill.');
+  if(start&&start.status!=='Demonstrated')out.push(`Work on ${start.title}, the first skill the placement check flagged.`);
+  inprog.slice(0,2).forEach(u=>out.push(`Keep practicing ${u.title} (mastery ${u.mastery}%${u.acc!=null?`, ${u.acc}% of practice answers right`:''}).`));
+  ready.slice(0,2).forEach(u=>out.push(`Play the ${u.title} Storm to show the skill in action.`));
+  stormWeak.slice(0,2).forEach(u=>out.push(`Retake the ${u.title} Storm (best so far ${u.storm.best} of ${u.storm.total}).`));
+  if(!out.length)out.push('Every skill is demonstrated. Try applying these skills in a longer piece of writing.');
+  return[...new Set(out)].slice(0,5)}
+function strengths(d){return d.units.filter(u=>u.status==='Demonstrated'||u.placed===true).map(u=>u.title)}
+function showReport(){const d=progressData(),demo=d.units.filter(u=>u.status==='Demonstrated'),mast=d.units.filter(u=>u.status==='Mastered in practice'||u.status==='Demonstrated'),started=d.units.filter(u=>u.status!=='Not started');
+  const pill=u=>`<span class="pill ${u.status==='Demonstrated'?'m':u.status==='Not started'?'x':'p'}">${u.status}</span>`;
+  const rows=STRANDS.map(([strand,ids])=>`<tr class="strand"><td colspan="5">${strand}</td></tr>`+d.units.filter(u=>u.strand===strand).map(u=>`<tr><td>${esc(u.title)}<small>${u.std.map(x=>x[0]).join(' · ')}</small></td><td>${pill(u)}</td><td class="n">${u.mastery}%</td><td class="n hide">${u.acc==null?'·':u.acc+'%'}</td><td class="n">${u.storm?u.storm.best+'/'+u.storm.total:'·'}</td></tr>`).join('')).join('');
+  const stdDone=[...new Map(demo.flatMap(u=>u.std).map(x=>[x[0],x])).values()],stdWork=[...new Map(d.units.filter(u=>u.status!=='Demonstrated'&&u.status!=='Not started').flatMap(u=>u.std).map(x=>[x[0],x])).values()].filter(x=>!stdDone.some(y=>y[0]===x[0]));
+  const str=strengths(d);
+  $('#rpBody').innerHTML=`<p class="left">GrammaGo progress report</p><h2>${esc(d.name||'Student')}</h2>
+    <p class="meta">${d.cls?'Class '+esc(d.cls)+' · ':''}${new Date().toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'})}</p>
+    <div class="kpis"><div><b>${demo.length}</b><span>skills demonstrated in a Storm</span></div><div><b>${mast.length}</b><span>skills mastered in practice</span></div><div><b>${started.length}/${d.units.length}</b><span>skills started</span></div></div>
+    <h3>Placement</h3><p>${d.pl?`Checked ${new Date(d.pl.at).toLocaleDateString()}. ${Object.values(d.pl.res).filter(v=>v===true).length} of ${PLACE_ORDER.length} skills answered correctly. ${d.pl.start?'Recommended starting skill: <b>'+esc(UNITS.find(u=>u.id===d.pl.start).title)+'</b>.':'No gaps found.'}`:'Not taken yet.'}</p>
+    <h3>Strengths</h3><p>${str.length?esc(str.join(', '))+'.':'Not enough work yet to name strengths.'}</p>
+    <h3>Next steps</h3><ul>${nextSteps(d).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <h3>Skills</h3><table class="rtable"><thead><tr><th>Skill and standards</th><th>Status</th><th class="n">Mastery</th><th class="n hide">Practice</th><th class="n">Storm</th></tr></thead><tbody>${rows}</tbody></table>
+    <h3>Standards</h3><p><b>Demonstrated:</b> ${stdDone.length?stdDone.map(x=>esc(x[0]+' ('+x[1]+')')).join('; '):'none yet'}.</p><p><b>In progress:</b> ${stdWork.length?stdWork.map(x=>esc(x[0]+' ('+x[1]+')')).join('; '):'none'}.</p>
+    <button class="primary" id="rpSend">Send to teacher</button><button class="ghost" id="rpCopy">Copy report</button>
+    <p class="note">Mastery rises with right answers and falls with misses. A skill counts as demonstrated when the student fixes at least 80% of the sentences in its Sentence Storm. Standards are Common Core Language and Writing standards (Arizona uses the same standards). Practice and Storm results are saved on this device.</p>`;
+  $('#rpCopy').onclick=()=>navigator.clipboard.writeText(reportAll(d)).then(()=>toast('Report copied.'),()=>toast('Copy was blocked. Try again.'));
+  $('#rpSend').onclick=()=>handoff('ayh.bridge.hub',{type:'grammago-progress',report:d},'Progress report queued for the teacher.');
+  show('report')}
+function reportAll(d){const L=[`GrammaGo progress report: ${d.name||'Student'}${d.cls?' (Class '+d.cls+')':''}`,`Date: ${new Date().toLocaleDateString()}`,''];
+  L.push('PLACEMENT',d.pl?`  ${Object.values(d.pl.res).filter(v=>v===true).length} of ${PLACE_ORDER.length} correct. Start: ${d.pl.start?UNITS.find(u=>u.id===d.pl.start).title:'no gaps found'}`:'  Not taken','');
+  L.push('NEXT STEPS',...nextSteps(d).map(x=>'  - '+x),'');
+  STRANDS.forEach(([strand])=>{L.push(strand.toUpperCase());d.units.filter(u=>u.strand===strand).forEach(u=>L.push(`  ${u.title}: ${u.status}, mastery ${u.mastery}%${u.acc!=null?', practice '+u.acc+'% right':''}${u.storm?', Storm best '+u.storm.best+'/'+u.storm.total:''} [${u.std.map(x=>x[0]).join(', ')}]`));L.push('')});
+  return L.join('\n')}
+$('#reportBtn').onclick=()=>showReport();
+const stop=f=>e=>{e.preventDefault();f()};
+$('#navPlace').onclick=stop(()=>needMe(startPlacement));$('#heroPlace').onclick=()=>needMe(startPlacement);$('#footPlace').onclick=stop(()=>needMe(startPlacement));
+$('#navReport').onclick=stop(showReport);$('#footReport').onclick=stop(showReport);$('#footInfo').onclick=stop(()=>openMe(null,false));$('#footCheck').onclick=stop(showContentCheck);
+$('#rpBack').onclick=()=>show('home');
+
+/* ================= arcade ================= */
+const A={active:false};
+const cv=$('#cv'),ctx=cv.getContext('2d');
+const FONT='700 17px Figtree,ui-sans-serif,system-ui,sans-serif';
+const M=12,LH=52,PH=34,GAP=12,TOP=74;
+let STARS=[];
+// game colors (bright, for the dark space background)
+const PXF='12px "Press Start 2P",ui-monospace,monospace';
+let SHROOMS=[];
+const NEON={cap:'#ffd166',low:'#5ad1ff',erase:'#ff6b81',swap:'#6ef3a5',punct:'#d68cff'};
+const GLYPHS='ΣΞΨΔλЖЯЮфψξΩϞϟΛΠ';
+function resize(){const r=$('#stage').getBoundingClientRect();if(!r.width)return;A.W=r.width;A.H=r.height;const dpr=window.devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  STARS=Array.from({length:90},()=>({x:Math.random()*A.W,y:Math.random()*A.H,z:Math.random()}));
+  // a field of pixel mushrooms, a nod to the arcade classic (decoration only, they never block shots)
+  SHROOMS=Array.from({length:Math.round(A.W/42)},()=>({x:20+Math.random()*(A.W-40),y:TOP+150+Math.random()*Math.max(40,A.H-124-TOP-190),c:['#d68cff','#59f3d0','#ff6b81','#ffd166'][Math.floor(Math.random()*4)]}));
+  if(A.tokens)layout();if(A.cx==null||A.cx>A.W){A.cx=A.tx=A.W/2}}
+window.addEventListener('resize',()=>{if(A.active)resize()});
+// re-measure once the web font arrives so word widths match what is drawn
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(A.tokens)layout()});
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const dangerY=()=>A.H-124;
+const stormRounds=id=>(UNITS.find(u=>u.id===id)||{}).mixed?8:5;
+const SKILLS={caps:'Capital letters',ends:'End marks',commas:'Commas',words:'Word choice',extra:'Extra words and marks',semis:'Semicolons and colons'};
+const skillOf=(tool,ammo)=>tool==='cap'||tool==='low'?'caps':tool==='swap'?'words':tool==='erase'?'extra':ammo===','?'commas':ammo===';'||ammo===':'?'semis':'ends';
+// a single-skill unit reports under its own name; mixed units break results down by tool
+const skillKey=(tool,ammo)=>A.unit&&!A.unit.mixed?A.unit.id:skillOf(tool,ammo);
+const skillLabel=k=>SKILLS[k]||(UNITS.find(u=>u.id===k)||{}).title||k;
+
+function startArcade(ui){
+  const u=UNITS[ui];A.ui=ui;A.unit=u;A.tools=u.tools;A.ammoList=u.ammo||['.',',','?','!'];A.rounds=stormRounds(u.id);
+  A.sel={tool:u.tools[0],ammo:A.ammoList[0]};
+  A.upd=toolbar($('#aTools'),u.tools,A.ammoList,A.sel,()=>{},NEON);
+  $('#aTitle').textContent='Storm: '+u.title;
+  show('arcade');
+  Object.assign(A,{stats:{},round:0,score:0,lives:3,level:0,combo:1,misses:0,bullets:[],parts:[],log:[],pool:shuffle((STORM_U[u.id]||STORM).slice()),running:false,paused:false,t:0,cool:0,pendingFire:false,tokens:null});
+  A.cx=A.tx=A.W/2;
+  overlay('start');
+}
+const stat=k=>A.stats[k]||(A.stats[k]={hit:0,left:0,misfire:0});
+function nextSentence(){
+  if(A.round>=A.rounds){gameOver();return}
+  A.round++;
+  const [b0,c0]=freshItem(STORM_U[A.unit.id]||STORM,'s:'+A.unit.id),b=pers(b0),cs=alts(pers(c0));A.orig=b;A.correct=cs[0];A.tokens=tok(b);A.targets=cs.map(tok);A.target=A.targets[0];A.flash={};
+  A.gx=M;A.gy=TOP;A.dir=1;layout();A.mult=1+A.level*.09;A.bullets=[];
+  // words fly in from scattered points and lock into formation
+  A.state='assemble';A.asm=0;const lastLine=A.items.length?A.items[A.items.length-1].line:0;
+  // each pod drops straight down into its own slot; lower rows land first so no two pods ever cross
+  A.order=A.items.map((it,i)=>(lastLine-it.line)*40+A.items.filter((x,k)=>k<i&&x.line===it.line).length);
+  const rank=[...A.order].sort((a,b)=>a-b);A.order=A.order.map(o=>rank.indexOf(o));A.from=A.items.map(()=>({dy:-(A.H*.6+80)}));
+}
+function layout(){
+  ctx.font=FONT;const maxW=A.W-2*M;let x=0,line=0,gw=0;
+  A.items=[];
+  for(const t of A.tokens){const w=Math.max(30,ctx.measureText(t).width+(isP(t)?14:22));
+    if(x>0&&x+w>maxW){line++;x=0;
+      // keep a punctuation mark on the same line as the word before it
+      const prev=A.items[A.items.length-1];if(isP(t)&&prev&&prev.x>0){prev.line=line;prev.x=0;x=prev.w+GAP}}
+    A.items.push({t,x,line,w});x+=w+GAP}
+  A.items.forEach(it=>gw=Math.max(gw,it.x+it.w));
+  A.gw=gw;A.gh=line*LH+PH;if(A.gx+A.gw>A.W-M)A.gx=Math.max(M,A.W-M-A.gw);
+}
+const bob=i=>Math.sin(A.t*4.2+i*.85)*3;
+const ease=t=>1-Math.pow(1-t,3);
+const prog=i=>A.state==='assemble'?Math.max(0,Math.min(1,(A.asm-(A.order?A.order[i]:i)*.06)/.9)):1;
+function rectOf(i){const it=A.items[i];let x=A.gx+it.x,y=A.gy+it.line*LH+bob(i);
+  const p=prog(i);if(p<1&&A.from&&A.from[i]){y+=A.from[i].dy*(1-ease(p))}
+  return{x,y,w:it.w,h:PH,p}}
+
+// the word under the player's finger, so a shot can reach a word hidden behind another row
+function wordAt(px,py){if(!A.items)return null;for(let i=A.items.length-1;i>=0;i--){const R=rectOf(i);if(px>=R.x-6&&px<=R.x+R.w+6&&py>=R.y-8&&py<=R.y+PH+8)return{i,t:A.items[i].t}}return null}
+function lockIndex(L){if(!L)return -1;if(A.items[L.i]&&A.items[L.i].t===L.t)return L.i;return A.items.findIndex(it=>it.t===L.t)}
+function fire(){A.bullets.push({x:A.cx,y:A.H-62,tool:A.sel.tool,ammo:A.sel.ammo,lock:A.aim||null});A.aim=null;A.cool=.22}
+function hit(i,b){
+  const R=rectOf(i),cx=R.x+R.w/2,cy=R.y+PH/2;
+  const pos=b.tool==='punct'?i+1:i;const r=shoot(A.tokens,A.targets,b.tool,pos,b.ammo,i);
+  if(r.ok){stat(skillKey(b.tool,b.ammo)).hit++;A.tokens=r.tokens;layout();const pts=100*A.combo;A.score+=pts;burst(cx,cy,NEON[b.tool],16);floatText(cx,cy,'+'+pts,NEON[b.tool]);A.combo=Math.min(A.combo+1,5);
+    if(r.dist===0)fixed()}
+  else{stat(skillKey(b.tool,b.ammo)).misfire++;A.flash[i]=.45;A.combo=1;A.misses++;A.gy+=12;floatText(cx,cy,r.reason==='none'?'no effect':'miss!','#ff6b81')}
+}
+function fixed(){A.state='fixed';A.timer=1.7;A.score+=500;A.level++;A.log.push({ok:true,o:A.orig,c:A.correct});
+  A.items.forEach((_,i)=>{const R=rectOf(i);burst(R.x+R.w/2,R.y+PH/2,'#6ef3a5',8)})}
+function escaped(){const d=dists(A.tokens,A.targets),near=A.targets[d.indexOf(Math.min(...d))];fixPath(A.tokens,near).forEach(st=>stat(skillKey(st.tool,st.ammo)).left++);A.state='escaped';A.timer=2.8;A.combo=1;A.log.push({ok:false,o:A.orig,c:A.correct})}
+function burst(x,y,c,n){for(let k=0;k<n;k++){const a=Math.random()*6.28,s=60+Math.random()*180;A.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.6+Math.random()*.4,c})}}
+function floatText(x,y,txt,c){A.parts.push({x,y,vx:0,vy:-50,life:1,c,txt})}
+
+function update(dt){
+  A.t+=dt;
+  for(const st of STARS){st.y+=(20+st.z*90)*dt;if(st.y>A.H){st.y=-2;st.x=Math.random()*A.W}}
+  if(A.tokens)layout();
+  if(A.state==='assemble'){A.asm+=dt*1.1;if(A.asm>=.9+A.items.length*.06)A.state='play'}
+  else if(A.state==='play'){
+    const range=A.W-2*M-A.gw,sp=46*A.mult;
+    if(range>30){A.gx+=A.dir*sp*dt;
+      if(A.gx>M+range){A.gx=M+range;A.dir=-1;A.gy+=14*A.mult}
+      if(A.gx<M){A.gx=M;A.dir=1;A.gy+=14*A.mult}}
+    A.gy+=6.5*A.mult*dt;
+    if(A.gy+A.gh>dangerY())escaped();
+  }else{A.timer-=dt;if(A.timer<=0)nextSentence()}
+  for(const k in A.flash){A.flash[k]-=dt;if(A.flash[k]<=0)delete A.flash[k]}
+  // cannon
+  if(keys.l)A.tx=Math.max(24,A.cx-40);if(keys.r)A.tx=Math.min(A.W-24,A.cx+40);
+  const cs=560*dt,d=A.tx-A.cx;A.cx+=Math.abs(d)<cs?d:Math.sign(d)*cs;A.cool-=dt;
+  if(A.pendingFire&&Math.abs(A.tx-A.cx)<2&&A.cool<=0){A.pendingFire=false;if(A.state==='play'||A.state==='assemble')fire()}
+  // bullets
+  for(const b of A.bullets){b.y-=820*dt;if(b.y<0)b.dead=true;
+    if(A.state!=='play'||b.dead)continue;
+    // a shot aimed at a tapped word steers to it and passes over any words in front
+    const li=lockIndex(b.lock);
+    if(li>=0){const R=rectOf(li),cx=R.x+R.w/2,d=cx-b.x,st=900*dt;b.x+=Math.abs(d)<st?d:Math.sign(d)*st;
+      if(b.y<=R.y+PH){b.dead=true;hit(li,b)}continue}
+    b.lock=null;
+    // otherwise the shot hits the nearest word above it (the lowest row first)
+    let best=-1,by=-1;for(let i=0;i<A.items.length;i++){const R=rectOf(i);if(b.x>=R.x-4&&b.x<=R.x+R.w+4&&b.y>=R.y&&b.y<=R.y+PH&&R.y>by){best=i;by=R.y}}
+    if(best>=0){b.dead=true;hit(best,b)}}
+  A.bullets=A.bullets.filter(b=>!b.dead);
+  for(const p of A.parts){p.x+=p.vx*dt;p.y+=p.vy*dt;if(!p.txt){p.vx*=.96;p.vy=p.vy*.96+120*dt}p.life-=dt}
+  A.parts=A.parts.filter(p=>p.life>0);
+}
+function cham(x,y,w,h,c){ctx.beginPath();ctx.moveTo(x+c,y);ctx.lineTo(x+w-c,y);ctx.lineTo(x+w,y+c);ctx.lineTo(x+w,y+h-c);ctx.lineTo(x+w-c,y+h);ctx.lineTo(x+c,y+h);ctx.lineTo(x,y+h-c);ctx.lineTo(x,y+c);ctx.closePath()}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function wrap(text,maxW){const words=text.split(' '),lines=[];let cur='';for(const w of words){const t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t}if(cur)lines.push(cur);
+  // avoid a lonely last word
+  if(lines.length>1&&lines[lines.length-1].split(' ').length===1){const prev=lines[lines.length-2].split(' ');if(prev.length>2){const mv=prev.pop();lines[lines.length-2]=prev.join(' ');lines[lines.length-1]=mv+' '+lines[lines.length-1]}}
+  return lines}
+function draw(){
+  const W=A.W,H=A.H;if(!W)return;
+  // deep space
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#060914');g.addColorStop(1,'#121a3a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const neb=ctx.createRadialGradient(W*.75,H*.25,10,W*.75,H*.25,W*.8);neb.addColorStop(0,'#3b2a7a33');neb.addColorStop(1,'#0000');ctx.fillStyle=neb;ctx.fillRect(0,0,W,H);
+  for(const st of STARS){ctx.globalAlpha=.25+st.z*.6;ctx.fillStyle='#cfe3ff';const r=.6+st.z*1.4;ctx.fillRect(st.x,st.y,r,r*(1+st.z*2))}ctx.globalAlpha=1;
+  // mushrooms
+  const P=4;const MUSH=['.XXXX.','XXXXXX','XX..XX','..XX..','..XX..'];
+  for(const m of SHROOMS){ctx.globalAlpha=.22;MUSH.forEach((row,ry)=>[...row].forEach((ch,rx)=>{if(ch==='X'){ctx.fillStyle=ry<3?m.c:'#efe2bf';ctx.fillRect(Math.round(m.x+(rx-3)*P),Math.round(m.y+ry*P),P,P)}}))}ctx.globalAlpha=1;
+  // shield line
+  const dy=dangerY();ctx.strokeStyle='#ff6b81';ctx.globalAlpha=.35+.15*Math.sin(A.t*3);ctx.lineWidth=2;ctx.setLineDash([3,7]);ctx.beginPath();ctx.moveTo(0,dy);ctx.lineTo(W,dy);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+  const sh=ctx.createLinearGradient(0,dy,0,dy+30);sh.addColorStop(0,'#ff6b8122');sh.addColorStop(1,'#ff6b8100');ctx.fillStyle=sh;ctx.fillRect(0,dy,W,30);
+  // HUD
+  ctx.font=PXF;ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle='#ffd166';ctx.fillText(String(A.score||0).padStart(6,'0'),14,22);
+  ctx.textAlign='right';ctx.fillStyle='#d68cff';ctx.fillText(A.round?`WAVE ${A.round}/${A.rounds}`:'',W-14,22);
+  if(A.tokens){ctx.textAlign='center';ctx.fillStyle='#59f3d0';const left=distMin(A.tokens,A.targets);
+    ctx.font='10px "Press Start 2P",monospace';ctx.fillText(A.state==='play'?`FIXES ${left}${A.combo>1?'  x'+A.combo:''}`:A.state==='assemble'?'INCOMING':'',W/2,44)}
+  ctx.font=FONT;
+  // the sentence: tethered pods, glyphs decode into letters as they lock in
+  if(A.tokens&&A.state!=='escaped'){
+    const done=A.state==='fixed',R=A.items.map((_,i)=>rectOf(i));
+    ctx.lineWidth=2;
+    for(let i=0;i<R.length-1;i++){const a=R[i],c=R[i+1];if(A.items[i].line!==A.items[i+1].line||a.p<1||c.p<1)continue;
+      const x1=a.x+a.w,y1=a.y+PH/2,x2=c.x,y2=c.y+PH/2;ctx.strokeStyle=done?'#6ef3a5aa':'#59f3d077';ctx.beginPath();ctx.moveTo(x1,y1);ctx.quadraticCurveTo((x1+x2)/2,(y1+y2)/2+6*Math.sin(A.t*5+i),x2,y2);ctx.stroke()}
+    A.items.forEach((it,i)=>{const r=R[i],fl=A.flash[i],p=isP(it.t);
+      const edge=done?'#6ef3a5':fl?'#ff6b81':p?'#d68cff':'#59f3d0';
+      ctx.save();ctx.shadowColor=edge;ctx.shadowBlur=done||fl?18:10;
+      const fill=ctx.createLinearGradient(0,r.y,0,r.y+PH);fill.addColorStop(0,fl?'#4a1626':'#1d2b52');fill.addColorStop(1,fl?'#2a0d18':'#111a36');
+      ctx.fillStyle=fill;cham(r.x,r.y,r.w,PH,7);ctx.fill();ctx.shadowBlur=0;
+      ctx.globalAlpha=.9;ctx.lineWidth=1.5;ctx.strokeStyle=edge;ctx.stroke();ctx.restore();
+      // text: alien glyphs until the pod locks in
+      let txt=it.t;if(r.p<.85&&!p){txt=Array.from(it.t,(ch,k)=>GLYPHS[(k*7+i*3+Math.floor(A.t*14))%GLYPHS.length]).join('')}
+      ctx.fillStyle=done?'#b9ffd6':p?'#efc8ff':'#e8fbff';ctx.textAlign='center';ctx.fillText(txt,r.x+r.w/2,r.y+PH/2+1);
+      if(i===0){// head: antennae and eyes
+        ctx.strokeStyle='#59f3d0';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(r.x+10,r.y+2);ctx.quadraticCurveTo(r.x+2,r.y-10,r.x-3,r.y-13);ctx.moveTo(r.x+18,r.y+2);ctx.quadraticCurveTo(r.x+18,r.y-12,r.x+14,r.y-16);ctx.stroke();
+        ctx.fillStyle='#ffd166';ctx.shadowColor='#ffd166';ctx.shadowBlur=8;ctx.beginPath();ctx.arc(r.x-3,r.y-13,2.6,0,7);ctx.arc(r.x+14,r.y-16,2.6,0,7);ctx.fill();ctx.shadowBlur=0}
+    });
+  }
+  // banners
+  if(A.state==='fixed'||A.state==='escaped'){
+    const ok=A.state==='fixed';ctx.textAlign='center';ctx.font='22px "Press Start 2P",monospace';ctx.fillStyle=ok?'#6ef3a5':'#ff6b81';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=16;
+    ctx.fillText(ok?'FIXED +500':'GOT AWAY!',W/2,H*.42);ctx.shadowBlur=0;
+    if(!ok){ctx.font=FONT;ctx.fillStyle='#9fb3d9';ctx.fillText('It should read:',W/2,H*.42+38);ctx.fillStyle='#e8eefc';wrap(A.correct,W-40).forEach((l,k)=>ctx.fillText(l,W/2,H*.42+66+k*24))}
+    ctx.font=FONT;
+  }
+  // plasma bolts
+  for(const b of A.bullets){const c=NEON[b.tool];const tr=ctx.createLinearGradient(0,b.y,0,b.y+34);tr.addColorStop(0,c);tr.addColorStop(1,c+'00');
+    ctx.fillStyle=tr;ctx.fillRect(b.x-3,b.y,6,34);
+    ctx.fillStyle=c;ctx.shadowColor=c;ctx.shadowBlur=16;ctx.beginPath();ctx.ellipse(b.x,b.y,8,11,0,0,7);ctx.fill();ctx.shadowBlur=0;
+    ctx.fillStyle='#0b1024';ctx.textAlign='center';ctx.font='900 12px Figtree,system-ui,sans-serif';ctx.fillText(b.tool==='punct'?b.ammo:TOOLS[b.tool].glyph,b.x,b.y+1)}
+  // particles
+  ctx.font=FONT;for(const p of A.parts){ctx.globalAlpha=Math.min(1,p.life*1.5);ctx.fillStyle=p.c;if(p.txt){ctx.textAlign='center';ctx.fillText(p.txt,p.x,p.y)}else{ctx.shadowColor=p.c;ctx.shadowBlur=6;ctx.fillRect(p.x-2,p.y-2,4,4);ctx.shadowBlur=0}}ctx.globalAlpha=1;
+  // starfighter
+  if(A.cx!=null){const c=NEON[A.sel.tool],x=A.cx,y=H-46;
+    if(Math.abs(A.tx-A.cx)>3){ctx.globalAlpha=.3;ctx.strokeStyle=c;ctx.setLineDash([2,6]);ctx.beginPath();ctx.moveTo(A.tx,H-80);ctx.lineTo(A.tx,dangerY()+6);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1}
+    // engine flames
+    const fl=8+Math.random()*7;ctx.fillStyle='#ffb347';ctx.shadowColor='#ff8c42';ctx.shadowBlur=14;
+    [-11,11].forEach(o=>{ctx.beginPath();ctx.moveTo(x+o-4,y+16);ctx.lineTo(x+o,y+16+fl);ctx.lineTo(x+o+4,y+16);ctx.fill()});ctx.shadowBlur=0;
+    // hull
+    const hull=ctx.createLinearGradient(x-30,0,x+30,0);hull.addColorStop(0,'#2a3866');hull.addColorStop(.5,'#c9d6f2');hull.addColorStop(1,'#2a3866');
+    ctx.fillStyle=hull;ctx.beginPath();ctx.moveTo(x,y-30);ctx.lineTo(x+9,y-6);ctx.lineTo(x+32,y+10);ctx.lineTo(x+30,y+16);ctx.lineTo(x+9,y+12);ctx.lineTo(x,y+18);ctx.lineTo(x-9,y+12);ctx.lineTo(x-30,y+16);ctx.lineTo(x-32,y+10);ctx.lineTo(x-9,y-6);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='#0b1024';ctx.lineWidth=1;ctx.stroke();
+    // wing lights and energy core in the tool's color
+    ctx.fillStyle=c;ctx.shadowColor=c;ctx.shadowBlur=12;ctx.fillRect(x-31,y+9,5,3);ctx.fillRect(x+26,y+9,5,3);
+    ctx.beginPath();ctx.ellipse(x,y-4,7,10,0,0,7);ctx.fill();ctx.shadowBlur=0;
+    ctx.fillStyle='#0b1024';ctx.textAlign='center';ctx.font='900 11px Figtree,system-ui,sans-serif';ctx.fillText(A.sel.tool==='punct'?A.sel.ammo:TOOLS[A.sel.tool].glyph,x,y-3);
+    ctx.fillStyle=c;ctx.font='800 10px Figtree,system-ui,sans-serif';ctx.fillText(TOOLS[A.sel.tool].name.toUpperCase(),x,y+34);
+  }
+}
+function loop(ts){if(!A.active)return;const dt=Math.min(.05,(ts-(A.last||ts))/1000);A.last=ts;if(A.running&&!A.paused)update(dt);draw();requestAnimationFrame(loop)}
+
+// input
+const keys={};
+cv.addEventListener('pointerdown',e=>{if(!A.running||A.paused)return;const r=cv.getBoundingClientRect();A.drag=true;A.px=e.clientX-r.left;A.py=e.clientY-r.top;A.tx=Math.max(24,Math.min(A.W-24,A.px));cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!A.drag)return;const r=cv.getBoundingClientRect();A.px=e.clientX-r.left;A.py=e.clientY-r.top;A.tx=Math.max(24,Math.min(A.W-24,A.px))});
+cv.addEventListener('pointerup',()=>{if(A.drag){A.drag=false;A.aim=wordAt(A.px,A.py);A.pendingFire=true}});
+window.addEventListener('keydown',e=>{if(!A.active||!A.running)return;
+  const map={'1':'cap','2':'low','3':'erase','4':'swap'};
+  if(e.key==='ArrowLeft'||e.key==='a')keys.l=true;else if(e.key==='ArrowRight'||e.key==='d')keys.r=true;
+  else if(e.key===' '){e.preventDefault();A.tx=A.cx;A.aim=null;A.pendingFire=true}
+  else if(map[e.key]&&A.tools.includes(map[e.key])){A.sel.tool=map[e.key];A.upd()}
+  else if(A.tools.includes('punct')&&A.ammoList.includes(e.key)){A.sel.tool='punct';A.sel.ammo=e.key;A.upd()}
+  else if(e.key==='p'||e.key==='Escape')togglePause()});
+window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a'){keys.l=false;A.tx=A.cx}if(e.key==='ArrowRight'||e.key==='d'){keys.r=false;A.tx=A.cx}});
+
+function overlay(kind){
+  const o=$('#aOverlay');o.hidden=false;setTimeout(()=>o.scrollTop=0,0);
+  if(kind==='start'){const BRIEF={cap:['#a87d2a','A','Capitalizer: gives a word a capital letter'],low:['#3f7a99','a','Shrinker: takes a capital letter away'],erase:['#b5473a','✕','Eraser: removes an extra word or mark'],swap:['#4f8a5b','⇄',"Swapper: trades a wrong word (their, there, they're)"],punct:['#8a5a83',A.ammoList.join(''),'Punctuator: adds a mark after a word, or replaces a wrong mark']};
+    o.innerHTML=`<div class="ocard"><p class="kbd" style="margin:0;color:var(--accent);font-weight:700">${esc(A.unit.title)} · Skill check</p><h2>Sentence Storm</h2><ul>
+    <li>A broken sentence wiggles down toward you. Fix every mistake before it crosses the red line.</li>
+    <li>Pick a tool below, then tap the word you want to fix. Your shot flies straight to that word, even if another row is in front of it.</li>
+    <li>${A.rounds} sentences. A sentence that crosses the line counts as missed.</li>
+    <li>Wrong shots pull the sentence closer and reset your combo.</li>
+    ${A.tools.includes('punct')?'<li>The Punctuator drops its mark right after the word it hits, or swaps out a wrong mark. End marks capitalize the next word for you.</li>':''}</ul>
+    <div class="briefing">${A.tools.map(t=>`<b style="--c:${BRIEF[t][0]}">${BRIEF[t][1]}</b><span>${BRIEF[t][2]}</span>`).join('')}</div>
+    <p class="kbd">Keyboard: ← → move · space fire · number keys pick tools · type a punctuation mark to load it · P pause</p>
+    <p class="kbd" style="font-size:14px;color:var(--ink)">Playing as <b>${esc(fullName())}</b>${store.get('ggm_class','')?' · Class '+esc(store.get('ggm_class','')):''}</p>
+    <button class="primary" id="go">Start</button></div>`;
+    $('#go').onclick=()=>{A.name=fullName();A.cls=store.get('ggm_class','');o.hidden=true;A.running=true;A.started=new Date();nextSentence()}}
+  else if(kind==='pause'){o.innerHTML=`<div class="ocard"><h2>Paused</h2><button class="primary" id="res">Resume</button><button class="ghost" id="quit">Quit to units</button></div>`;
+    $('#res').onclick=togglePause;$('#quit').onclick=()=>{A.running=false;show('home')}}
+  else if(kind==='over'){const best=Math.max(store.get('ggm_best',0),A.score);store.set('ggm_best',best);
+    const fixedN=A.log.filter(l=>l.ok).length;const st=getS();const prev=st[A.unit.id];st[A.unit.id]={best:Math.max(prev?prev.best:0,fixedN),last:fixedN,total:A.log.length,at:Date.now(),tries:(prev&&prev.tries||0)+1};store.set('ggm_storm',st);
+    const rows=Object.keys(A.stats).map(k=>{const st=A.stats[k],tot=st.hit+st.left,pct=tot?Math.round(st.hit/tot*100):0,col=pct>=80?'#4f8a5b':pct>=50?'#a87d2a':'#b5473a';
+      return `<div class="skill"><div class="row"><span>${esc(skillLabel(k))}</span><span style="color:${col}">${pct}%</span></div><div class="meter"><i style="width:${pct}%;background:${col}"></i></div><small>Fixed ${st.hit} of ${tot}${st.misfire?` · ${st.misfire} wrong shot${st.misfire===1?'':'s'}`:''}</small></div>`}).join('');
+    o.innerHTML=`<div class="ocard"><p class="kbd" style="margin:0;color:var(--accent);font-weight:700">${esc(A.unit.title)}</p><h2>Skill report</h2><div class="score">${fixedN} / ${A.log.length}</div><p style="color:var(--muted)">sentences fixed · score ${A.score} · best ${best}</p>
+      <div class="report">${rows}</div>
+      <div class="review">${A.log.map(l=>`<div>${l.ok?'✅':'❌'} <span class="o">${esc(l.o)}</span><br>${esc(l.c)}</div>`).join('')}</div>
+      <div class="send"><h3>Send your report</h3>
+        <button class="sbtn" id="toHub" style="--c:#a87d2a"><b>✉</b><span>Send to my teacher<small>${A.cls?'Class '+esc(A.cls)+' · ':''}Teacher Hub gradebook</small></span></button>
+        <button class="sbtn" id="copyRep" style="--c:#77726a"><b>⧉</b><span>Copy report<small>Paste into email or your LMS</small></span></button>
+        <h3>Keep practicing in other apps</h3>
+        <button class="sbtn" id="toNotekin" style="--c:#3f7a99"><b>N</b><span>Notekin flashcards<small>A card for every sentence that got away</small></span></button>
+        <button class="sbtn" id="toSnap" style="--c:#4f8a5b"><b>S</b><span>KeepMe care task<small>Feed your creature by practicing your weakest skill</small></span></button>
+      </div>
+      <button class="primary" id="again">Retake</button><button class="ghost" id="fullRep">Full progress report</button><button class="ghost" id="quit">Back to units</button></div>`;
+    $('#fullRep').onclick=()=>{A.running=false;showReport()};
+    A.report=buildReport();
+    $('#toHub').onclick=()=>handoff('ayh.bridge.hub',{type:'grammar-report',report:A.report},'Report queued for your teacher.');
+    $('#copyRep').onclick=()=>{navigator.clipboard.writeText(reportText(A.report)).then(()=>toast('Report copied.'),()=>toast('Copy was blocked. Try again.'))};
+    $('#toNotekin').onclick=()=>{const cards=A.log.filter(l=>!l.ok).map(l=>({front:'Fix it: '+l.o,back:l.c}));if(!cards.length){toast('Nothing got away, so no cards needed!');return}handoff('ayh.notekin.handoff',{target:'notekin',title:'Grammar fixes',cards},`${cards.length} card${cards.length===1?'':'s'} queued for Notekin.`)};
+    $('#toSnap').onclick=()=>{const weak=A.report.skills.slice().sort((a,b)=>a.pct-b.pct)[0];handoff('ayh.notekin.handoff',{target:'snapgap',task:`Practice ${weak?weak.skill.toLowerCase():'grammar'}: fix 5 sentences`},'Care task queued for KeepMe.')};
+    $('#again').onclick=()=>startArcade(A.ui);$('#quit').onclick=()=>show('home')}
+}
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function buildReport(){
+  const m=getM(),att=store.get('ggm_attempts',{})[A.unit.id]||{right:0,wrong:0};
+  return{app:'grammago',student:A.name||'Student',classCode:A.cls||'',date:(A.started||new Date()).toISOString(),unit:A.unit.title,standards:stdCodes(A.unit.id),
+    practice:{mastery:m[A.unit.id]||0,right:att.right,wrong:att.wrong},
+    storm:{fixed:A.log.filter(l=>l.ok).length,total:A.log.length,score:A.score,wrongShots:A.misses},
+    skills:Object.keys(A.stats).map(k=>{const st=A.stats[k],tot=st.hit+st.left;return{skill:skillLabel(k),fixed:st.hit,of:tot,pct:tot?Math.round(st.hit/tot*100):0,wrongShots:st.misfire}}),
+    sentences:A.log.map(l=>({given:l.o,correct:l.c,fixed:l.ok}))}}
+function reportText(r){const d=new Date(r.date);
+  return [`GrammaGo report: ${r.student}${r.classCode?' ('+r.classCode+')':''}`,`Unit: ${r.unit}`,`Standards: ${r.standards}`,`Date: ${d.toLocaleDateString()} ${d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}`,'',
+  `PRACTICE: mastery ${r.practice.mastery}%, ${r.practice.right} right and ${r.practice.wrong} missed`,'',
+  `SENTENCE STORM: ${r.storm.fixed} of ${r.storm.total} sentences fixed, ${r.storm.wrongShots} wrong shots`,
+  ...r.skills.map(s=>`  ${s.skill}: ${s.pct}% (fixed ${s.fixed} of ${s.of})`),'',
+  'SENTENCES',...r.sentences.map(x=>`  ${x.fixed?'[fixed] ':'[missed]'} ${x.correct}`)].join('\n')}
+// Standalone hand-off: saved in this browser under the AYH bridge keys, picked up for real once the game lives on ateyourhomework.com
+function handoff(key,payload,msg){try{const q=JSON.parse(localStorage.getItem(key)||'[]');q.push({...payload,from:'grammago',at:Date.now()});localStorage.setItem(key,JSON.stringify(q))}catch(e){}
+  toast(msg+' (Goes live when this joins the site.)')}
+function togglePause(){if(!A.running)return;A.paused=!A.paused;if(A.paused)overlay('pause');else $('#aOverlay').hidden=true}
+function gameOver(){A.running=false;overlay('over')}
+$('#aPause').onclick=togglePause;
+$('#aBack').onclick=()=>{A.running=false;show('home')};
+
+loadContent().then(()=>{validateContent();renderHome();if(!profileDone())openMe(null,true)}).catch(e=>{document.querySelector('#home').insertAdjacentHTML('afterbegin',`<p style="padding:20px;color:#b5473a;font-weight:700">GrammaGo could not load its content (${esc(String(e.message||e))}). If you just edited it in TinaCMS, check that the files saved correctly.</p>`)});
+</script>
+</body>
+</html>

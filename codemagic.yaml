@@ -257,3 +257,137 @@ workflows:
       - "*/build/ios/ipa/*.ipa"
       - /tmp/xcodebuild_logs/*.log
     publishing: *ios_publish
+
+  # ---- Teacher tools (one app each; shared build in _tools/, see _tools/README.md) ----
+  calcupix-ios:
+    name: Calcupix iOS to TestFlight
+    <<: *ios_base
+    working_directory: calcupix
+    environment:
+      <<: *ios_env
+      vars:
+        BUNDLE_ID: com.ateyourhomework.calcupix
+    scripts: &tool_scripts
+      - name: Install packages
+        script: npm ci
+      - name: Build the tool and copy into iOS project
+        script: npm run build && npx cap sync ios
+      - name: Set up keychain
+        script: keychain initialize
+      - name: Fetch signing files from Apple
+        script: |
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_STORE \
+            --certificate-key=@env:CERTIFICATE_PRIVATE_KEY \
+            --create
+      - name: Add certificates to keychain
+        script: keychain add-certificates
+      - name: Apply signing profiles
+        script: xcode-project use-profiles
+      - name: Set build number
+        script: |
+          cd ios/App
+          agvtool new-version -all $BUILD_NUMBER
+      - name: Build IPA
+        script: xcode-project build-ipa --project "ios/App/App.xcodeproj" --scheme "App"
+    artifacts: &tool_artifacts
+      - build/ios/ipa/*.ipa
+      - "*/build/ios/ipa/*.ipa"
+      - /tmp/xcodebuild_logs/*.log
+    publishing: *ios_publish
+
+  besharp-ios:
+    name: Be Sharp iOS to TestFlight
+    <<: *ios_base
+    working_directory: besharp
+    environment:
+      <<: *ios_env
+      vars:
+        BUNDLE_ID: com.ateyourhomework.besharp
+    scripts: *tool_scripts
+    artifacts: *tool_artifacts
+    publishing: *ios_publish
+
+  kneebone-ios:
+    name: Kneebone iOS to TestFlight
+    <<: *ios_base
+    working_directory: kneebone
+    environment:
+      <<: *ios_env
+      vars:
+        BUNDLE_ID: com.ateyourhomework.kneebone
+    scripts: *tool_scripts
+    artifacts: *tool_artifacts
+    publishing: *ios_publish
+
+  notehop-ios:
+    name: Note Hop iOS to TestFlight
+    <<: *ios_base
+    working_directory: notehop
+    environment:
+      <<: *ios_env
+      vars:
+        BUNDLE_ID: com.ateyourhomework.notehop
+    scripts: *tool_scripts
+    artifacts: *tool_artifacts
+    publishing: *ios_publish
+
+  strung-ios:
+    name: Strung iOS to TestFlight
+    <<: *ios_base
+    working_directory: strung
+    environment:
+      <<: *ios_env
+      vars:
+        BUNDLE_ID: com.ateyourhomework.strung
+    scripts: *tool_scripts
+    artifacts: *tool_artifacts
+    publishing: *ios_publish
+
+  grammago-ios:
+    name: GrammaGo iOS to TestFlight
+    <<: *ios_base
+    working_directory: grammago
+    environment:
+      <<: *ios_env
+      vars:
+        BUNDLE_ID: com.ateyourhomework.grammago
+    scripts: *tool_scripts
+    artifacts: *tool_artifacts
+    publishing: *ios_publish
+
+  iris-ios:
+    name: Iris iOS to TestFlight
+    <<: *ios_base
+    working_directory: iris
+    environment:
+      <<: *ios_env
+      vars:
+        BUNDLE_ID: com.ateyourhomework.iris
+    scripts: *tool_scripts
+    artifacts: *tool_artifacts
+    publishing: *ios_publish
+
+  practiced-ios:
+    name: Practiced iOS to TestFlight
+    <<: *ios_base
+    working_directory: practiced
+    environment:
+      <<: *ios_env
+      vars:
+        BUNDLE_ID: com.ateyourhomework.practiced
+    scripts: *tool_scripts
+    artifacts: *tool_artifacts
+    publishing: *ios_publish
+
+  notekin-ios:
+    name: Notekin iOS to TestFlight
+    <<: *ios_base
+    working_directory: notekin
+    environment:
+      <<: *ios_env
+      vars:
+        BUNDLE_ID: com.ateyourhomework.notekin
+    scripts: *tool_scripts
+    artifacts: *tool_artifacts
+    publishing: *ios_publish

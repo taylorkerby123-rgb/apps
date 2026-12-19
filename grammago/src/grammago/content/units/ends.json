@@ -1,0 +1,143 @@
+{
+  "title": "End It Right",
+  "strand": "Punctuation",
+  "mixed": false,
+  "prompt": "Which sentence has the right end mark?",
+  "tip": "Every sentence needs an end mark. Telling sentences get a period. Questions get a question mark. Strong feelings get an exclamation point.",
+  "tools": [
+    "punct",
+    "erase"
+  ],
+  "punctuation": [
+    ".",
+    "?",
+    "!"
+  ],
+  "wrongAnswerStyle": [
+    "ends"
+  ],
+  "standards": [
+    {
+      "code": "L.K.2b",
+      "description": "Recognize and name end punctuation"
+    },
+    {
+      "code": "L.1.2b",
+      "description": "Use end punctuation for sentences"
+    }
+  ],
+  "practice": [
+    {
+      "broken": "The bus leaves at noon",
+      "correct": "The bus leaves at noon.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Where is my backpack",
+      "correct": "Where is my backpack?",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Watch out for that wave",
+      "correct": "Watch out for that wave!",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Can we play outside after lunch.",
+      "correct": "Can we play outside after lunch?",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Did {friend} bring the {food}",
+      "correct": "Did {friend} bring the {food}?",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Where does {a:NAME} live",
+      "correct": "Where does {a:NAME} live?",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{a:NAME} walked to the {p:PLACE}",
+      "correct": "{a:NAME} walked to the {p:PLACE}.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Look out for that bee",
+      "correct": "Look out for that bee!",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Can {a:NAME} come over today.",
+      "correct": "Can {a:NAME} come over today?",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "We ate {f:FOOD} for lunch?",
+      "correct": "We ate {f:FOOD} for lunch.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "When does the {p:PLACE} open",
+      "correct": "When does the {p:PLACE} open?",
+      "alsoCorrect": []
+    }
+  ],
+  "storm": [
+    {
+      "broken": "What time is lunch",
+      "correct": "What time is lunch?",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The library opens at nine",
+      "correct": "The library opens at nine.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Wow, that bear is huge",
+      "correct": "Wow, that bear is huge!",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Do you want some {food}.",
+      "correct": "Do you want some {food}?",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "My {animal} is asleep?",
+      "correct": "My {animal} is asleep.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Is {friend} coming to the {place}",
+      "correct": "Is {friend} coming to the {place}?",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "How old is your {x:PET}",
+      "correct": "How old is your {x:PET}?",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The {p:PLACE} closes at five",
+      "correct": "The {p:PLACE} closes at five.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Is it raining in {c:CITY}.",
+      "correct": "Is it raining in {c:CITY}?",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Wow, we won the game",
+      "correct": "Wow, we won the game!",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "{a:NAME} plays {g:SPORT} after school?",
+      "correct": "{a:NAME} plays {g:SPORT} after school.",
+      "alsoCorrect": []
+    }
+  ]
+}

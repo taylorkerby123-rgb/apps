@@ -1,0 +1,133 @@
+{
+  "title": "Possessives",
+  "strand": "Usage",
+  "mixed": false,
+  "prompt": "Which sentence uses apostrophes correctly?",
+  "tip": "Add 's to show that one person or thing owns something (the dog's bowl). For plurals ending in s, add only the apostrophe (the girls' bikes). Plain plurals never get an apostrophe, and neither does the possessive its.",
+  "tools": [
+    "swap"
+  ],
+  "punctuation": [],
+  "wrongAnswerStyle": [
+    "words"
+  ],
+  "standards": [
+    {
+      "code": "L.2.2c",
+      "description": "Use apostrophes for contractions and common possessives"
+    },
+    {
+      "code": "L.3.2d",
+      "description": "Form and use possessives"
+    }
+  ],
+  "practice": [
+    {
+      "broken": "The dogs bowl is empty.",
+      "correct": "The dog's bowl is empty.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Both girls bikes are red.",
+      "correct": "Both girls' bikes are red.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The teachers lounge is upstairs.",
+      "correct": "The teachers' lounge is upstairs.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The childrens toys were everywhere.",
+      "correct": "The children's toys were everywhere.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The cat's are sleeping.",
+      "correct": "The cats are sleeping.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Its' fur is soft.",
+      "correct": "Its fur is soft.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "A students backpack was on the bus.",
+      "correct": "A student's backpack was on the bus.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "All the players shoes were muddy.",
+      "correct": "All the players' shoes were muddy.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The teacher's are in a meeting.",
+      "correct": "The teachers are in a meeting.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Both dogs leashes are red.",
+      "correct": "Both dogs' leashes are red.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The childrens books are on the shelf.",
+      "correct": "The children's books are on the shelf.",
+      "alsoCorrect": []
+    }
+  ],
+  "storm": [
+    {
+      "broken": "The players uniforms are new.",
+      "correct": "The players' uniforms are new.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "A students locker was open.",
+      "correct": "A student's locker was open.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The dog's barked all night.",
+      "correct": "The dogs barked all night.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The womens team won.",
+      "correct": "The women's team won.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Both teams coaches shook hands.",
+      "correct": "Both teams' coaches shook hands.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The bird flapped it's wings.",
+      "correct": "The bird flapped its wings.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "One cats tail is short.",
+      "correct": "One cat's tail is short.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "The student's are ready.",
+      "correct": "The students are ready.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "Both teams fans cheered.",
+      "correct": "Both teams' fans cheered.",
+      "alsoCorrect": []
+    },
+    {
+      "broken": "A girls bike fell over.",
+      "correct": "A girl's bike fell over.",
+      "alsoCorrect": []
+    }
+  ]
+}
